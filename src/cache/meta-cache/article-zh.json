@@ -1,5 +1,19 @@
 [
   {
+    "slug": "house-hunting-with-ai",
+    "metadata": {
+      "title": "已住三个月挺满意：分享如何用 AI 找房并高效实地看房",
+      "desc": "记录一次用 AI 辅助广州租房的真实经历：把最费神的 “扫楼盘” 交给 AI，自己负责核实口碑与建表筛选，最后约中介两小时实地看完签约，也整理了一套任何 AI 都能复用的找房方法。",
+      "keywords": "AI 租房, AI 找房, 广州租房, 租房攻略, 小区筛选, 实地看房, Codex, DeepSeek",
+      "cover": "https://cdn.chengpeiquan.com/img/2026/11/20261130030437161.jpg?x-oss-process=image/interlace,1",
+      "categories": [
+        "prose"
+      ],
+      "date": "2026/11/30 02:24:00",
+      "timestamp": 1795976640000
+    }
+  },
+  {
     "slug": "netease-cloud-music-fnnas-music-organizer",
     "metadata": {
       "title": "解锁网易云音乐歌曲 轻松搭建飞牛音乐私人音乐库",
