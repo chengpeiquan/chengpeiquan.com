@@ -1,5 +1,5 @@
 ---
-title: 高压锅冬瓜排骨汤，排骨软烂到一抿就脱骨！
+title: 高压锅冬瓜排骨汤的做法 排骨软烂到一抿就脱骨
 desc: 用电高压锅煲冬瓜排骨汤，先炖排骨，再放冬瓜，排骨软烂到轻轻一抿就脱骨。配上虾皮、葱花和鱼露调味，汤鲜甜，肉也好入口，附食材用量和详细图文步骤。
 keywords: 高压锅冬瓜排骨汤,电高压锅冬瓜排骨汤,冬瓜排骨汤的做法,高压锅炖排骨,冬瓜排骨汤
 date: 2026-11-15 16:14:00
@@ -8,6 +8,7 @@ categories:
   - soup
   - beginner
   - teochew
+  - orthodontic
 duration: 20
 price: 25
 xiaohongshuId: 6af977f3000000002b01897d
@@ -17,7 +18,7 @@ xiaohongshuId: 6af977f3000000002b01897d
 
 昨晚在纠结吃什么的时候，想起可以煲个冬瓜排骨汤，正好家里有高压锅，排骨压得软烂，轻轻一抿就脱骨，几乎不用费劲嚼，终于能舒舒服服吃顿肉了，美滋滋。
 
-![产品图：冬瓜排骨汤](https://cdn.chengpeiquan.com/img/2026/11/20261115161140199.jpg?x-oss-process=image/interlace,1)
+![成品图：冬瓜排骨汤](https://cdn.chengpeiquan.com/img/2026/11/20261115161140199.jpg?x-oss-process=image/interlace,1)
 
 
 ## 食材准备
