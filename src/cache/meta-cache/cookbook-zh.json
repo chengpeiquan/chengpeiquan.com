@@ -1,15 +1,36 @@
 [
   {
+    "slug": "chaozhou-roubing-sigua-tang",
+    "metadata": {
+      "title": "潮州肉卷秋瓜汤的家常做法 10分钟做出清甜暖胃的快手汤",
+      "desc": "10分钟快手煮一碗地道潮州肉卷秋瓜汤，用干虾米、冬菜、小芹菜、鱼露和蒜头油提鲜，清甜暖胃又不用费劲嚼。附秋瓜和肉卷科普、食材用量及详细图文步骤。",
+      "keywords": "潮州肉卷秋瓜汤,肉卷丝瓜汤,肉饼丝瓜汤,潮汕家常汤,秋瓜汤的做法,潮州菜",
+      "cover": "https://cdn.chengpeiquan.com/img/2026/11/20261129204852663.jpg?x-oss-process=image/interlace,1",
+      "categories": [
+        "soup",
+        "beginner",
+        "teochew",
+        "orthodontic"
+      ],
+      "duration": 10,
+      "price": 20,
+      "xiaohongshuId": "6b0bf4db000000002301026f",
+      "date": "2026/11/29 16:30:00",
+      "timestamp": 1795941000000
+    }
+  },
+  {
     "slug": "gaoyaguo-donggua-paigu-tang",
     "metadata": {
-      "title": "高压锅冬瓜排骨汤，排骨软烂到一抿就脱骨！",
+      "title": "高压锅冬瓜排骨汤的做法 排骨软烂到一抿就脱骨",
       "desc": "用电高压锅煲冬瓜排骨汤，先炖排骨，再放冬瓜，排骨软烂到轻轻一抿就脱骨。配上虾皮、葱花和鱼露调味，汤鲜甜，肉也好入口，附食材用量和详细图文步骤。",
       "keywords": "高压锅冬瓜排骨汤,电高压锅冬瓜排骨汤,冬瓜排骨汤的做法,高压锅炖排骨,冬瓜排骨汤",
       "cover": "https://cdn.chengpeiquan.com/img/2026/11/20261115161629889.jpg?x-oss-process=image/interlace,1",
       "categories": [
         "soup",
         "beginner",
-        "teochew"
+        "teochew",
+        "orthodontic"
       ],
       "duration": 20,
       "price": 25,
