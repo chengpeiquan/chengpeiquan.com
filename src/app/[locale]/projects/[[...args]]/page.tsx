@@ -1,10 +1,11 @@
 import { isArray, toArray } from '@bassist/utils'
 import { Heading, LayoutMain, Paragraph } from 'blackwork'
+import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import { DataAnalysis } from '@/components/project/data-analysis'
 import { fetchProjectDatabase } from '@/components/project/shared'
 import { isMobileDevice } from '@/config/middleware-config'
-import { ExtraTag, type ProjectTag } from '@/config/project-config'
+import { ExtraTag, ProjectTag } from '@/config/project-config'
 import { type ListPageProps } from '@/config/route-config'
 import { getPageMetadata } from '@/config/site-config'
 import { type GitHubRepoDataItem, type NpmDownloadDataItem } from '@/fetcher'
@@ -33,7 +34,12 @@ export default async function ProjectsPage({
   params: promiseParams,
 }: ListPageProps) {
   const { locale, args } = await promiseParams
-  const tag = isArray(args) ? (args[0] as ProjectTag) : ExtraTag.All
+  const tag = isArray(args)
+    ? [...Object.values(ProjectTag), ExtraTag.All].find(
+        (tag: string) => tag === args[0],
+      )
+    : ExtraTag.All
+  if (!tag) notFound()
 
   const t = await getTranslations({
     locale,

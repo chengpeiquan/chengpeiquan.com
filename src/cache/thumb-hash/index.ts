@@ -1,4 +1,7 @@
-import { type ThumbHashFileName, type ThumbHashMapping } from "@/config/cache-config"
+import {
+  type ThumbHashFileName,
+  type ThumbHashMapping,
+} from '@/config/cache-config'
 
 export const getThumbHashMapping = async (
   fileName: ThumbHashFileName,
