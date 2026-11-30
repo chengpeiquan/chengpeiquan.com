@@ -25,7 +25,9 @@ export const pageFolderMapping = {
 
 export type PageFolder = keyof typeof pageFolderMapping
 
-export const pageFolders = Object.keys(pageFolderMapping) as PageFolder[]
+export const pageFolders = contentFolders.filter(
+  (folder): folder is PageFolder => folder in pageFolderMapping,
+)
 
 // There is a lot of content in the folder,
 // It will be distributed in the form of list page and detail page
@@ -36,7 +38,9 @@ export const listFolderMapping = {
 
 export type ListFolder = keyof typeof listFolderMapping
 
-export const listFolders = Object.keys(listFolderMapping) as ListFolder[]
+export const listFolders = contentFolders.filter(
+  (folder): folder is ListFolder => folder in listFolderMapping,
+)
 
 // With item's slug
 export type ContentDetailsLink = `/${ContentFolder}/${string}`
