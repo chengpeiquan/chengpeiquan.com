@@ -2,6 +2,7 @@ import type React from 'react'
 
 // Visual and keyboard order, from top to bottom. Empty slots collapse automatically.
 export const floatingActions = [
+  { id: 'copyLink', mobileOnly: true },
   { id: 'musicPlayer', mobileOnly: false },
   { id: 'toc', mobileOnly: true },
   { id: 'scrollToTop', mobileOnly: false },
