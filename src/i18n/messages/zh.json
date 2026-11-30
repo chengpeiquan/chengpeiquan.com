@@ -19,6 +19,12 @@
     },
     "lang": "zh",
     "legacy": "本文最后更新于 {timeLabel}，部分内容可能不适合当前所有情况，仅供参考。",
+    "musicPlayer": {
+      "hide": "收起播放器",
+      "pause": "暂停",
+      "play": "播放",
+      "show": "打开播放器"
+    },
     "navigation": {
       "close": "关闭",
       "title": "导航"

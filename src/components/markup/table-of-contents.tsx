@@ -2,6 +2,7 @@
 
 import { DefaultDocsToc, MobileDocsToc } from '@blackwork/docs/theme'
 import React from 'react'
+import { FloatingAction } from '@/components/layouts/floating-actions'
 import { type HeadingItem } from '@/config/content-config'
 import { toDocsTocHeadings } from './toc-utils'
 
@@ -33,13 +34,22 @@ export const MobileToc: React.FC<TableOfContentsProps> = ({
   title,
   openLabel,
 }) => {
+  const tocHeadings = toDocsTocHeadings(headings)
+  if (tocHeadings.length < 2) return null
+
   return (
-    <MobileDocsToc
-      triggerVariant="glass"
-      headings={toDocsTocHeadings(headings)}
-      minHeadings={2}
-      openLabel={openLabel}
-      title={title}
-    />
+    <FloatingAction id="toc">
+      <MobileDocsToc
+        className="
+          contents
+          **:data-docs-toc-mobile-trigger:static!
+        "
+        triggerVariant="glass"
+        headings={tocHeadings}
+        minHeadings={2}
+        openLabel={openLabel}
+        title={title}
+      />
+    </FloatingAction>
   )
 }
