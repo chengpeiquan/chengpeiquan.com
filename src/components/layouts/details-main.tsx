@@ -6,6 +6,7 @@ import { MusicPlayer } from '@/components/music-player'
 import { type ContentItem } from '@/config/content-config'
 import { type Locale } from '@/config/locale-config'
 import { isMobileDevice } from '@/config/middleware-config'
+import { CopyLinkButton } from '../markup/copy-link-button'
 import { DetailsHeaderMeta } from '../markup/renderer'
 import { DesktopToc, MobileToc } from '../markup/table-of-contents'
 import { toDocsTocHeadings } from '../markup/toc-utils'
@@ -36,6 +37,7 @@ export const DetailsMain = async ({
     <>
       {!isMobile && <DesktopToc headings={headings} title={tocTitle} />}
       {isMobile && <MobileToc headings={headings} title={tocTitle} />}
+      {isMobile && <CopyLinkButton />}
 
       <DefaultContentLayout
         contentTocVisible={contentTocVisible}

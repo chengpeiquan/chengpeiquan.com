@@ -17,6 +17,11 @@
       "copied": "Copied",
       "copy": "Copy"
     },
+    "copyLink": {
+      "copied": "Link copied",
+      "failed": "Could not copy. Please copy the link from the address bar.",
+      "label": "Copy link"
+    },
     "lang": "en",
     "legacy": "This article was last updated {timeLabel}, and some content may be legacy. Please use it for reference only.",
     "musicPlayer": {
