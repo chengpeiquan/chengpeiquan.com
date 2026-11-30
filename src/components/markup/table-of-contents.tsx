@@ -45,6 +45,7 @@ export const MobileToc: React.FC<TableOfContentsProps> = ({
           **:data-docs-toc-mobile-trigger:static!
         "
         triggerVariant="glass"
+        appearance="glass"
         headings={tocHeadings}
         minHeadings={2}
         openLabel={openLabel}
