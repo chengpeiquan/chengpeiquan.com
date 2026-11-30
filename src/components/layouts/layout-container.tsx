@@ -16,8 +16,9 @@ import { ThemeToggle } from '@/components/layouts/theme-toggle'
 import { isMobileDevice } from '@/config/middleware-config'
 import { type PropsWithLocale } from '@/config/route-config'
 import { getLocaleSocialLinks, siteConfig } from '@/config/site-config'
-import { getBrbStyle } from '@/config/style-config'
+import { floatingActionButtonStyle } from '@/config/style-config'
 import { ExternalLink, Link } from '@/navigation'
+import { FloatingAction, FloatingActionsProvider } from './floating-actions'
 
 type LayoutContainerProps = React.PropsWithChildren & PropsWithLocale
 
@@ -44,7 +45,7 @@ export const LayoutContainer = async ({
   })
 
   return (
-    <>
+    <FloatingActionsProvider isMobile={isMobile}>
       <LayoutHeader
         appearance="glass"
         wrapperClassName="gap-6 md:gap-4"
@@ -92,7 +93,9 @@ export const LayoutContainer = async ({
 
       {children}
 
-      <ScrollToTop variant="glass" style={getBrbStyle(0, isMobile)} />
+      <FloatingAction id="scrollToTop">
+        <ScrollToTop variant="glass" style={floatingActionButtonStyle} />
+      </FloatingAction>
 
       <LayoutFooter
         className="
@@ -109,6 +112,6 @@ export const LayoutContainer = async ({
           {t('icp')}
         </ExternalLink>
       </LayoutFooter>
-    </>
+    </FloatingActionsProvider>
   )
 }

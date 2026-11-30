@@ -7,9 +7,11 @@ import {
   GlassMaterial,
 } from 'blackwork'
 import { Disc3, Pause, Play } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import React, { memo, useEffect, useMemo, useState } from 'react'
+import { FloatingAction } from '@/components/layouts/floating-actions'
 import { type BgmConfig } from '@/config/content-config'
-import { getBrbStyle, getBrbVariant } from '@/config/style-config'
+import { floatingActionButtonStyle } from '@/config/style-config'
 import { cn } from '@/utils'
 import { timeDisplay, useMusicPlayer } from './use-music-player'
 
@@ -39,6 +41,7 @@ const MusicDisc: React.FC<MusicDiscProps> = ({
   playing,
   togglePlay,
 }) => {
+  const t = useTranslations('basicConfig.musicPlayer')
   const ButtonIcon = playing ? Pause : Play
   const fullName = `${title}-${musician}`
 
@@ -83,6 +86,8 @@ const MusicDisc: React.FC<MusicDiscProps> = ({
           variant="ghost"
           size="icon"
           className="size-full bg-transparent!"
+          aria-label={t(playing ? 'pause' : 'play')}
+          title={t(playing ? 'pause' : 'play')}
           onClick={togglePlay}
         >
           <ButtonIcon className={cn(isMobile ? 'size-10' : 'size-6')} />
@@ -203,7 +208,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
     [playing],
   )
 
-  const brbStyle = getBrbStyle(isMobile ? 2 : 1, isMobile)
+  const t = useTranslations('basicConfig.musicPlayer')
 
   useEffect(() => {
     const audio = audioRef.current
@@ -274,19 +279,25 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
 
   return (
     <>
-      <Button
-        size="icon"
-        variant={!isMobile && visible ? 'glass' : getBrbVariant(isMobile)}
-        style={brbStyle}
-        onClick={() => {
-          setVisible((v) => !v)
-        }}
-      >
-        <Disc3
-          className={cn('size-5', { 'animate-spin': playing })}
-          style={animationStyle}
-        />
-      </Button>
+      <FloatingAction id="musicPlayer">
+        <Button
+          type="button"
+          size="icon"
+          variant="glass"
+          aria-label={t(visible ? 'hide' : 'show')}
+          title={t(visible ? 'hide' : 'show')}
+          aria-expanded={visible}
+          style={floatingActionButtonStyle}
+          onClick={() => {
+            setVisible((v) => !v)
+          }}
+        >
+          <Disc3
+            className={cn('size-5', { 'animate-spin': playing })}
+            style={animationStyle}
+          />
+        </Button>
+      </FloatingAction>
 
       <div
         className={cn(
@@ -302,7 +313,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
             'right-[64px] bottom-[12px] h-[92px] w-[360px]': !isMobile,
           },
         )}
-        style={{ zIndex: brbStyle.zIndex }}
+        style={{ zIndex: 10 }}
       >
         <audio
           {...rest}

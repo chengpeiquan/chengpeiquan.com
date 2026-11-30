@@ -19,6 +19,12 @@
     },
     "lang": "en",
     "legacy": "This article was last updated {timeLabel}, and some content may be legacy. Please use it for reference only.",
+    "musicPlayer": {
+      "hide": "Hide music player",
+      "pause": "Pause",
+      "play": "Play",
+      "show": "Open music player"
+    },
     "navigation": {
       "close": "Close",
       "title": "Navigation"
