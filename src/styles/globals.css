@@ -92,11 +92,6 @@ html body[data-scroll-locked] {
   line-height: 1;
 }
 
-.prose :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-top: 1em;
-  margin-bottom: 1em;
-}
-
 .prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -113,14 +108,7 @@ html body[data-scroll-locked] {
   display: none;
 }
 
-.prose :where(ul):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-top: 0;
-  margin-bottom: 0;
-}
-
 .prose :where(pre):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
-  margin-top: 1em;
-  margin-bottom: 1em;
   overflow-x: auto;
 }
 
