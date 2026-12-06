@@ -106,6 +106,7 @@
       "homepage": "Project Homepage",
       "repo": "Code repository"
     },
+    "categories": "Project categories",
     "dataDescription": {
       "list": {
         "0": "\"Stars\" and \"Forks\" are data from each GitHub repository queried from api.github.com.",

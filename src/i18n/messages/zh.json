@@ -106,6 +106,7 @@
       "homepage": "项目主页",
       "repo": "代码仓库"
     },
+    "categories": "项目分类",
     "dataDescription": {
       "list": {
         "0": "「Star」和「Fork」是从 api.github.com 查询每个 GitHub 仓库的数据。",

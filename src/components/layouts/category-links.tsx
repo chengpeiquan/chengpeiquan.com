@@ -1,10 +1,11 @@
 import { isUndefined } from '@bassist/utils'
-import { Separator } from 'blackwork'
+import { FluidGlass, Separator } from 'blackwork'
 import React from 'react'
 import {
   type CategoryConfigItem,
   type CategoryGroup,
   allCategory,
+  categoryGroupTitleConfig,
 } from '@/config/content-config'
 import { type Locale } from '@/config/locale-config'
 import { isMobileDevice } from '@/config/middleware-config'
@@ -18,38 +19,32 @@ interface CategoryItem extends CategoryConfigItem {
 }
 
 const Links: React.FC<{
-  className?: string
+  label: string
   links: CategoryItem[]
   locale: Locale
-}> = ({ className, links, locale }) => {
-  const navCls = cn(
-    'flex min-h-7 w-full flex-wrap items-end gap-x-6 gap-y-2',
-    className,
-  )
-
-  return (
-    <nav className={navCls}>
-      {links.map((i) => {
-        const cls = cn(
-          'scroll-m-20 tracking-tight',
-          i.active ? 'text-xl' : 'text-base',
-        )
-
-        return (
-          <Link
-            key={i.href}
-            href={i.href}
-            className={cls}
-            variant={i.active ? 'default' : 'secondary'}
-            strong={i.active}
-          >
-            {i.label[locale]}
-          </Link>
-        )
-      })}
-    </nav>
-  )
-}
+}> = ({ label, links, locale }) => (
+  <nav aria-label={label}>
+    <FluidGlass
+      surface={false}
+      leaveDelay={500}
+      className="flex flex-wrap items-center gap-1"
+    >
+      {links.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          data-fluid-glass-item=""
+          aria-current={item.active ? 'page' : undefined}
+          className="text-sm"
+          variant={item.active ? 'inherit' : 'secondary'}
+          strong={item.active}
+        >
+          {item.label[locale]}
+        </Link>
+      ))}
+    </FluidGlass>
+  </nav>
+)
 
 interface CategoryLinksProps {
   className?: string
@@ -84,15 +79,19 @@ const LinksContent = async ({
     return { ...i, href, active }
   })
 
+  const navigation = (
+    <Links
+      label={categoryGroupTitleConfig[group][locale]}
+      links={links}
+      locale={locale}
+    />
+  )
+
   if (collapsible && isMobile) {
-    return (
-      <Collapsible title={collapsibleTitle}>
-        <Links links={links} locale={locale} />
-      </Collapsible>
-    )
+    return <Collapsible title={collapsibleTitle}>{navigation}</Collapsible>
   }
 
-  return <Links links={links} locale={locale} />
+  return navigation
 }
 
 export const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {

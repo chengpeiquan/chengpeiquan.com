@@ -1,4 +1,4 @@
-import { Toggle } from 'blackwork'
+import { FluidGlass } from 'blackwork'
 import { getTranslations } from 'next-intl/server'
 import {
   ExtraTag,
@@ -20,40 +20,39 @@ interface FilterBarProps extends PropsWithLocale {
 export const FilterBar = async ({ locale, tag }: FilterBarProps) => {
   const t = await getTranslations({
     locale,
-    namespace: 'action',
+    namespace: 'projectConfig',
   })
 
   const extraMapping = extraTagNameMapping[locale]
   const baseMapping = projectTagNameMapping[locale]
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {tagList.map((i) => {
-        const isExtra = isExtraTag(i)
-        const label = isExtra ? extraMapping[i] : baseMapping[i]
+    <nav aria-label={t('categories')}>
+      <FluidGlass
+        surface={false}
+        leaveDelay={500}
+        className="flex flex-wrap items-center gap-1"
+      >
+        {tagList.map((category) => {
+          const isExtra = isExtraTag(category)
+          const label = isExtra ? extraMapping[category] : baseMapping[category]
+          const current = tag === category
 
-        const pressed = tag === i
-        const ariaLabel = pressed ? '' : t('sameTab', { label })
-        const href = `/projects/${isExtra ? '' : i}`
-
-        return (
-          <Toggle
-            key={i}
-            size="sm"
-            aria-label={ariaLabel}
-            pressed={pressed}
-            className="shrink-0 px-0"
-          >
+          return (
             <Link
-              className="flex size-full items-center justify-center px-2.5"
-              href={href}
-              title={ariaLabel}
+              key={category}
+              href={isExtra ? '/projects' : `/projects/${category}`}
+              data-fluid-glass-item=""
+              aria-current={current ? 'page' : undefined}
+              variant={current ? 'inherit' : 'secondary'}
+              strong={current}
+              className="text-sm"
             >
-              {label} ({projectTotalMap[i]})
+              {label} ({projectTotalMap[category]})
             </Link>
-          </Toggle>
-        )
-      })}
-    </div>
+          )
+        })}
+      </FluidGlass>
+    </nav>
   )
 }
