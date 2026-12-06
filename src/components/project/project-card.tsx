@@ -127,24 +127,26 @@ export const ProjectCard = async ({ locale, item }: ProjectCardProps) => {
         </CardDescription>
       </CardHeader>
 
-      <CardFooter className="flex items-center justify-between gap-3 p-6 py-3">
+      <CardFooter className="
+        flex flex-wrap items-center justify-between gap-3 p-6 py-3
+      ">
         <Tags locale={locale} tags={tags} />
 
-        <div className="flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2">
           {npm && (
             <LinkIconButton
               ariaLabel={ta('newTab', {
-                label: ` ${name} ${t('button.homepage')}`,
+                label: ` ${name} (npm)`,
               })}
               href={npmUrl}
-              title={t('button.repo')}
+              title="npm"
               icon={NpmIcon}
             />
           )}
 
           <LinkIconButton
             ariaLabel={ta('newTab', {
-              label: ` ${name} ${t('button.homepage')}`,
+              label: ` ${name} ${t('button.repo')}`,
             })}
             href={repoUrl}
             title={t('button.repo')}
@@ -154,7 +156,7 @@ export const ProjectCard = async ({ locale, item }: ProjectCardProps) => {
           {homepage && (
             <LinkIconButton
               ariaLabel={ta('newTab', {
-                label: ` ${name} ${t('button.repo')}`,
+                label: ` ${name} ${t('button.homepage')}`,
               })}
               href={homepage}
               title={t('button.homepage')}

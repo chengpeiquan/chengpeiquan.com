@@ -44,6 +44,15 @@ html body[data-scroll-locked] {
   overflow: unset !important;
 }
 
+:root:not(.dark) .bw-glass-header > .bw-glass-material {
+  --bw-glass-fill: hsl(var(--background) / 0.6);
+}
+
+[data-project-action] .bw-glass-optics {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 [data-docs-toc-mobile-trigger] svg {
   width: 1.25rem;
   height: 1.25rem;

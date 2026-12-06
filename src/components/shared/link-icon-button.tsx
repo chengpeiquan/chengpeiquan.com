@@ -1,4 +1,5 @@
-import { Button, ExternalLink, type ExternalLinkProps } from 'blackwork'
+import { type ExternalLinkProps } from 'blackwork'
+import { Button } from 'blackwork/rsc'
 import { type LucideProps } from 'lucide-react'
 import React from 'react'
 
@@ -17,19 +18,17 @@ export const LinkIconButton: React.FC<LinkIconButtonProps> = ({
   icon: ButtonIcon,
 }) => {
   return (
-    <Button
-      className="shrink-0"
-      variant="ghost"
-      size="icon"
-      aria-label={ariaLabel}
-    >
-      <ExternalLink
-        className="flex size-full items-center justify-center"
+    <Button asChild variant="glass" size="icon" className="shrink-0">
+      <a
+        data-project-action=""
+        aria-label={ariaLabel}
         href={href}
+        rel="nofollow noopener noreferrer"
+        target="_blank"
         title={title}
       >
         <ButtonIcon className="size-5" />
-      </ExternalLink>
+      </a>
     </Button>
   )
 }
