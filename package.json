@@ -21,7 +21,6 @@
     "test:watch": "vitest",
     "lint": "basslint",
     "lint:fix": "basslint --fix",
-    "typecheck": "tsc --noEmit",
     "format": "oxfmt .",
     "format:check": "oxfmt . --check",
     "backup": "git add . && git commit -m \"chore: backup\" && git push",
