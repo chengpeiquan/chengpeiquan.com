@@ -39,7 +39,6 @@ export default defineConfig({
     '**/public/pagefind/**',
     '**/CHANGELOG.md',
     '**/types/**/*.d.ts',
-    'docs/plans/**',
   ],
   rules: {
     ...tailwind.configs.recommended.rules,
@@ -61,6 +60,12 @@ export default defineConfig({
               'usePathname',
             ],
             message: 'Please import from `@/navigation` instead.',
+          },
+          {
+            name: 'react-dom',
+            importNames: ['useFormState'],
+            message:
+              'Use `useActionState` from `react` instead of deprecated `useFormState`.',
           },
         ],
       },
