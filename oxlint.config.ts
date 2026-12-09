@@ -21,6 +21,7 @@ export default defineConfig({
   },
   options: {
     typeAware: true,
+    typeCheck: true,
   },
   plugins: [
     'typescript',
@@ -42,6 +43,8 @@ export default defineConfig({
   ],
   rules: {
     ...tailwind.configs.recommended.rules,
+    'import/max-dependencies': ['warn', { max: 10, ignoreTypeImports: true }],
+    'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
     'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
     'no-restricted-imports': [
       'error',
@@ -100,4 +103,15 @@ export default defineConfig({
     'typescript/strict-void-return': 'off',
     'typescript/prefer-nullish-coalescing': 'off',
   },
+  overrides: [
+    {
+      files: ['src/app/**/*.tsx', 'src/components/**/*.tsx'],
+      rules: {
+        'import/max-dependencies': [
+          'warn',
+          { max: 15, ignoreTypeImports: true },
+        ],
+      },
+    },
+  ],
 })
