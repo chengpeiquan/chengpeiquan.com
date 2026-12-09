@@ -115,7 +115,7 @@ const Highlight: React.FC<React.PropsWithChildren> = ({ children }) => (
 )
 
 const SearchResult: React.FC<
-  Omit<UseSearchResponse, 'onSearch'> &
+  Omit<UseSearchResponse, 'onSearch' | 'clearKeyword'> &
     PropsWithDevice & {
       onClose: () => void
     }
@@ -213,7 +213,11 @@ export const SearchBoxRoot: React.FC<PropsWithDevice> = ({ isMobile }) => {
 
   const tn = useTranslations('basicConfig.navigation')
   const { open, setOpen } = useQuickSearchState()
-  const { onSearch, ...rest } = useSearch({ enabled: open })
+  const { onSearch, clearKeyword, ...rest } = useSearch({ enabled: open })
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen) clearKeyword()
+    setOpen(nextOpen)
+  }
 
   return (
     <>
@@ -230,7 +234,7 @@ export const SearchBoxRoot: React.FC<PropsWithDevice> = ({ isMobile }) => {
         appearance="glass"
         closeLabel={tn('close')}
         open={open}
-        onOpenChange={setOpen}
+        onOpenChange={handleOpenChange}
         ariaLabel={label}
         contentProps={{
           className: cn({
@@ -251,7 +255,7 @@ export const SearchBoxRoot: React.FC<PropsWithDevice> = ({ isMobile }) => {
           <SearchResult
             isMobile={isMobile}
             onClose={() => {
-              setOpen(false)
+              handleOpenChange(false)
             }}
             {...rest}
           />

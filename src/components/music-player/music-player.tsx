@@ -217,7 +217,7 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
       setDuration(audio.duration)
       setLoading(false)
     }
-  }, [audioRef, setDuration, setLoading, src])
+  }, [audioRef, setDuration, setLoading])
 
   const discRender = useMemo(
     () => (

@@ -15,7 +15,7 @@ import {
 } from 'blackwork'
 import { Menu as MenuIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo, useState } from 'react'
 import { NavigationLinks } from '@/components/layouts/navigation-links'
 import { SearchBox } from '@/components/layouts/search-box'
 import { CatHuffing } from '@/components/sidebar/cat-huffing'
@@ -59,8 +59,7 @@ const Recommend: React.FC = () => {
   )
 }
 
-export const NavigationSheet: React.FC<PropsWithDevice> = ({ isMobile }) => {
-  const pathname = usePathname()
+const RouteNavigationSheet: React.FC<PropsWithDevice> = ({ isMobile }) => {
   const t = useTranslations('basicConfig.navigation')
   const { isLg } = useBreakpoint()
   const { locale } = useClientLocale()
@@ -68,10 +67,6 @@ export const NavigationSheet: React.FC<PropsWithDevice> = ({ isMobile }) => {
   const socialLinks = useMemo(() => getLocaleSocialLinks(locale), [locale])
 
   const [open, setOpen] = useState(false)
-
-  useEffect(() => {
-    setOpen(false)
-  }, [pathname])
 
   const btnCls = cn('inline-flex', { 'lg:hidden': !isMobile })
   const contentCls = cn(
@@ -146,3 +141,7 @@ export const NavigationSheet: React.FC<PropsWithDevice> = ({ isMobile }) => {
     </Sheet>
   )
 }
+
+export const NavigationSheet: React.FC<PropsWithDevice> = (props) => (
+  <RouteNavigationSheet key={usePathname()} {...props} />
+)

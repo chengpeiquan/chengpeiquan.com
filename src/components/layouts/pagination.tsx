@@ -12,7 +12,7 @@ import {
   Pagination as PaginationRoot,
   generatePages,
 } from 'blackwork'
-import React, { useEffect, useMemo, useState } from 'react'
+import React, { useMemo } from 'react'
 import { type PropsWithDevice } from '@/config/route-config'
 import { Link } from '@/navigation'
 
@@ -80,14 +80,7 @@ const PaginationButton: React.FC<PaginationButtonProps> = ({
 }
 
 export const Pagination: React.FC<PaginationProps> = (props) => {
-  const [delta, setDelta] = useState(2)
-
-  useEffect(() => {
-    if (props?.isMobile) {
-      setDelta(1)
-    }
-    // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps
-  }, [])
+  const delta = props.isMobile ? 1 : 2
 
   const pages = useMemo(() => {
     return generatePages({
