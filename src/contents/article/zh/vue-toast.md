@@ -1,7 +1,7 @@
 ---
-title: Vue插件：封装独立的通用组件 可复用的单文件式全局Toast弹窗
-desc: 最近突然很想简化一些自己写的，项目常用的调用小功能，比如一些弹窗等等，之前都是H/J/C分离，每次复用都要分别写到对应的文件里，略显麻烦。最近看了Vue官网有关于插件打包的说明，尝试了一下还可以，目前成功打包了一个Toast组件。以后每次项目要用到Toast弹窗，只需要引入一个 showToast.vue 即可直接生效调用，而不必在多个文件里维护自己的那部分代码。
-keywords: vue,toast,vue弹窗,vue toast,vue插件
+title: Vue 插件：封装独立的通用组件 可复用的单文件式全局 Toast 弹窗
+desc: 最近突然很想简化一些自己写的，项目常用的调用小功能，比如一些弹窗等等，之前都是 H/J/C 分离，每次复用都要分别写到对应的文件里，略显麻烦。最近看了 Vue 官网有关于插件打包的说明，尝试了一下还可以，目前成功打包了一个 Toast 组件。以后每次项目要用到 Toast 弹窗，只需要引入一个 showToast.vue 即可直接生效调用，而不必在多个文件里维护自己的那部分代码。
+keywords: vue,toast,vue 弹窗，vue toast,vue 插件
 date: 2018-10-11 00:09:00
 cover: https://cdn.chengpeiquan.com/img/2018/10/1-9.jpg?x-oss-process=image/interlace,1
 categories:
@@ -42,10 +42,10 @@ template 部分（举例，主要就是 showToast 那里）：
 script 部分：
 
 ```js
-//引入Vue
+//引入 Vue
 import Vue from 'vue'
 
-//引入组件，@cp是我自定义的路径别名，相当于@/components/
+//引入组件，@cp 是我自定义的路径别名，相当于@/components/
 import ShowToast from '@cp/showToast.vue'
 
 //注册使用方法
@@ -58,14 +58,14 @@ export default {
 }
 ```
 
-3、之后在 App.vue 或者任意子组件里，就可以直接通过 this.$showToast(文案, 显示时间, 回调函数) 去唤起 Toast 弹窗了。
+3、之后在 App.vue 或者任意子组件里，就可以直接通过 this.$showToast(文案，显示时间，回调函数) 去唤起 Toast 弹窗了。
 
 ```js
-//默认2秒的弹窗
-this.$showToast('默认2秒的弹窗')
+//默认 2 秒的弹窗
+this.$showToast('默认 2 秒的弹窗')
 
-//持续显示10秒的弹窗
-this.$showToast('持续显示10秒', 10000)
+//持续显示 10 秒的弹窗
+this.$showToast('持续显示 10 秒', 10000)
 
 //执行回调函数
 this.$showToast('发布成功，即将进入首页…', 2000, () => {

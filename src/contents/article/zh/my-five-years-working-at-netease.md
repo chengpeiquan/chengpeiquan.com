@@ -1,7 +1,7 @@
 ---
 title: 让摇滚的声音响彻整个夜晚 记录我在网易五年里的工作与生活
 desc: 从 2015 年 6 月 1 日入职，到 2020 年 6 月 4 日离职，刚好在网易工作了五周年，虽然加班很多，但回顾起来，工作内外还是很快乐的！特别是这五年的生活里，几乎都和音乐有关！
-keywords: 网易,在网易工作是什么体验,网易游戏,网易程沛权,chengpeiquan NetEase
+keywords: 网易，在网易工作是什么体验，网易游戏，网易程沛权，chengpeiquan NetEase
 date: 2020-06-14 16:48:00
 cover: https://cdn.chengpeiquan.com/img/2021/05/20210509201311.jpg?x-oss-process=image/interlace,1
 categories:
@@ -40,11 +40,11 @@ bgm:
 
 于是从那个时候开始开启了我的低音生活，每天下班不再只是打游戏，弹贝斯成了我一个很大的爱好，但是那个时候的收入去掉生活费和家用，只够我拿着 Ibanez 的入门琴，看着视频里的好琴做做梦。
 
-没成想入职后不久的 6 月底，就实现了每个乐手都有的 Fender 梦，在师傅阿 Cat 的帮助下，托人从日本帮我带了把性价比特别高的琴回国，于是曾经觉得遥不可及的 Fender ，自己有一天也会拥有。
+没成想入职后不久的 6 月底，就实现了每个乐手都有的 Fender 梦，在师傅阿 Cat 的帮助下，托人从日本帮我带了把性价比特别高的琴回国，于是曾经觉得遥不可及的 Fender，自己有一天也会拥有。
 
 ![Fender 的 Ajb-m Bass](https://cdn.chengpeiquan.com/my-netease/img/page1/3.jpg)
 
-上图就是收到琴当天拍的， Fender 的 Ajb-m ，超 Nice ！ 那段时间超喜欢红辣椒乐队，这把琴拿来 Slap 超顺手！
+上图就是收到琴当天拍的，Fender 的 Ajb-m，超 Nice！那段时间超喜欢红辣椒乐队，这把琴拿来 Slap 超顺手！
 
 ![不露脸的时候真他妈的帅](https://cdn.chengpeiquan.com/my-netease/img/page1/4.jpg)
 
@@ -54,7 +54,7 @@ bgm:
 
 不过运动难免会受伤，于是 15 年 9 月，经历了一次挺严重的车祸，骑车在科韵路下坡的时候出了点意外整个人飞了出去（是真的飞了出去 - - 整个人都懵了，躺着起不来）。
 
-于是手就被摩擦成这样，当时痛归痛，竟然还觉得蛮好看的，因为伤疤面积太大，不仅没有苦恼，反而觉得有花臂的 Feel ，啊哈哈哈哈哈哈真是作死。
+于是手就被摩擦成这样，当时痛归痛，竟然还觉得蛮好看的，因为伤疤面积太大，不仅没有苦恼，反而觉得有花臂的 Feel，啊哈哈哈哈哈哈真是作死。
 
 后来的事情你们都知道了哈哈哈哈（我的手），故事就是从这里开始的！
 
@@ -68,7 +68,7 @@ bgm:
 
 ![感谢陛下帮衬我的蛋糕](https://cdn.chengpeiquan.com/my-netease/img/page1/8.jpg)
 
-换琴三个月后， 10 月底，卖掉了我人生中的第一把贝斯，从慢慢学会弹根音，到学会 Slap ，还陪我第一次演出，依依不舍，但自己换了 Fender 后确实没什么机会同时玩两把琴了，很开心有个可爱的妹子接受它，而且妹子也成了好朋友直到现在！
+换琴三个月后，10 月底，卖掉了我人生中的第一把贝斯，从慢慢学会弹根音，到学会 Slap，还陪我第一次演出，依依不舍，但自己换了 Fender 后确实没什么机会同时玩两把琴了，很开心有个可爱的妹子接受它，而且妹子也成了好朋友直到现在！
 
 ![没想到第一个联系我买琴的是妹子](https://cdn.chengpeiquan.com/my-netease/img/page1/9.jpg)
 
@@ -80,7 +80,7 @@ bgm:
 
 12 月的时候，在想念很久的改装车但又不太会配置的情况下，好邻居乐乐妹子在出车子，跟她收了过来，圆了我改装小 4 的梦，特别好骑！贼快，贼省力！
 
-![第二辆大行 412 ，改装版哈哈哈](https://cdn.chengpeiquan.com/my-netease/img/page1/13.jpg)
+![第二辆大行 412，改装版哈哈哈](https://cdn.chengpeiquan.com/my-netease/img/page1/13.jpg)
 
 2015 年就在这里到年底了，其实说实话，当初刚从鼠厂到猪厂的时候，遇到大话手游刚上线，从以前 6 点下班变成每天 9 点多 10 点下班，甚至从早上 8 点多直接待到第二天凌晨 1 点多，加班强度增加不少，有点 Hold 不住，但是生活里愉快的事情也挺多，工作以外的正向收益对于当时的自己来说，还是蛮值得的，于是慢慢的就留下来了。
 
@@ -112,7 +112,7 @@ Emmmm... 你们看，你们看，现在的我的头发，又是在这个时候�
 
 ![当一回跨省骑行者](https://cdn.chengpeiquan.com/my-netease/img/page2/5.jpg)
 
-![真的很 “公路之歌”](https://cdn.chengpeiquan.com/my-netease/img/page2/6.jpg)
+![真的很“公路之歌”](https://cdn.chengpeiquan.com/my-netease/img/page2/6.jpg)
 
 哈哈哈哈哈哈哈哈哈哈哈哈哈哈那次回来后，带给乐队的手信我竟然用这么粉嫩嫩的袋子装，少女心啊少女心！
 
@@ -130,7 +130,7 @@ Emmmm... 你们看，你们看，现在的我的头发，又是在这个时候�
 
 哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈哈……
 
-![一群 “靠谱” 的人](https://cdn.chengpeiquan.com/my-netease/img/page2/8.jpg)
+![一群“靠谱”的人](https://cdn.chengpeiquan.com/my-netease/img/page2/8.jpg)
 
 3 月初的时候，好声音广州海选开启，陪乐队主唱伟大去参赛，成绩还不错哈哈哈哈那次晋级了！
 
@@ -182,7 +182,7 @@ https://cdn.chengpeiquan.com/img/2024/11/202412221718092.jpg?x-oss-process=image
 
 ![一背包的 iPhone 奖品](https://cdn.chengpeiquan.com/my-netease/img/page2/18.jpg)
 
-5 月底，获得公司旅游名额，第一次出国（真的！），那一次，选择去韩国看美女（事实证明韩剧就是韩剧 hhhhhhhhhhhhhh ）。
+5 月底，获得公司旅游名额，第一次出国（真的！），那一次，选择去韩国看美女（事实证明韩剧就是韩剧 hhhhhhhhhhhhhh）。
 
 ![韩国真的啥都像广州](https://cdn.chengpeiquan.com/my-netease/img/page2/19.jpg)
 
@@ -260,11 +260,11 @@ After ：
 
 ![这个琴包真的好重](https://cdn.chengpeiquan.com/my-netease/img/page3/1.jpg)
 
-作为贝斯手，玩了这么久的贝斯才第一次购入 DI 效果器， Darkglass B7K 豪华版，好用！
+作为贝斯手，玩了这么久的贝斯才第一次购入 DI 效果器，Darkglass B7K 豪华版，好用！
 
 ![Darkglass B7K Ultra](https://cdn.chengpeiquan.com/my-netease/img/page3/2.jpg)
 
-随后，第一场演出，然后确定了乐队名字 “胸口碎大石” …… （丢，真的用了 2 年多这个名字）
+随后，第一场演出，然后确定了乐队名字“胸口碎大石” …… （丢，真的用了 2 年多这个名字）
 
 ![玩嗨了都喜欢踩音箱哈哈哈哈](https://cdn.chengpeiquan.com/my-netease/img/page3/3.jpg)
 
@@ -274,7 +274,7 @@ After ：
 
 3 月，带黑妹去绝育，这一块剃毛的正方形区域，好好笑哈哈哈哈哈哈……
 
-![哈哈哈哈哈哈哈哈哈哆啦A梦的百宝袋入口](https://cdn.chengpeiquan.com/my-netease/img/page3/5.jpg)
+![哈哈哈哈哈哈哈哈哈哆啦 A 梦的百宝袋入口](https://cdn.chengpeiquan.com/my-netease/img/page3/5.jpg)
 
 4 月，在公司弄到了一个排练房，乐队终于有个固定的地方可以排练了！！！
 
@@ -308,7 +308,7 @@ After ：
 
 ![很喜欢这张照片哈哈哈](https://cdn.chengpeiquan.com/my-netease/img/page3/15.jpg)
 
-7 月，购入了我的第三把贝斯，念念不忘的 Music Man ，依然是我到目前拥有的最贵的一把琴，两万大洋，但是音色、手感真的超棒！！！！！
+7 月，购入了我的第三把贝斯，念念不忘的 Music Man，依然是我到目前拥有的最贵的一把琴，两万大洋，但是音色、手感真的超棒！！！！！
 
 五弦贝斯玩起来果然比四弦要更爽！！！！果然乐器这种东西是一分钱一分货！害，不后悔！真的很值！！！
 
@@ -330,7 +330,7 @@ After ：
 
 ![芒果奶油蛋糕](https://cdn.chengpeiquan.com/my-netease/img/page3/22.jpg)
 
-9 月，痛仰终于来广州开了专场 Live ，感谢昕琳小姐姐陪我看演出哈哈哈哈！！！！
+9 月，痛仰终于来广州开了专场 Live，感谢昕琳小姐姐陪我看演出哈哈哈哈！！！！
 
 ![第一次看痛仰的演出](https://cdn.chengpeiquan.com/my-netease/img/page3/23.jpg)
 
@@ -368,11 +368,11 @@ After ：
 
 ![满脑子都是音乐](https://cdn.chengpeiquan.com/my-netease/img/page3/33.jpg)
 
-然后又很巧的，纹了留声机之后，郭老板给乐队搞了套静音排练系统，第一次接触这玩意，真 6 ！
+然后又很巧的，纹了留声机之后，郭老板给乐队搞了套静音排练系统，第一次接触这玩意，真 6！
 
 ![静音排练系统，牛逼！](https://cdn.chengpeiquan.com/my-netease/img/page3/34.jpg)
 
-最后， 2017 年的最后，我去了迷笛音乐节！！！为什么这么激动！因为，这一届之后，深圳再无迷笛！！！！
+最后，2017 年的最后，我去了迷笛音乐节！！！为什么这么激动！因为，这一届之后，深圳再无迷笛！！！！
 
 而且这次主要是奔着扭曲机器去的，去年才知道有这支牛逼的乐队，没想到年底就有他们的演出，虽然第一次参加音乐节，一个人去有点怂，但还是去了，幸亏去了！！！
 
@@ -386,7 +386,7 @@ After ：
 
 2018 年 1 月，首次把新金属带上网易的舞台，我们来自地下，现在站在了你们的面前。
 
-长达 10 分钟的扭曲机器的《镜子中》，给足了贝斯手存在感！！！你现在在听的 BGM ，就是镜子中的纯音乐版本！！！
+长达 10 分钟的扭曲机器的《镜子中》，给足了贝斯手存在感！！！你现在在听的 BGM，就是镜子中的纯音乐版本！！！
 
 ![背着新琴演出](https://cdn.chengpeiquan.com/my-netease/img/page4/1.jpg)
 
@@ -408,7 +408,7 @@ After ：
 
 ![小姐姐？](https://cdn.chengpeiquan.com/my-netease/img/page4/6.jpg)
 
-8 月， Johnny 给我加了第五个图案，大臂内侧这个位置好痛哈哈哈哈哈哈哈，可能是太嫩了这个部位。
+8 月，Johnny 给我加了第五个图案，大臂内侧这个位置好痛哈哈哈哈哈哈哈，可能是太嫩了这个部位。
 
 ![坚如磐石](https://cdn.chengpeiquan.com/my-netease/img/page4/7.jpg)
 
@@ -420,7 +420,7 @@ After ：
 
 ![背影真的好美](https://cdn.chengpeiquan.com/my-netease/img/page4/10.jpg)
 
-随后，跑去澳洲给自己过了个生日，第一次学会了如何自助通关，感谢 Cathy 在此之前的全程指导哈哈哈哈，还有 Amy 、鹏哥、万哥的带玩！
+随后，跑去澳洲给自己过了个生日，第一次学会了如何自助通关，感谢 Cathy 在此之前的全程指导哈哈哈哈，还有 Amy、鹏哥、万哥的带玩！
 
 ![第一次在澳洲过生日](https://cdn.chengpeiquan.com/my-netease/img/page4/11.jpg)
 
@@ -450,7 +450,7 @@ After ：
 
 ![永远的摇滚手势](https://cdn.chengpeiquan.com/my-netease/img/page4/19.jpg)
 
-11 月 11 日，扭机的广州专场 Live ，燥翻了整个夜晚！！！
+11 月 11 日，扭机的广州专场 Live，燥翻了整个夜晚！！！
 
 ![一年内看了两次扭机现场](https://cdn.chengpeiquan.com/my-netease/img/page4/20.jpg)
 
@@ -546,7 +546,7 @@ After ：
 
 ![我爱榴莲](https://cdn.chengpeiquan.com/my-netease/img/page5/17.jpg)
 
-啊对了！ 5 月 17 号，在网易云音乐的【因乐交友】小程序上面，认识了我师妹，一个听歌习惯、生活习惯、吃饭口味、专业技能都基本一样，听核的小姑娘。
+啊对了！5 月 17 号，在网易云音乐的【因乐交友】小程序上面，认识了我师妹，一个听歌习惯、生活习惯、吃饭口味、专业技能都基本一样，听核的小姑娘。
 
 ![好可爱的师妹！](https://cdn.chengpeiquan.com/my-netease/img/page5/18.jpg)
 
@@ -568,7 +568,7 @@ After ：
 
 ## 2020 年
 
-2020 ，开年遇上疫情，开始戴口罩的生活，哪也不能去，难受。
+2020，开年遇上疫情，开始戴口罩的生活，哪也不能去，难受。
 
 ![这段时间很喜欢爆炸头哈哈哈](https://cdn.chengpeiquan.com/my-netease/img/page6/1.jpg)
 
@@ -580,7 +580,7 @@ After ：
 
 3 月疫情好转，终于可以回广州了，身体也刚好康复。
 
-疫情期间闲下来思考了很多，从这两年的工作内容、产品线业务情况、发展方向等等，思考了蛮多东西，代码越写越少， PPT 越写越多，这不是我想要的生活，还是决定趁年轻，多考虑一下个人发展，继续深造。
+疫情期间闲下来思考了很多，从这两年的工作内容、产品线业务情况、发展方向等等，思考了蛮多东西，代码越写越少，PPT 越写越多，这不是我想要的生活，还是决定趁年轻，多考虑一下个人发展，继续深造。
 
 这个 6 月，在入职五周年之际，选择了离开。
 

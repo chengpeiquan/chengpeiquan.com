@@ -1,7 +1,7 @@
 ---
-title: 阿里云ECS从香港迁移至国内节点实战教程
-desc: 之前因为贪图管理上的方便，一直把这个博客的服务器假设在香港那边，其实速度体验和稳定性啥的都挺好，不过最近打算给博客上线一个小程序版本，受于腾讯的政策要求，必须备案和接入https，考虑了一下，看了一下国内地区的ECS价格，刚好有优惠，所以决定做一个迁移。
-keywords: 阿里云ESC迁移,阿里云迁移,阿里云服务器迁移
+title: 阿里云 ECS 从香港迁移至国内节点实战教程
+desc: 之前因为贪图管理上的方便，一直把这个博客的服务器假设在香港那边，其实速度体验和稳定性啥的都挺好，不过最近打算给博客上线一个小程序版本，受于腾讯的政策要求，必须备案和接入 https，考虑了一下，看了一下国内地区的 ECS 价格，刚好有优惠，所以决定做一个迁移。
+keywords: 阿里云 ESC 迁移，阿里云迁移，阿里云服务器迁移
 date: 2020-02-28 18:10:00
 cover: https://cdn.chengpeiquan.com/img/2020/02/1-1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -17,11 +17,11 @@ maybeLegacy: true
 
 迁移前需要对原来的服务器上的数据做备份，主要操作是创建快照和生成镜像。
 
-1、访问原来的香港 ECS 实例，在“实例管理-本实例磁盘”，点击“创建快照”。
+1、访问原来的香港 ECS 实例，在“实例管理 - 本实例磁盘”，点击“创建快照”。
 
 ![](https://cdn.chengpeiquan.com/img/2020/02/1-2.jpg?x-oss-process=image/interlace,1)
 
-2、然后切换到“本实例快照”列表，等待该快照进度 100%之后，对这个快照“创建自定义镜像”。
+2、然后切换到“本实例快照”列表，等待该快照进度 100% 之后，对这个快照“创建自定义镜像”。
 
 ![](https://cdn.chengpeiquan.com/img/2020/02/2.jpg?x-oss-process=image/interlace,1)
 
@@ -35,11 +35,11 @@ maybeLegacy: true
 
 ![](https://cdn.chengpeiquan.com/img/2020/02/5.jpg?x-oss-process=image/interlace,1)
 
-2、 继续在实例管理这个界面，配置信息的“更多”里面，选择“更换操作系统”
+2、继续在实例管理这个界面，配置信息的“更多”里面，选择“更换操作系统”
 
 ![](https://cdn.chengpeiquan.com/img/2020/02/6.jpg?x-oss-process=image/interlace,1)
 
-3、 选择刚刚复制过来的自定义镜像
+3、选择刚刚复制过来的自定义镜像
 
 ![](https://cdn.chengpeiquan.com/img/2020/02/7.jpg?x-oss-process=image/interlace,1)
 

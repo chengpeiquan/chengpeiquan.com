@@ -1,7 +1,7 @@
 ---
-title: Vue-CLI脚手架3.0升级小结（含Win版Node升级与PowerShell踩坑记录）
-desc: Vue脚手架3.0出来也蛮久了，秉着前人先踩坑的习惯，最近才开始升级。整个过程还是蛮顺利的，不过也有一些小小的问题，简单记录起来。
-keywords: vue cli 3.0 升级,vue cli 升级报错
+title: Vue-CLI 脚手架 3.0 升级小结（含 Win 版 Node 升级与 PowerShell 踩坑记录）
+desc: Vue 脚手架 3.0 出来也蛮久了，秉着前人先踩坑的习惯，最近才开始升级。整个过程还是蛮顺利的，不过也有一些小小的问题，简单记录起来。
+keywords: vue cli 3.0 升级，vue cli 升级报错
 date: 2018-11-21 19:50:00
 cover: https://cdn.chengpeiquan.com/img/2018/11/1-2.jpg?x-oss-process=image/interlace,1
 categories:
@@ -51,7 +51,7 @@ Vue-cli 3.0 需要 8.9 或者更高的 node，官方推荐 8.11+，我 check 了
 
 并且这个问题，百度和谷歌都找不到原因，根本没有人提问，我能怎么办，我很绝望啊！
 
-幸亏天无绝人之路，有位同事对 PowerShell 比较熟，一眼就帮我看出问题所在，是@引起的，在 CMD 是可以直接这么安装，但是在 PS，@是个特殊字符，需要进行转义，需要在@前面加上\`，再次尝试 ，转义后立即可以安装了，感动到哭。
+幸亏天无绝人之路，有位同事对 PowerShell 比较熟，一眼就帮我看出问题所在，是@引起的，在 CMD 是可以直接这么安装，但是在 PS，@是个特殊字符，需要进行转义，需要在@前面加上\`，再次尝试，转义后立即可以安装了，感动到哭。
 
 ![](https://cdn.chengpeiquan.com/img/2018/11/4.jpg?x-oss-process=image/interlace,1)
 

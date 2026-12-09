@@ -1,7 +1,7 @@
 ---
-title: 用Vite更简单的解决Vue3项目的预渲染问题
+title: 用 Vite 更简单的解决 Vue3 项目的预渲染问题
 desc: 之前 Webpack 项目经常会用到预渲染，现在团队都开始用 Vite 了，所以弄一个基于 Vite 的 Vue 3 预渲染 demo 可以参考。
-keywords: Vite,预渲染,Vite预渲染,Vue3预渲染
+keywords: Vite，预渲染，Vite 预渲染，Vue3 预渲染
 date: 2022-06-02 14:59:00
 cover: https://cdn.chengpeiquan.com/img/2022/06/20220605213042.jpg?x-oss-process=image/interlace,1
 categories:
@@ -72,7 +72,7 @@ maybeLegacy: true
 
 ## SEO 优化
 
-做预渲染为的就是做 SEO ，所以需要自己提前配置好 SEO 的 TKD 三大要素，这里我也是放在 `src/router` 目录下一起管理了。
+做预渲染为的就是做 SEO，所以需要自己提前配置好 SEO 的 TKD 三大要素，这里我也是放在 `src/router` 目录下一起管理了。
 
 实现逻辑见 [预渲染](#预渲染) 部分的说明，这里是以最终每个页面的相对路径来判断要写入的 TKD 信息的。
 
@@ -82,7 +82,7 @@ export default [
     url: '/',
     title: '首页',
     description: '这是首页',
-    keywords: ['关键词1', '关键词2'],
+    keywords: ['关键词 1', '关键词 2'],
   },
   // ...
 ]
@@ -96,7 +96,7 @@ export default [
 
 运行 `npm run generate` ，可以把 `dist/static` 作为静态站点部署。
 
-当然我也封装了 `npm run build` 一次性编译所有平台（ Client / Server / Static ）。
+当然我也封装了 `npm run build` 一次性编译所有平台（Client / Server / Static）。
 
 详见： [package.json](https://github.com/chengpeiquan/vite-vue3-prerender-demo/blob/main/package.json) 里的 `scripts` 部分。
 

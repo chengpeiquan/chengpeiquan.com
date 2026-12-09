@@ -1,7 +1,7 @@
 ---
-title: 把node脚本打包成exe文件 在无node环境的机器上运行
+title: 把 node 脚本打包成 exe 文件 在无 node 环境的机器上运行
 desc: 有时候做的一些活动页面，会涉及到数据存储，虽然有一套公共业务接口，具备对应的数据导出，但是活动这种东西，一向没有那么中规中矩，总会有那么几次无法用公共接口来满足，遇到一些需要定制的情况，在赶工期的时候就只能是先满足数据录入需要部分，保证顺利上线，至于数据的导出，那往往是不在考虑范围的。
-keywords: node打包exe,js打包exe,pkg如何使用
+keywords: node 打包 exe,js 打包 exe,pkg 如何使用
 date: 2019-10-02 10:48:00
 cover: https://cdn.chengpeiquan.com/img/2019/10/1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -26,16 +26,16 @@ maybeLegacy: true
 使用方式也很简单：
 
 ```javascript
-// 全局安装pkg
+// 全局安装 pkg
 npm install -g pkg
 
 // 进入你的项目目录
 cd project
 
-// 执行打包exe文件，其中start.js就是你的入口文件
+// 执行打包 exe 文件，其中 start.js 就是你的入口文件
 pkg -t win start.js
 
-// 如果你需要支持win/linux/mac多个平台的话，就执行这一句
+// 如果你需要支持 win/linux/mac 多个平台的话，就执行这一句
 pkg start.js
 ```
 

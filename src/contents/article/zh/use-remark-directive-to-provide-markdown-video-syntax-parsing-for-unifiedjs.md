@@ -1,6 +1,6 @@
 ---
 title: 使用 remark-directive 为 Unifiedjs 提供 Markdown 视频语法的解析
-desc: 最近对博客进行了一次技术栈迁移， Markdown Parser 的整个工作流程都是自己管理的，包括不同结果的输出，例如：提供给 RSS 订阅用的 HTML ，提供给列表和搜索用的 Metadata ，以及提供给详情页作为 React 组件渲染内容用的 JSX ，这些过程并不算复杂，事实上进展确实是很顺利，但是在我以为即将大功告成之际，突然发现渲染出来的内容少了一个东西：我的视频呢？
+desc: 最近对博客进行了一次技术栈迁移，Markdown Parser 的整个工作流程都是自己管理的，包括不同结果的输出，例如：提供给 RSS 订阅用的 HTML，提供给列表和搜索用的 Metadata，以及提供给详情页作为 React 组件渲染内容用的 JSX，这些过程并不算复杂，事实上进展确实是很顺利，但是在我以为即将大功告成之际，突然发现渲染出来的内容少了一个东西：我的视频呢？
 keywords: markdown video,unifiedjs video,remarkjs video,rehypejs video
 date: 2024-11-10 01:34:05
 cover: https://cdn.chengpeiquan.com/img/2024/11/202411100141298.jpg?x-oss-process=image/interlace,1
@@ -11,13 +11,13 @@ maybeLegacy: true
 
 最近对博客进行了一次技术栈迁移，其中对 Markdown 的解析渲染支持也从 [Markdown-it](https://github.com/markdown-it) 系列迁移至 [Unifiedjs](https://github.com/unifiedjs) 系列，在 Unified 的工作流程里，又包含了处理 Markdown 的 [Remarkjs](https://github.com/remarkjs) 系列以及处理 HTML 的 [Rehypejs](https://github.com/rehypejs) 系列。
 
-在博客里， Markdown Parser 的整个工作流程都是自己管理的，包括不同结果的输出，例如：提供给 RSS 订阅用的 HTML ，提供给列表和搜索用的 Metadata ，以及提供给详情页作为 React 组件渲染内容用的 JSX ，这些过程并不算复杂，事实上进展确实是很顺利，但是在我以为即将大功告成之际，突然发现渲染出来的内容少了一个东西：我的视频呢？
+在博客里，Markdown Parser 的整个工作流程都是自己管理的，包括不同结果的输出，例如：提供给 RSS 订阅用的 HTML，提供给列表和搜索用的 Metadata，以及提供给详情页作为 React 组件渲染内容用的 JSX，这些过程并不算复杂，事实上进展确实是很顺利，但是在我以为即将大功告成之际，突然发现渲染出来的内容少了一个东西：我的视频呢？
 
 ## 改版前的表现
 
-改版之前是使用 Markdown-it 作为技术栈， Markdown 代码与 HTML 代码的相处非常和谐，对于没有 Markdown 原生语法支持的 HTML 标签，都可以直接编写 HTML 代码进行渲染，内嵌视频最初就是这样子实现的。
+改版之前是使用 Markdown-it 作为技术栈，Markdown 代码与 HTML 代码的相处非常和谐，对于没有 Markdown 原生语法支持的 HTML 标签，都可以直接编写 HTML 代码进行渲染，内嵌视频最初就是这样子实现的。
 
-像这样，在 Markdown 里直接编写 HTML 代码，即可直接输出 HTML 。
+像这样，在 Markdown 里直接编写 HTML 代码，即可直接输出 HTML。
 
 ```md
 <video 
@@ -35,17 +35,17 @@ maybeLegacy: true
 
 像我这种 Parser 流程比较长，中间处理环节还是动态变化的情况，很怕这些奇怪的问题，但还好 Unified 的设计非常清晰，先了解一下实现原理，更方便找到问题的原因。上面提到了 Unified 包含了 Remark 和 Rehype 两个系列的工作流，因为在 Unified 生态的工作过程中，都是基于 AST 语法树工作，可以简单地理解为：
 
-1. 先由 Remark 负责把 Markdown 文件的内容转为 MDAST ，在这个过程中所有代码都是围绕 Markdown 工作
+1. 先由 Remark 负责把 Markdown 文件的内容转为 MDAST，在这个过程中所有代码都是围绕 Markdown 工作
 2. 再通过中间插件 [remark-rehype](https://github.com/remarkjs/remark-rehype) ，把 MDAST 转为 HAST
-3. 最终由 Rehype 处理 HAST ，自此阶段开始，所有工作都是围绕 HTML 展开，最终输出什么样的结果也是在这个阶段处理
+3. 最终由 Rehype 处理 HAST，自此阶段开始，所有工作都是围绕 HTML 展开，最终输出什么样的结果也是在这个阶段处理
 
-以上流程可以反过来，也就是先处理 HTML 再还原为 Markdown ，如果是这种流程，中间插件需要更换为 [rehype-remark](https://github.com/rehypejs/rehype-remark) 。
+以上流程可以反过来，也就是先处理 HTML 再还原为 Markdown，如果是这种流程，中间插件需要更换为 [rehype-remark](https://github.com/rehypejs/rehype-remark) 。
 
 > 名词解释：
 >
-> MDAST —— Markdown Abstract Syntax Tree ， Markdown 抽象语法树
+> MDAST —— Markdown Abstract Syntax Tree，Markdown 抽象语法树
 >
-> HAST —— Hypertext Abstract Syntax Tree ，超文本抽象语法树
+> HAST —— Hypertext Abstract Syntax Tree，超文本抽象语法树
 
 ## 问题的排查
 
@@ -78,7 +78,7 @@ const remarkPlugins: PluggableList = [
 ]
 ```
 
-因此先仅启用 remarkPlugins ，发现一切正常，继续启用 remarkRehypePlugins ，就出问题了， Markdown 里的 `<video />` 标签被过滤了。
+因此先仅启用 remarkPlugins，发现一切正常，继续启用 remarkRehypePlugins，就出问题了，Markdown 里的 `<video />` 标签被过滤了。
 
 所以我在 remark-rehype 的文档里找到了关于 HTML 标签过滤的说明：
 
@@ -109,9 +109,9 @@ const remarkRehypePlugins: PluggableList = [
 
 在 [remark-rehype](https://github.com/remarkjs/remark-rehype) 的文档里，描述 `allowDangerousHtml` 部分提及到了另外一个插件： [rehype-raw](https://github.com/rehypejs/rehype-raw) 。
 
-这个插件很适合希望支持渲染嵌入在 Markdown 里的 HTML（需要传递 `allowDangerousHtml: true` 给 remark-rehype ）,它可以获取 Markdown 里的 HTML 字符串并将它们作为实际节点包含到 HAST 中。
+这个插件很适合希望支持渲染嵌入在 Markdown 里的 HTML（需要传递 `allowDangerousHtml: true` 给 remark-rehype）,它可以获取 Markdown 里的 HTML 字符串并将它们作为实际节点包含到 HAST 中。
 
-在开启 allowDangerousHtml 选项时， Markdown 里的 HTML 代码仅作为半标准节点嵌入 HAST 中 `raw` 属性，但配合这个插件，可以将原始的 HTML 字符串解析为标准的 HAST 节点。
+在开启 allowDangerousHtml 选项时，Markdown 里的 HTML 代码仅作为半标准节点嵌入 HAST 中 `raw` 属性，但配合这个插件，可以将原始的 HTML 字符串解析为标准的 HAST 节点。
 
 处理过程需要依赖一个完整的 HTML 解析器（详见 [parse5](https://github.com/inikulin/parse5) ），它将完全按照浏览器解析的方式重新创建抽象语法树，同时保持原始数据和位置信息完好无损。
 

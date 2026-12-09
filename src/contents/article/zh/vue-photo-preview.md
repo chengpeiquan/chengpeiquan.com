@@ -1,7 +1,7 @@
 ---
-title: Vue插件安利：看大图插件vue-photo-preview
-desc: 最近一段时间，涉及到看大图功能的需求，用的比较多的一款看大图插件，PC和移动端适配良好，之前也用过一些别的插件，但还是这个方便，也比较轻量级。
-keywords: vue看大图,vue photo preview,vue图片放大
+title: Vue 插件安利：看大图插件 vue-photo-preview
+desc: 最近一段时间，涉及到看大图功能的需求，用的比较多的一款看大图插件，PC 和移动端适配良好，之前也用过一些别的插件，但还是这个方便，也比较轻量级。
+keywords: vue 看大图，vue photo preview,vue 图片放大
 date: 2019-09-15 11:10:00
 cover: https://cdn.chengpeiquan.com/img/2019/09/1-1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -18,15 +18,15 @@ maybeLegacy: true
 <h2>使用方式</h2>
 
 ```javascript
-// 在node，CD进项目目录，安装插件
+// 在 node，CD 进项目目录，安装插件
 npm install vue-photo-preview --save
 
-// 在main.js引入插件
+// 在 main.js 引入插件
 import preview from 'vue-photo-preview';
 import 'vue-photo-preview/dist/skin.css';
 Vue.use(preview);
 
-// 在vue组件里，调用看大图功能，就可以直接生效
+// 在 vue 组件里，调用看大图功能，就可以直接生效
 <img src="xxx.jpg?x-oss-process=image/interlace,1" preview="0" />
 
 // 另外，如果图片是从接口请求回来的，记得在处理好数据后，刷新一下

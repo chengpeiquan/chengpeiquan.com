@@ -1,5 +1,5 @@
 ---
-title: 重构于Vite
+title: 重构于 Vite
 desc: 从 2021 年元旦 Vite 发布 2.0 Beta 版就一直在关注 Vite 的动态，借着春节放假有时间，而且 Vue 3.0 和 Vite 2.0 都才大版本更新上线不久，预感后面会火，先开荒尝试一波，也当给以后工作上的业务先提前踩踩坑，对博客做了第三次重构，这一次把客户端和服务端都重新写了，由 PHP 的 LNMP 全家桶全部换成了前端侧的技术栈。
 keywords: vite,vite ssr,vite ssg,vite blog
 date: 2021-02-18 23:54:00
@@ -12,11 +12,11 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 从 2021 年元旦 Vite 发布 2.0 Beta 版就一直在关注 Vite 的动态，借着春节放假有时间，而且 Vue 3.0 和 Vite 2.0 都才大版本更新上线不久，预感后面会火，先开荒尝试一波，也当给以后工作上的业务先提前踩踩坑，对博客做了第三次重构，这一次把客户端和服务端都重新写了，由 PHP 的 LNMP 全家桶全部换成了前端侧的技术栈。
 
-在经历了春节假期每天大概花 2 ~ 3 小时的投入，终于如期上线，第一个版本是发布于 2 月 14 日情人节 ，算是给自己的情人节礼物，当时是先部署在我闲置的香港服务器做了一波测试服调试，期间做了一些体验上的优化，然后 2 月 18 日 在休假的最后一天，部署到我正式服务器上了。
+在经历了春节假期每天大概花 2 ~ 3 小时的投入，终于如期上线，第一个版本是发布于 2 月 14 日情人节，算是给自己的情人节礼物，当时是先部署在我闲置的香港服务器做了一波测试服调试，期间做了一些体验上的优化，然后 2 月 18 日 在休假的最后一天，部署到我正式服务器上了。
 
 而且特别巧的是，这一天也是 Vite 2.0 正式版发布的日子：[Vite 2.0 发布了 - 尤雨溪](https://zhuanlan.zhihu.com/p/351147547)，同一天上线，就感觉特别美好，值得纪念。
 
-![LightHouse的打分](https://cdn.chengpeiquan.com/img/2021/01/20210222114853.jpg?x-oss-process=image/interlace,1)
+![LightHouse 的打分](https://cdn.chengpeiquan.com/img/2021/01/20210222114853.jpg?x-oss-process=image/interlace,1)
 
 ## 运作流程
 
@@ -28,15 +28,15 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 这次重构，并非是因为放假有空就找点事情做，而是带着几个目的来的：
 
-1. 提前开荒 [Vite 2.0](https://github.com/vitejs/vite) ，为公司后续的业务提前踩坑，可以为团队进行技术选型提供帮助，因为之前我在做 JSSDK、Vue Plugin 的时候，已经开始脱离 Webpack，用 [Rollup](https://github.com/rollup/rollup) 作为构建工具，而 Vite 正是基于 Rollup ，不仅构建速度非常快，而且也像 Webpack 一样提供了热更新，对于一线开发来说，体验上是非常好的，而且它还是 Vue 团队大力推广的新工具，这让我很有兴趣去研究它。
+1. 提前开荒 [Vite 2.0](https://github.com/vitejs/vite) ，为公司后续的业务提前踩坑，可以为团队进行技术选型提供帮助，因为之前我在做 JSSDK、Vue Plugin 的时候，已经开始脱离 Webpack，用 [Rollup](https://github.com/rollup/rollup) 作为构建工具，而 Vite 正是基于 Rollup，不仅构建速度非常快，而且也像 Webpack 一样提供了热更新，对于一线开发来说，体验上是非常好的，而且它还是 Vue 团队大力推广的新工具，这让我很有兴趣去研究它。
 
-2. 了解一下当前的一些新生的前端工具，比如 UI 框架方面之前一直停留在适合 B 端产品的 Ant-Design、 Vuetify 、 饿了么等等，说实话我做 B 端产品的时候才会用，面向 C 端因为有设计稿，我基本上都是手写样式，听闻新一代的 UI 框架 [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) 已经有一段时间了，虽然很奇怪为什么还会回到十年前一样用原子类的 class，“开倒车” 竟然还有 3 万多的 Star，让我非常的好奇到底为什么，结果一用，真香！没错，这次博客的样式，就是用的 Tailwind 。 还有像 CSS 预处理器之前也一直停留在 Sass / Less / Stylus 三驾马车，这一次我抛弃了他们，用上了 [PostCSS Language](https://github.com/postcss/postcss) + [CSS Variable](https://developer.mozilla.org/zh-CN/docs/Web/CSS/--*)，也是真香！
+2. 了解一下当前的一些新生的前端工具，比如 UI 框架方面之前一直停留在适合 B 端产品的 Ant-Design、Vuetify、饿了么等等，说实话我做 B 端产品的时候才会用，面向 C 端因为有设计稿，我基本上都是手写样式，听闻新一代的 UI 框架 [Tailwind CSS](https://github.com/tailwindlabs/tailwindcss) 已经有一段时间了，虽然很奇怪为什么还会回到十年前一样用原子类的 class，“开倒车”竟然还有 3 万多的 Star，让我非常的好奇到底为什么，结果一用，真香！没错，这次博客的样式，就是用的 Tailwind。还有像 CSS 预处理器之前也一直停留在 Sass / Less / Stylus 三驾马车，这一次我抛弃了他们，用上了 [PostCSS Language](https://github.com/postcss/postcss) + [CSS Variable](https://developer.mozilla.org/zh-CN/docs/Web/CSS/--*)，也是真香！
 
 3. 借此机会多了解一下生产环境的服务端开发，公司业务几乎没有机会让自己实操服务端，所以大部分情况下都是在跑本机的 Server，很多场景是开发环境下遇不到的，要想进步，还是要多在生产环境磨练。
 
 4. 接触更多优秀的开源作品，比如代码语法高亮之前一直只知道 [highlight.js](https://github.com/highlightjs/highlight.js) （因为 WordPress 的高亮插件就是用这个……），这一次我是用了 [prism](https://github.com/PrismJS/prism) ，更小巧，颗粒度更细，虽然目前还没有太多时间去定制代码高亮的配色，不过后面有时间想要处理，prism 会更加方便。
 
-5. 享受从 0 到 1 搭建脚手架的一个过程，目前这个版本算是实现一个简易版的 VuePress ，但是如果一直使用开箱即用的 VuePress ，很多时候并没有想去了解那些功能是怎么实现的，或者用哪些工具可以实现想要的功能（Btw: 我自从用了 Vue-CLI 之后就很久没自己配置 Webpack 了，直到 Rollup 的时候才算重新玩转了一次，这一次的 Vite 又是新的体验）
+5. 享受从 0 到 1 搭建脚手架的一个过程，目前这个版本算是实现一个简易版的 VuePress，但是如果一直使用开箱即用的 VuePress，很多时候并没有想去了解那些功能是怎么实现的，或者用哪些工具可以实现想要的功能（Btw: 我自从用了 Vue-CLI 之后就很久没自己配置 Webpack 了，直到 Rollup 的时候才算重新玩转了一次，这一次的 Vite 又是新的体验）
 
 更多的更多，尽在未来，这肯定不是最后的一个版本，还有非常大的优化空间。
 
@@ -44,7 +44,7 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 其实去年就有想法要对博客做一波改版，但有几个原因导致一拖再拖，一个是因为业务比较忙（这个没办法，工作为重），一个是懒（主要是懒得去思考怎么设计，当然期间有在考虑一些不同的落地方案），还有一个主要的原因是当时 Vue 3.0 刚发布，我当时主要的精力放在踩坑体验 3.0，那段时间，大部分的时间和精力都放在撰写 [Vue3.0 学习教程与实战案例](https://vue3.chengpeiquan.com/) 上面去了，休息时间有限，能够闲下来的时间也只有下班回来和周末，除掉一些自己的事情外，留下来捣鼓新东西的时间并不算很多，只能先押后了。
 
-相比 2018 年那次改版，当时只是单纯想重新弄一个干净的博客写东西，这一次的目标是比较明确了，就是从基于 PHP 的 WordPress，用前端的技术栈全部重构一遍，做一个纯前端的博客出来，当然还要保留 SEO ，就要求还要上 SSR（Server Side Render） 或者 SSG（Server Side Generation） 。
+相比 2018 年那次改版，当时只是单纯想重新弄一个干净的博客写东西，这一次的目标是比较明确了，就是从基于 PHP 的 WordPress，用前端的技术栈全部重构一遍，做一个纯前端的博客出来，当然还要保留 SEO，就要求还要上 SSR（Server Side Render）或者 SSG（Server Side Generation） 。
 
 ## 技术栈的选择
 
@@ -54,15 +54,15 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 ### 基于 SSR
 
-虽然在此之前考虑过几个方案，最开始是优先考虑做 SSR ，考虑过 [Nuxt](https://github.com/nuxt/nuxt.js) 、[Vapper](https://github.com/shuidi-fed/vapper) 等一些比较流行的开箱即用的 SSR 框架，但这些框架目前都还在弄 Vue 2.0，甚至部分框架看起来有点 “弃坑” 的趋势（背靠字节大厂的 Vapper 居然一年多没更新了 emm…… ）。
+虽然在此之前考虑过几个方案，最开始是优先考虑做 SSR，考虑过 [Nuxt](https://github.com/nuxt/nuxt.js) 、[Vapper](https://github.com/shuidi-fed/vapper) 等一些比较流行的开箱即用的 SSR 框架，但这些框架目前都还在弄 Vue 2.0，甚至部分框架看起来有点“弃坑”的趋势（背靠字节大厂的 Vapper 居然一年多没更新了 emm…… ）。
 
-加上搞 SSR 的话，服务器成本比较高，我的低配 ECS 可能 Hold 不住，好好玩一玩的话还要投点钱，想了想先算了，那么退而求次就是上 SSG 。
+加上搞 SSR 的话，服务器成本比较高，我的低配 ECS 可能 Hold 不住，好好玩一玩的话还要投点钱，想了想先算了，那么退而求次就是上 SSG。
 
 ### 基于 SSG
 
 玩转 SSG 也是有考虑过一些开箱即用的 SSG 框架，比如用的人最多的 [Hexo](https://github.com/hexojs/hexo)，但我本身一直对 Hexo 不太感兴趣，而且似乎满大街随便找一个独立博客都是基于 Hexo 的，模板也千篇一律，缺乏个人特色。
 
-好友小毅 [@chawyehsu](https://github.com/chawyehsu) 安利的 [Saber](https://github.com/saberland/saber)，跑了个 demo 玩了一下，觉得真的蛮不错的，原本打算就直接用 Saber 的，不过目前 Saber 还是以 Vue 2.0 为主（听说下个版本会支持 3.0 ，不过也不知道什么时候会发布），由于内心实在是非常想用 Vue3 ，所以这个方案最终作为备选。
+好友小毅 [@chawyehsu](https://github.com/chawyehsu) 安利的 [Saber](https://github.com/saberland/saber)，跑了个 demo 玩了一下，觉得真的蛮不错的，原本打算就直接用 Saber 的，不过目前 Saber 还是以 Vue 2.0 为主（听说下个版本会支持 3.0，不过也不知道什么时候会发布），由于内心实在是非常想用 Vue3，所以这个方案最终作为备选。
 
 好吧，对 3.0 的执念，还让我想起两个 Vue 官方的作品：[VuePress](https://github.com/vuejs/vuepress) 和它的弟弟 [VitePress](https://github.com/vuejs/vitepress)，他们的新版本都是基于 Vue 3.0，而且已经可以用了，但一直以来我觉得它们都更适合用来写项目文档……
 
@@ -70,7 +70,7 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 期间，Vite 官网在 2.0 Beta 版发布后，也新增了一 Part [Server-Side Rendering | Vite](https://vitejs.dev/guide/ssr.html) 指导如何实现 Vite SSR，我觉得可行。
 
-加上有两个开源项目让我非常感兴趣，一个是 [vite-ssr](https://github.com/frandiox/vite-ssr)，一个是 [vite-ssg](https://github.com/antfu/vite-ssg)，我也分别对他们跑了 demo ，很给力，So，最后决定基于这两个开源项目之一，选择自己搭脚手架……
+加上有两个开源项目让我非常感兴趣，一个是 [vite-ssr](https://github.com/frandiox/vite-ssr)，一个是 [vite-ssg](https://github.com/antfu/vite-ssg)，我也分别对他们跑了 demo，很给力，So，最后决定基于这两个开源项目之一，选择自己搭脚手架……
 
 最终用到的核心技术是：
 
@@ -89,11 +89,11 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 其实 [Vue-CLI](https://github.com/vuejs/vue-cli) 对 Vue 3.0 的支持已经非常好了，我的 [Vue 3.0 教程](https://vue3.chengpeiquan.com/) 也是基于 Vue-CLI 写的。
 
-之所以选择 Vite，一方面是它的构建速度真的比 [Webpack](https://github.com/webpack/webpack) 要快好多，另一方面是，自从 Vue 3.0 推出以来， Vue 官方团队就一直在投入精力优化和宣传 Vite，尽管 1.0 版本的功能和生态不如人意，但超快的构建速度已经体现了出来。
+之所以选择 Vite，一方面是它的构建速度真的比 [Webpack](https://github.com/webpack/webpack) 要快好多，另一方面是，自从 Vue 3.0 推出以来，Vue 官方团队就一直在投入精力优化和宣传 Vite，尽管 1.0 版本的功能和生态不如人意，但超快的构建速度已经体现了出来。
 
-加上在我准备动手重构的时候官方刚好发布了 2.0 大更新，对比了 1.0 简直是质的飞跃，让我非常感兴趣，而且按照目前官方团队的态度，我觉得后面 Vite 会逐步代替 Vue-CLI ，提前了解，提前踩坑，对以后的工作也有帮助。
+加上在我准备动手重构的时候官方刚好发布了 2.0 大更新，对比了 1.0 简直是质的飞跃，让我非常感兴趣，而且按照目前官方团队的态度，我觉得后面 Vite 会逐步代替 Vue-CLI，提前了解，提前踩坑，对以后的工作也有帮助。
 
-而且在生态方面，Vite 2.0 的各种支持都算很完善了，不得不说整个春节期间，Vue 团队的人都在忙着给 Vite 2.0 干活，我在春节提的 Issue，基本上 2 ~ 3 小时就能给我回应，解决问题速度非常快（大过年的耶！），重构过程感觉自己拥有一个强大的技术支持团队一样!
+而且在生态方面，Vite 2.0 的各种支持都算很完善了，不得不说整个春节期间，Vue 团队的人都在忙着给 Vite 2.0 干活，我在春节提的 Issue，基本上 2 ~ 3 小时就能给我回应，解决问题速度非常快（大过年的耶！），重构过程感觉自己拥有一个强大的技术支持团队一样！
 
 开荒虽然辛苦，但也有另一番乐趣！
 
@@ -101,7 +101,7 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 这是在选择合适的构建工具之后，应该考虑的第二件事。
 
-个人博客之前一直选择用 WordPress ，一方面除了有 [LNMP](https://github.com/licess/lnmp) 一键部署等快速搭建方案，和各种各样的模板之外，主要也是归功于 WP 对 SEO 的支持也是非常好，我这个博客的日常访问都是来自于搜索引擎。
+个人博客之前一直选择用 WordPress，一方面除了有 [LNMP](https://github.com/licess/lnmp) 一键部署等快速搭建方案，和各种各样的模板之外，主要也是归功于 WP 对 SEO 的支持也是非常好，我这个博客的日常访问都是来自于搜索引擎。
 
 单纯选择用 Vue 3.0 重新开发 SPA 应用肯定会丢失 SEO，所以才有了前面的 [技术栈的选择](#技术栈的选择)，本次是通过 SSG 方案来落地服务端渲染。
 
@@ -111,7 +111,7 @@ repo: https://github.com/chengpeiquan/chengpeiquan.com
 
 1. 对外展示的网站结构要保持不变，也就是原来的页面地址要尽量一样，避免用户访问不到原来的内容
 
-2. 对实在不能保持原样的 URL ，或者要废弃的页面，需要做 301 重定向
+2. 对实在不能保持原样的 URL，或者要废弃的页面，需要做 301 重定向
 
 3. 降低后续更新的构建和部署成本，尽量自动化，减少人工操作
 
@@ -136,17 +136,17 @@ src ├─components │ ├─Footer.vue │ └─Header.vue └─views ├�
 
 在这里推荐几个非常方便的 Vite 插件：
 
-> <br>[vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages) ： 能够自动读取指定目录下的 Vue / Md 文件生成 Vue 路由，只需要管理好 views 文件夹的层级关系，无需再单独维护路由配置<br> ><br>[vite-plugin-md](https://github.com/antfu/vite-plugin-md) ： 一个能让 Markdown 文件像 Vue 组件一样导入使用的插件，它也基于 markdown-it，支持进行一系列 md 生态扩展<br> ><br>[vite-plugin-components](https://github.com/antfu/vite-plugin-components)：可以像 VuePress 一样，无需 import，会自动根据组件的标签名去 components 目录下寻找组件<br>
+> <br>[vite-plugin-pages](https://github.com/hannoeru/vite-plugin-pages) ：能够自动读取指定目录下的 Vue / Md 文件生成 Vue 路由，只需要管理好 views 文件夹的层级关系，无需再单独维护路由配置<br> ><br>[vite-plugin-md](https://github.com/antfu/vite-plugin-md) ：一个能让 Markdown 文件像 Vue 组件一样导入使用的插件，它也基于 markdown-it，支持进行一系列 md 生态扩展<br> ><br>[vite-plugin-components](https://github.com/antfu/vite-plugin-components)：可以像 VuePress 一样，无需 import，会自动根据组件的标签名去 components 目录下寻找组件<br>
 
 基本上你只需要按照开发 Vue 项目的习惯去开发就可以了，如果有一些思路被卡住不知道怎么下手，可以参考我仓库源码。
 
 ### 样式处理器
 
-有设计稿的时候我更喜欢借助 CSS 预处理器（目前常用 [Stylus](https://github.com/stylus/stylus)），借助他们的变量 、 嵌套书写，以及 Mixin 、 Extend 等功能，避免写原生 CSS 带来的烦恼。
+有设计稿的时候我更喜欢借助 CSS 预处理器（目前常用 [Stylus](https://github.com/stylus/stylus)），借助他们的变量、嵌套书写，以及 Mixin、Extend 等功能，避免写原生 CSS 带来的烦恼。
 
 没有设计稿的时候，会用上 [Ant Design](https://github.com/vueComponent/ant-design-vue) 等 UI 框架来帮我减少页面设计上的一些时间浪费，但这些框架通常更适合用在 B 端产品。
 
-去年底在知乎刷到过一篇 [如何评价 CSS 框架 TailwindCSS？](https://www.zhihu.com/question/337939566) ，了解到一款全新的 CSS 框架 Tailwind CSS，乍一看很像是在开历史的倒车，回归原子类 className ，评价也是褒贬不一，自己光看文档的时候也是想着这啥玩意……
+去年底在知乎刷到过一篇 [如何评价 CSS 框架 TailwindCSS？](https://www.zhihu.com/question/337939566) ，了解到一款全新的 CSS 框架 Tailwind CSS，乍一看很像是在开历史的倒车，回归原子类 className，评价也是褒贬不一，自己光看文档的时候也是想着这啥玩意……
 
 但是考虑到如果真的是开倒车，凭什么可以拿到 3 万的 Star，抱着试一下的心态在这次重构里面引入尝试，确实真香！
 
@@ -172,13 +172,13 @@ src ├─components │ ├─Footer.vue │ └─Header.vue └─views ├�
 <div class="flex justify-center items-center w-40 h-40"></div>
 ```
 
-写法跟你在 VSCode 里自动补全代码时，敲入的命令非常接近，不像传统的 UI 框架一样，你写个标签就自动生成按钮，都不知道它是怎么写出来的（这也是我比较少想用 UI 框架的原因，我怕久了自己都不会写了），实际上，使用 Tailwind 之后，你还是在自己写 CSS， 只不过更方便了！
+写法跟你在 VSCode 里自动补全代码时，敲入的命令非常接近，不像传统的 UI 框架一样，你写个标签就自动生成按钮，都不知道它是怎么写出来的（这也是我比较少想用 UI 框架的原因，我怕久了自己都不会写了），实际上，使用 Tailwind 之后，你还是在自己写 CSS，只不过更方便了！
 
-> 支持 CSS tree-shaking ，构建后的文件非常迷你
+> 支持 CSS tree-shaking，构建后的文件非常迷你
 
-传统的 Atom CSS ，引入了就得整包引入，而 Tailwind 可以借助 PostCSS ，可以在最终项目构建的时候，抽离出我们用到的样式，用不到的会被直接扔掉。
+传统的 Atom CSS，引入了就得整包引入，而 Tailwind 可以借助 PostCSS，可以在最终项目构建的时候，抽离出我们用到的样式，用不到的会被直接扔掉。
 
-我自己体验了一下，核心样式文件在配置 Purge 之前构建出来大概有 6M 多，Purge 之后只有 24K ！
+我自己体验了一下，核心样式文件在配置 Purge 之前构建出来大概有 6M 多，Purge 之后只有 24K！
 
 > 可以组合使用，类似于 CSS 预处理器的 Extend
 
@@ -220,7 +220,7 @@ a {
 }
 ```
 
-独立的文件使用 `.postcss` 或者 `.pcss` 作为文件后缀，在 Vue 组件里则使用 `<style lang="postcss"></style>` 来指定 PostCSS Language 。
+独立的文件使用 `.postcss` 或者 `.pcss` 作为文件后缀，在 Vue 组件里则使用 `<style lang="postcss"></style>` 来指定 PostCSS Language。
 
 当然，说的再多也不如亲手写一写，我之前在知乎也是看了好久始终不能决定用不用，之前赶业务也没时间，这一次也终于动手体验了一把，后悔，特别后悔，后悔怎么没有早点用！！！
 
@@ -236,7 +236,7 @@ a {
 ---
 title: 这是页面的标题
 desc: 这是页面的描述
-keywords: 关键词1,关键词2,关键词3
+keywords: 关键词 1，关键词 2，关键词 3
 ---
 
 下面是要书写的 Markdown 内容…
@@ -259,7 +259,7 @@ useHead({
     },
     {
       name: 'keywords',
-      content: '关键词1,关键词2,关键词3',
+      content: '关键词 1，关键词 2，关键词 3',
     },
   ],
 })
@@ -267,21 +267,21 @@ useHead({
 
 你还可以扩展更多的信息上去，具体都在各自对应的 Github 仓库的 README 里有详细的说明。
 
-当然，SEO 优化远远不止这一点，包括 robots 、 链接语义化 、减少死链 、 旧地址重定向等等，后面也会有说明。
+当然，SEO 优化远远不止这一点，包括 robots、链接语义化、减少死链、旧地址重定向等等，后面也会有说明。
 
 ### 静态资源处理
 
-静态资源指 js 、 css 、 img 这些资源，放自己服务器也不是不好，我之前就是放自己服务器上，没有去改，虽然 WordPress 虽然有配置 CDN 的插件，但是 CDN 平台诸如七牛、又拍云，免费额度只针对 http , 都是需要付费才可以使用 https，总的来说还是要多出一笔钱来处理这块服务，反正自己的博客访问量不大，而且技术博客很少多媒体资源，日常使用的带宽消耗很少，我三年前在阿里云充的 50 块钱，三年过去了到现在还有 45.91 ……
+静态资源指 js、css、img 这些资源，放自己服务器也不是不好，我之前就是放自己服务器上，没有去改，虽然 WordPress 虽然有配置 CDN 的插件，但是 CDN 平台诸如七牛、又拍云，免费额度只针对 http , 都是需要付费才可以使用 https，总的来说还是要多出一笔钱来处理这块服务，反正自己的博客访问量不大，而且技术博客很少多媒体资源，日常使用的带宽消耗很少，我三年前在阿里云充的 50 块钱，三年过去了到现在还有 45.91 ……
 
-不过这次改版就不一样了，后续我可能还会开辟一些图片模块，加上改版后是把项目托管到了 Github ，先天优势存在，那么就要多考虑一下利用 Github 提供的免费服务了！
+不过这次改版就不一样了，后续我可能还会开辟一些图片模块，加上改版后是把项目托管到了 Github，先天优势存在，那么就要多考虑一下利用 Github 提供的免费服务了！
 
-开发过 NPM 包的同学，或者日常使用 NPM 插件比较细心的同学，应该能够发现发布在 NPM 上的包都自动部署到了 CDN 平台，诸如 jsdelivr 、 unpkg 、cdnjs 等等，那么 Github 和这些 CDN 能关联吗？在此之前其实我也没去关注能不能，但这一次我查了一下，确实可以，而且其中对国内访问速度最友好的 jsdelivr ，支持度最高！超棒的！
+开发过 NPM 包的同学，或者日常使用 NPM 插件比较细心的同学，应该能够发现发布在 NPM 上的包都自动部署到了 CDN 平台，诸如 jsdelivr、unpkg、cdnjs 等等，那么 Github 和这些 CDN 能关联吗？在此之前其实我也没去关注能不能，但这一次我查了一下，确实可以，而且其中对国内访问速度最友好的 jsdelivr，支持度最高！超棒的！
 
 关于 jsdelivr 的速度可以参考：[国内有哪些靠谱的 Javascript 库 CDN 可用？](https://www.zhihu.com/question/20227463/answer/370662453)，也可以测试下我的博客，我自己对测试结果还是挺满意的。
 
 ![测试我自己网站的速度](https://cdn.chengpeiquan.com/img/2021/02/20210221185258.jpg?x-oss-process=image/interlace,1)
 
-所以最后我是把所有静态资源都指向了 jsdelivr CDN ，它无需你自己再做任何部署工作，只需要把代码文件更新到你的 GitHub 仓库里，就会自动同步到 jsdelivr 。
+所以最后我是把所有静态资源都指向了 jsdelivr CDN，它无需你自己再做任何部署工作，只需要把代码文件更新到你的 GitHub 仓库里，就会自动同步到 jsdelivr。
 
 访问格式为在 [jsdelivr CDN 官网](https://www.jsdelivr.com/?docs=gh) 有案例说明，更多用法可以查看官网的文档 [Features - jsdelivr](https://www.jsdelivr.com/features#gh)，为了避免项目源码过大，你可以像我一样单独创建一个类似 [assets-storage](https://github.com/chengpeiquan/assets-storage) 这样的仓库用来存储这些静态资源，在仓库的 README 也有简单介绍下如何引用 CDN 地址和清除 CDN 缓存。
 
@@ -297,7 +297,7 @@ export default defineConfig({
 
 详细可以看官网的文档 [Configuring Vite | Vite](https://vitejs.dev/config/#base)。
 
-当然这种方式如果你用平时的命令行或者老乌龟界面工具来提交文件，始终还是比较麻烦，这里推荐一个现成的图床工具 [PicGo](https://github.com/Molunerfinn/PicGo) ，支持多个平台的 CDN 服务，其中就有 Github 。
+当然这种方式如果你用平时的命令行或者老乌龟界面工具来提交文件，始终还是比较麻烦，这里推荐一个现成的图床工具 [PicGo](https://github.com/Molunerfinn/PicGo) ，支持多个平台的 CDN 服务，其中就有 Github。
 
 ![PicGo 图床界面](https://cdn.chengpeiquan.com/img/2021/02/20210221185205.jpg?x-oss-process=image/interlace,1)
 
@@ -331,11 +331,11 @@ WordPress 的上传资源都存放在 `/wp-content/uploads/` 目录下，阿里�
 
 ### 服务端开发
 
-服务端之前是 WordPress 所依赖的 Nginx + PHP + MySQL ，这一次重构也把服务端直接换了，更换为 Node.JS + Express ，通过 PM2 守护进程来运行在阿里云。
+服务端之前是 WordPress 所依赖的 Nginx + PHP + MySQL，这一次重构也把服务端直接换了，更换为 Node.JS + Express，通过 PM2 守护进程来运行在阿里云。
 
 对，这一次没有数据库，第一版暂时不打算做数据库，暂时用不到，目前大部分数据都已经迁移到 Github 仓库了，下个版本功能迭代用到了再考虑弄一下。
 
-我的服务器系统是 CentOS 7，也就是 Linux 系统，关于 Linux 下如何安装 Node ，搜素引擎很多方法，这里也不赘述了，放几个自己用到的关键命令参考吧。
+我的服务器系统是 CentOS 7，也就是 Linux 系统，关于 Linux 下如何安装 Node，搜素引擎很多方法，这里也不赘述了，放几个自己用到的关键命令参考吧。
 
 1. 清除缓存然后升级系统和软件
 
@@ -363,7 +363,7 @@ yarn global add pm2
 
 其他的步骤就不用说了，创建服务器的文件夹，初始化，安装 [express](https://github.com/expressjs/express) 或者其他你更熟悉的服务程序，搞起吧！
 
-> <br>有几件事要特别叮嘱一下：<br> ><br>1. 因为服务端变了，如果原来有开启 HTTPS，记得重新配置你的 SSL 证书（我用的是阿里云的免费证书，只需要 1 年更换 1 次）<br> ><br>2. 域名也要重新做 301 重定向（HTTP 强切 HTTPS ， WWW 强切无 3W 等）<br> ><br>3. 检查之前是否有在推广的的链接挂掉了，也要重新 301 到新地址 （比如 RSS 源之前是 /feed/ ，现在是 /feed.xml）<br> ><br>4. 最重要的，配置上对路由 history 模式的支持<br>
+> <br>有几件事要特别叮嘱一下：<br> ><br>1. 因为服务端变了，如果原来有开启 HTTPS，记得重新配置你的 SSL 证书（我用的是阿里云的免费证书，只需要 1 年更换 1 次）<br> ><br>2. 域名也要重新做 301 重定向（HTTP 强切 HTTPS，WWW 强切无 3W 等）<br> ><br>3. 检查之前是否有在推广的的链接挂掉了，也要重新 301 到新地址（比如 RSS 源之前是 /feed/ ，现在是 /feed.xml）<br> ><br>4. 最重要的，配置上对路由 history 模式的支持<br>
 
 第一版其实不复杂，后面有需要会继续迭代。
 
@@ -383,15 +383,15 @@ workflow 里所有以 `secrets.XXXXXX` 的格式均为仓库独立配置的密�
 
 3. `gh-pages` 分支是打包完毕后的文件，推送到阿里云服务器的也是这个分支下的所有文件，之所以托管一份在 GitHub，是因为我们前面部署了 CDN 支持，JS / CSS 文件是需要读取这个分支的 CDN 文件
 
-4. 部署到阿里云的环节，配置的 `SERVER_SSH_KEY` 是自己服务器的密钥对，如果你也是跟我一样使用阿里云的 ECS ，可以参考 [创建 SSH 密钥对](https://www.alibabacloud.com/help/zh/doc-detail/51793.htm)， 创建后还需要绑定给实例才能激活生效，绑定操作请参考 [绑定 SSH 密钥对](https://www.alibabacloud.com/help/zh/doc-detail/51796.htm)
+4. 部署到阿里云的环节，配置的 `SERVER_SSH_KEY` 是自己服务器的密钥对，如果你也是跟我一样使用阿里云的 ECS，可以参考 [创建 SSH 密钥对](https://www.alibabacloud.com/help/zh/doc-detail/51793.htm)，创建后还需要绑定给实例才能激活生效，绑定操作请参考 [绑定 SSH 密钥对](https://www.alibabacloud.com/help/zh/doc-detail/51796.htm)
 
-5. `SERVER_IP` 是自己服务器的公网 IP，这个其实可以不用配置为密钥变量，因为 `ping` 一下你的域名也知道是什么 IP ，只是因为我有两台服务器，所以配置为变量可以方便的通过 `SERVER_IP` 和 `SERVER_IP_TEST` 去切换，其他变量其实也有一个 TEST 版本
+5. `SERVER_IP` 是自己服务器的公网 IP，这个其实可以不用配置为密钥变量，因为 `ping` 一下你的域名也知道是什么 IP，只是因为我有两台服务器，所以配置为变量可以方便的通过 `SERVER_IP` 和 `SERVER_IP_TEST` 去切换，其他变量其实也有一个 TEST 版本
 
 6. 最后的 `TARGET` 是你在服务器上，node 服务器所安装的目录。
 
 如果其中有什么环节不清楚的，善用搜索引擎，或者到我博客仓库给我提 issue 也可以。
 
-如果你不是托管在 GitHub ，而是别的 Git 平台诸如自建的 Gitlab ，你也可以通过 [Jenkins](https://github.com/jenkinsci/jenkins) 去配置 CI / CD 的支持。
+如果你不是托管在 GitHub，而是别的 Git 平台诸如自建的 Gitlab，你也可以通过 [Jenkins](https://github.com/jenkinsci/jenkins) 去配置 CI / CD 的支持。
 
 ### 离线应用构建
 
@@ -399,7 +399,7 @@ workflow 里所有以 `secrets.XXXXXX` 的格式均为仓库独立配置的密�
 
 Vite 官方团队也对 PWA 做了支持，通过 [vite-plugin-pwa](https://github.com/antfu/vite-plugin-pwa) 可以方便的实现一个离线应用的配置。
 
-> <br>~~不过目前发现了一个问题就是，当 `vite.config.ts` 的 `base` 选项设置为 CDN 地址时，构建出来的 PWA manifest 资源路径会读取错误，原因是 manifest 不能走 CDN，要单独从网站内读取，虽然跟作者提了优化建议（详见 [#25](https://github.com/antfu/vite-plugin-pwa/pull/25)），不过还需要点时间去优化。~~<br> ><br>~~所以在原版进行版本更新之前，自己先发布了个私有调试包 fix 了这个问题，有遇到一样情况的朋友可以先安装 [@chengpeiquan/vite-plugin-pwa](https://www.npmjs.com/package/@chengpeiquan/vite-plugin-pwa) 这个去用，不过最好还是留意原版的更新，这个私有包不会长期维护。~~<br> ><br>2021-02-22 更新： 目前原版已更新，Fix 了我反馈的问题，请使用 v0.5.3 以后的版本可以避免该问题的产生，给作者点赞！<br>
+> <br>~~不过目前发现了一个问题就是，当 `vite.config.ts` 的 `base` 选项设置为 CDN 地址时，构建出来的 PWA manifest 资源路径会读取错误，原因是 manifest 不能走 CDN，要单独从网站内读取，虽然跟作者提了优化建议（详见 [#25](https://github.com/antfu/vite-plugin-pwa/pull/25)），不过还需要点时间去优化。~~<br> ><br>~~所以在原版进行版本更新之前，自己先发布了个私有调试包 fix 了这个问题，有遇到一样情况的朋友可以先安装 [@chengpeiquan/vite-plugin-pwa](https://www.npmjs.com/package/@chengpeiquan/vite-plugin-pwa) 这个去用，不过最好还是留意原版的更新，这个私有包不会长期维护。~~<br> ><br>2021-02-22 更新：目前原版已更新，Fix 了我反馈的问题，请使用 v0.5.3 以后的版本可以避免该问题的产生，给作者点赞！<br>
 
 关于 PWA 的配置可以参考我的项目，这里单独说一下需要特别注意的点：
 
@@ -417,4 +417,4 @@ Vite 官方团队也对 PWA 做了支持，通过 [vite-plugin-pwa](https://gith
 
 当然，整个项目的重构，更多的技术支持来自于 Anthony，他也是 Vue 和 Vite 官方团队的开发者，他比我早几天上线的 [Rewrite in Vite](https://antfu.me/posts/rewrite-in-vite) 给了我很多思路，很多基于 Vite 的插件也是他写的，都是在这几天发布和迭代，有那种瞌睡来了枕头的感觉，美妙！
 
-完整的项目依赖和配置请查看仓库的  [package.json](https://github.com/chengpeiquan/chengpeiquan.com/blob/main/package.json)  和 [vite.config.ts](https://github.com/chengpeiquan/chengpeiquan.com/blob/main/vite.config.ts) ，整个项目也完全开源了，具体的实现可以查看 [Github 仓库](https://github.com/chengpeiquan/chengpeiquan.com) ，在这里就不赘述了，如果觉得对你有用，欢迎 Star 。
+完整的项目依赖和配置请查看仓库的  [package.json](https://github.com/chengpeiquan/chengpeiquan.com/blob/main/package.json)  和 [vite.config.ts](https://github.com/chengpeiquan/chengpeiquan.com/blob/main/vite.config.ts) ，整个项目也完全开源了，具体的实现可以查看 [Github 仓库](https://github.com/chengpeiquan/chengpeiquan.com) ，在这里就不赘述了，如果觉得对你有用，欢迎 Star。

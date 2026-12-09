@@ -1,7 +1,7 @@
 ---
-title: 针对document.write渲染的优化方案（适用webpack按需加载）
-desc: write方法去渲染html，更多情况是适合手写页面的年代，现在前端开发都是通过node+webpack工程化打包，那么遇到必须write又不想write的情况应该怎么办？最近刚好对手里的一个项目做了渲染优化，在这里顺便做个总结，讲一下对`document.write`渲染html的一个优化思路，可以结合到MVVM框架（如Vue.js）里去使用。
-keywords: document.write渲染优化,vue document.write
+title: 针对 document.write 渲染的优化方案（适用 webpack 按需加载）
+desc: write 方法去渲染 html，更多情况是适合手写页面的年代，现在前端开发都是通过 node+webpack 工程化打包，那么遇到必须 write 又不想 write 的情况应该怎么办？最近刚好对手里的一个项目做了渲染优化，在这里顺便做个总结，讲一下对`document.write`渲染 html 的一个优化思路，可以结合到 MVVM 框架（如 Vue.js）里去使用。
+keywords: document.write 渲染优化，vue document.write
 date: 2018-12-15 16:34:00
 cover: https://cdn.chengpeiquan.com/img/2018/12/1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -9,7 +9,7 @@ categories:
 maybeLegacy: true
 ---
 
-参与过 discuz 相关业务开发的同学应该都知道，dz 论坛有一套自带的 api 系统叫数据调用（后台-门户-模块管理-数据调用），对于论坛运营同学来说，可以将模块的外部调用作为广告位数据源、或者引用到专题页面去展示论坛内容，很受运营的喜爱。
+参与过 discuz 相关业务开发的同学应该都知道，dz 论坛有一套自带的 api 系统叫数据调用（后台 - 门户 - 模块管理 - 数据调用），对于论坛运营同学来说，可以将模块的外部调用作为广告位数据源、或者引用到专题页面去展示论坛内容，很受运营的喜爱。
 
 但这套系统有个问题就是，所有的渲染方式都是通过`document.write`去抓取模板语法生成的 html 数据，而`document.write`我们都知道，在现代化的前端开发里是越来越排斥这个方法，因为会引起性能问题，影响网页的渲染速度，write 的越多，渲染越慢。
 
@@ -131,14 +131,14 @@ var articleData = [
 articleList: [
   {
     tid: '123',
-    subject: '文章的标题111',
+    subject: '文章的标题 111',
     date: '2018-11-11',
     cover:
       'https://chengpeiquan.com/img/cover1.jpg?x-oss-process=image/interlace,1',
   },
   {
     tid: '456',
-    subject: '文章的标题222',
+    subject: '文章的标题 222',
     date: '2018-12-12',
     cover:
       'https://chengpeiquan.com/img/cover2.jpg?x-oss-process=image/interlace,1',
@@ -163,11 +163,11 @@ this.$ajax({
     // 把数据调用返回的数据进行格式化
     const DATA = response.data.slice(16, -3).replace(/\\n|\t/g, '')
 
-    // 缓存格式化后的html代码，写入一个临时的DOM里
+    // 缓存格式化后的 html 代码，写入一个临时的 DOM 里
     const NEW_DIV = document.createElement('div')
     NEW_DIV.innerHTML = DATA
 
-    // 提取需要的标签内容，转为JSON格式
+    // 提取需要的标签内容，转为 JSON 格式
     const RESULT = []
     const LIST = NEW_DIV.querySelectorAll('li')
     LIST.forEach((item, index) => {
@@ -179,7 +179,7 @@ this.$ajax({
       RESULT_ITEM['cover'] = item.querySelector('img').src
       RESULT.push(item)
 
-      // 遍历结束再统一生成虚拟DOM
+      // 遍历结束再统一生成虚拟 DOM
       if (index === LIST.length - 1) {
         this.articleList = RESULT
       }

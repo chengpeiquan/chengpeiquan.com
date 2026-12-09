@@ -1,6 +1,6 @@
 ---
-title: 使用getBoundingClientRect 针对scrollTop一直为0且documentElement无效的解决方案
-desc: 今天在上线一个移动端需求的时候，QA妹子跟我反馈在她们一部iPhone X上面出现了一个滚动加载会同时触发下拉刷新的bug…我就 ？？？……一个在顶部一个在底部这也能扯上关系？然后再进一步测试，发现这个坑是出现在自家app的内置webview上，在浏览器和微信等环境都正常。
+title: 使用 getBoundingClientRect 针对 scrollTop 一直为 0 且 documentElement 无效的解决方案
+desc: 今天在上线一个移动端需求的时候，QA 妹子跟我反馈在她们一部 iPhone X 上面出现了一个滚动加载会同时触发下拉刷新的 bug…我就？？？……一个在顶部一个在底部这也能扯上关系？然后再进一步测试，发现这个坑是出现在自家 app 的内置 webview 上，在浏览器和微信等环境都正常。
 keywords: scrollTop 0,scrollTop bug,getBoundingClientRect
 date: 2020-09-15 01:41:00
 cover: https://cdn.chengpeiquan.com/img/2020/09/3.jpg?x-oss-process=image/interlace,1
@@ -11,7 +11,7 @@ maybeLegacy: true
 
 今天在上线一个移动端需求的时候，QA 妹子跟我反馈在她们一部 iPhone X 上面出现了一个滚动加载会同时触发下拉刷新的 bug……
 
-我就 ？？？……一个在顶部一个在底部这也能扯上关系？
+我就？？？……一个在顶部一个在底部这也能扯上关系？
 
 然后再进一步测试，发现这个坑是出现在自家 app 的内置 webview 上，在浏览器和微信等环境都正常。
 

@@ -1,6 +1,6 @@
 ---
 title: 让你在编写 JavaScript 的时候也能享受 TypeScript 的类型检查
-desc: 现在前端没有几个不写 TypeScript 了吧，但是有时候还是不得不写 JS ，比如我最近写脚手架的时候，代码是直接跑在 Node Runtime 里，没有编译环节，所以用的依然还是 JavaScript 。然而，发现离开了类型限制之后，感觉要写很多注释才能保证一个项目的完整性，就很烦…
+desc: 现在前端没有几个不写 TypeScript 了吧，但是有时候还是不得不写 JS，比如我最近写脚手架的时候，代码是直接跑在 Node Runtime 里，没有编译环节，所以用的依然还是 JavaScript。然而，发现离开了类型限制之后，感觉要写很多注释才能保证一个项目的完整性，就很烦…
 keywords: javascript type,js type,javascript with typescript
 date: 2022-01-19 14:42:00
 cover: https://cdn.chengpeiquan.com/img/2021/11/20220119155350.jpg?x-oss-process=image/interlace,1
@@ -9,7 +9,7 @@ categories:
 maybeLegacy: true
 ---
 
-现在前端没有几个不写 TypeScript 了吧，但是有时候还是不得不写 JS ，比如我最近写脚手架的时候，代码是直接跑在 Node Runtime 里，没有编译环节，所以用的依然还是 JavaScript 。
+现在前端没有几个不写 TypeScript 了吧，但是有时候还是不得不写 JS，比如我最近写脚手架的时候，代码是直接跑在 Node Runtime 里，没有编译环节，所以用的依然还是 JavaScript。
 
 然而，发现离开了类型限制之后，感觉要写很多注释才能保证一个项目的完整性，就很烦……
 
@@ -111,7 +111,7 @@ const greet = (name) => `Hello, ${name}!`
 
 ![VSCode 提示](https://cdn.chengpeiquan.com/img/2021/11/20220119153103.jpg?x-oss-process=image/interlace,1)
 
-如果你不按照要求传入对应的数据类型， ESLint 会给你提示报错，太爽了！！！
+如果你不按照要求传入对应的数据类型，ESLint 会给你提示报错，太爽了！！！
 
 ![哈哈哈哈报错了！](https://cdn.chengpeiquan.com/img/2021/11/20220119155720.jpg?x-oss-process=image/interlace,1)
 

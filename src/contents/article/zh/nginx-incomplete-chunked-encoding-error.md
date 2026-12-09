@@ -1,14 +1,14 @@
 ---
 title: 记录一次 ERR_INCOMPLETE_CHUNKED_ENCODING 的问题排查
 desc: 最近博客改版也顺便改了部署方式，页面访问也检查了重定向配置等等，看起来似乎没什么问题，但还是收到了一个反馈 RSS 订阅源报错的情况，反馈在 RSS 聚合软件里提示订阅报错了，反馈在 RSS 聚合软件里提示订阅报错了，我自己也尝试了确实不行，奇了怪了！
-keywords: ERR_INCOMPLETE_CHUNKED_ENCODING,Nginx配置size,Nginx ERR_INCOMPLETE_CHUNKED_ENCODING,RSS订阅失败
+keywords: ERR_INCOMPLETE_CHUNKED_ENCODING,Nginx 配置 size,Nginx ERR_INCOMPLETE_CHUNKED_ENCODING,RSS 订阅失败
 date: 2024-11-25 23:58:02
 cover: https://cdn.chengpeiquan.com/img/2024/11/202411260003399.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
 ---
 
-最近博客改版也顺便改了部署方式，页面访问也检查了重定向配置等等，看起来似乎没什么问题，但还是收到了一个反馈 RSS 订阅源报错的情况（ issue 见 [#370](https://github.com/chengpeiquan/chengpeiquan.com/issues/370) ，订阅源见 [feed.xml](https://chengpeiquan.com/feed.xml) ，感谢 [@AsanZhang](https://github.com/AsanZhang) 的反馈 ）。
+最近博客改版也顺便改了部署方式，页面访问也检查了重定向配置等等，看起来似乎没什么问题，但还是收到了一个反馈 RSS 订阅源报错的情况（issue 见 [#370](https://github.com/chengpeiquan/chengpeiquan.com/issues/370) ，订阅源见 [feed.xml](https://chengpeiquan.com/feed.xml) ，感谢 [@AsanZhang](https://github.com/AsanZhang) 的反馈）。
 
 反馈在 RSS 聚合软件里提示订阅报错了，我自己也尝试了确实不行，奇了怪了！
 
@@ -16,7 +16,7 @@ categories:
 
 ## 报错截图和信息
 
-在浏览器直接访问 XML ，发现 Network 里 Failed 了，控制台还报了个错误信息：
+在浏览器直接访问 XML，发现 Network 里 Failed 了，控制台还报了个错误信息：
 
 ```bash
 net::ERR_INCOMPLETE_CHUNKED_ENCODING 200 (OK)

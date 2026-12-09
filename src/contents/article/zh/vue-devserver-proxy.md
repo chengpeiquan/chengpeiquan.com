@@ -1,7 +1,7 @@
 ---
-title: 基于Vue-CLI 3.0配置webpack的跨域限制代理功能devServer.proxy
+title: 基于 Vue-CLI 3.0 配置 webpack 的跨域限制代理功能 devServer.proxy
 desc: 接口跨域一直是个头疼的问题，之前的业务页面都基于一套限制比较少的接口在交互，所以大部分还是写完静态页面然后替换数据部分，直接打包到测试环境即可，所以一直不太在意本地调试的问题。
-keywords: vue跨域,webpack跨域
+keywords: vue 跨域，webpack 跨域
 date: 2019-03-08 11:10:00
 cover: https://cdn.chengpeiquan.com/img/2019/03/1-1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -45,7 +45,7 @@ maybeLegacy: true
 
 ```javascript
 // vue.config.js
-// 配置所有无法请求成功的url都指向预设的代理网站
+// 配置所有无法请求成功的 url 都指向预设的代理网站
 module.exports = {
   // ……
   devServer: {
@@ -54,8 +54,8 @@ module.exports = {
   // ……
 }
 
-// xxx.vue文件里，以axios请求为例
-// url必须是从根目录开始的相对地址，这样在localhost找不到这个接口的情况下，代理就会去预设的chengpeiquan.com请求真正的接口地址
+// xxx.vue 文件里，以 axios 请求为例
+// url 必须是从根目录开始的相对地址，这样在 localhost 找不到这个接口的情况下，代理就会去预设的 chengpeiquan.com 请求真正的接口地址
 // 这样打包到正式环境也是可以正常获取根目录下的接口请求
 this.$ajax({
   method: 'post',
@@ -89,7 +89,7 @@ this.$ajax({
 
 ```javascript
 // vue.config.js
-// 配置以/api开头的url都指向预设的代理网站
+// 配置以/api 开头的 url 都指向预设的代理网站
 module.exports = {
   // ……
   devServer: {
@@ -114,9 +114,9 @@ export const apiDomain = (domain) => {
 }
 Vue.prototype.$apiDomain = apiDomain
 
-// xxx.vue文件里，以axios请求为例
-// url必须是从根目录开始的相对地址，这样在localhost找不到这个接口的情况下，代理就会去预设的2dang.com请求真正的接口地址
-// 而拼接了this.$apiDomain()之后，打包到正式环境会拼接好接口的域名，这样就不影响线上的访问了
+// xxx.vue 文件里，以 axios 请求为例
+// url 必须是从根目录开始的相对地址，这样在 localhost 找不到这个接口的情况下，代理就会去预设的 2dang.com 请求真正的接口地址
+// 而拼接了 this.$apiDomain() 之后，打包到正式环境会拼接好接口的域名，这样就不影响线上的访问了
 // 这样打包到正式环境也是可以正常获取根目录下的接口请求
 this.$ajax({
   method: 'post',
