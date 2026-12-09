@@ -71,8 +71,7 @@ export const useMusicPlayer = () => {
       el.removeEventListener('touchstart', run)
       el.removeEventListener('click', run)
     }
-    // oxlint-disable-next-line eslint-plugin-react-hooks/exhaustive-deps
-  }, [])
+  }, [playing])
 
   /**
    * Duration

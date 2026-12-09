@@ -18,23 +18,18 @@ export const useSearch = ({ enabled }: UseSearchOptions) => {
   const { searchFolder } = useClientLocation()
   const { recent, ...restRecent } = useRecentSearchData()
 
-  const [result, setResult] = useState<SearchCacheItem[]>([])
-
-  useEffect(() => {
-    return () => {
-      setKeyword('')
-    }
-  }, [enabled, setKeyword])
+  const [response, setResponse] = useState<{
+    query: string
+    items: SearchCacheItem[]
+  }>()
+  const query = JSON.stringify([keyword, locale, searchFolder])
+  const result =
+    enabled && keyword && response?.query === query ? response.items : []
 
   useEffect(() => {
     let ignore = false
 
-    if (!keyword || !enabled) {
-      setResult(() => [])
-      return () => {
-        ignore = true
-      }
-    }
+    if (!keyword || !enabled) return undefined
 
     searchContents(keyword, {
       folder: searchFolder,
@@ -42,20 +37,20 @@ export const useSearch = ({ enabled }: UseSearchOptions) => {
     })
       .then((searched) => {
         if (!ignore) {
-          setResult(() => searched)
+          setResponse({ query, items: searched })
         }
       })
       .catch((error: unknown) => {
         console.error(error)
         if (!ignore) {
-          setResult(() => [])
+          setResponse({ query, items: [] })
         }
       })
 
     return () => {
       ignore = true
     }
-  }, [enabled, keyword, locale, searchFolder])
+  }, [enabled, keyword, locale, searchFolder, query])
 
   const noResult = useMemo(
     () => !!keyword && !result.length,
@@ -75,6 +70,9 @@ export const useSearch = ({ enabled }: UseSearchOptions) => {
     ...restRecent,
     noRecent,
     onSearch,
+    clearKeyword: () => {
+      setKeyword('')
+    },
   }
 }
 

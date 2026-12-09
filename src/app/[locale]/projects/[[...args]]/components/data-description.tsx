@@ -51,12 +51,8 @@ export const DataDescription = async ({ locale }: PropsWithLocale) => {
           <Separator />
         </DialogHeader>
 
-        <DialogDescription className="
-          min-h-0 overflow-y-auto overscroll-contain leading-relaxed
-        ">
-          <ol
-            className="ml-4 flex list-decimal flex-col gap-2 wrap-anywhere"
-          >
+        <DialogDescription className="min-h-0 overflow-y-auto overscroll-contain leading-relaxed">
+          <ol className="ml-4 flex list-decimal flex-col gap-2 wrap-anywhere">
             {Array(4)
               .fill('')
               .map((_, idx) => {

@@ -127,9 +127,7 @@ export const ProjectCard = async ({ locale, item }: ProjectCardProps) => {
         </CardDescription>
       </CardHeader>
 
-      <CardFooter className="
-        flex flex-wrap items-center justify-between gap-3 p-6 py-3
-      ">
+      <CardFooter className="flex flex-wrap items-center justify-between gap-3 p-6 py-3">
         <Tags locale={locale} tags={tags} />
 
         <div className="ml-auto flex items-center gap-2">
