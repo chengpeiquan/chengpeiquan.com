@@ -1,7 +1,7 @@
 ---
 title: 潮汕经典家常菜之酸菜炒牛肉（2min）
 desc: 这是昨天中午的午餐哈哈哈，忙了一天多现在才有时间来整理（昨晚做蛋糕去了…），酸菜炒牛肉是潮汕的一道经典菜，潮汕特色的酸菜，搭配潮汕特色的调味料，很好吃！！！
-keywords: 潮州美食,潮汕美食,酸菜炒牛肉
+keywords: 潮州美食，潮汕美食，酸菜炒牛肉
 date: 2022-02-21 23:59:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220222002124.jpg?x-oss-process=image/interlace,1
 categories:
@@ -54,7 +54,7 @@ xiaohongshuId: 6213b6c800000000010255f3
 
 ![大概这么厚](https://cdn.chengpeiquan.com/img/2022/02/20220222002020.jpg?x-oss-process=image/interlace,1)
 
-切出来的纹路呈 “井” 字形。
+切出来的纹路呈“井”字形。
 
 ![切好的样子](https://cdn.chengpeiquan.com/img/2022/02/20220222002021.jpg?x-oss-process=image/interlace,1)
 
@@ -64,7 +64,7 @@ xiaohongshuId: 6213b6c800000000010255f3
 
 4、把牛肉和姜丝放到大碗里
 
-5、加入调味盒那种勺子的 1 勺生粉， 0.3 勺子的盐
+5、加入调味盒那种勺子的 1 勺生粉，0.3 勺子的盐
 
 ![1 勺生粉](https://cdn.chengpeiquan.com/img/2022/02/20220222002008.jpg?x-oss-process=image/interlace,1)
 

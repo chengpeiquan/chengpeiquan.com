@@ -1,7 +1,7 @@
 ---
-title: 省钱菜单：2.5元的吐司夹煎蛋早餐（2min）
+title: 省钱菜单：2.5 元的吐司夹煎蛋早餐（2min）
 desc: 今天的早餐，虽然没有三明治那么多料，也没有加酱料，就是单纯煎了两个鸡蛋夹进去，但相比单纯的吐司感觉不一样很多！
-keywords: 煎蛋,吐司
+keywords: 煎蛋，吐司
 date: 2021-11-13 10:43:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220202222137.jpg?x-oss-process=image/interlace,1
 categories:

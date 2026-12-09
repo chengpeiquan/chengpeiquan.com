@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：6块钱的腐乳蒸肉片（20min）
+title: 省钱菜谱：6 块钱的腐乳蒸肉片（20min）
 desc: 这是跟我妈学的一个做法，我以前读书在家的时候就很喜欢吃了，蒸肉蒸排骨都好吃，偏甜口。
-keywords: 腐乳蒸肉片,腐乳
+keywords: 腐乳蒸肉片，腐乳
 date: 2022-02-08 20:05:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220214004426.jpg?x-oss-process=image/interlace,1
 categories:
@@ -58,7 +58,7 @@ cite:
 
 ![把肉转移到盘子里](https://cdn.chengpeiquan.com/img/2022/02/20220214004445.jpg?x-oss-process=image/interlace,1)
 
-3、盖上锅盖， 800 度倒计时 20 分钟慢慢蒸
+3、盖上锅盖，800 度倒计时 20 分钟慢慢蒸
 
 ![慢慢蒸](https://cdn.chengpeiquan.com/img/2022/02/20220214004446.jpg?x-oss-process=image/interlace,1)
 

@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：2.6元的沙茶蛋丝炒米粉（10min）
+title: 省钱菜谱：2.6 元的沙茶蛋丝炒米粉（10min）
 desc: 中午起来有点晚，冰箱里只有生菜和鸡蛋，家里还有米粉，炒个半斋的米粉吃哈哈哈，因为没有肉，所以今天没加辣椒酱，用的沙茶酱炒。
-keywords: 沙茶蛋丝炒米粉,潮汕炒米粉,潮州细米粉
+keywords: 沙茶蛋丝炒米粉，潮汕炒米粉，潮州细米粉
 date: 2023-01-07 15:37:00
 cover: https://cdn.chengpeiquan.com/img/2023/01/20230107154722.jpg?x-oss-process=image/interlace,1
 categories:

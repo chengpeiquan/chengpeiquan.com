@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：3元的豉油猪肉（2min）
+title: 省钱菜谱：3 元的豉油猪肉（2min）
 desc: 这道菜是我还在家初中高中的时候，我妈经常做给我吃的，那会赶着去上学，时间紧的时候，做这道菜非常快，而且也很好吃很下饭！
-keywords: 潮汕美食,豉油猪肉
+keywords: 潮汕美食，豉油猪肉
 date: 2021-08-31 23:21:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220215012009.jpg?x-oss-process=image/interlace,1
 categories:

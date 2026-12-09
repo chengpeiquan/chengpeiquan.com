@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：1.9元的胡椒炒碎蛋（2min）
+title: 省钱菜谱：1.9 元的胡椒炒碎蛋（2min）
 desc: 今晚分享一个我很喜欢的番茄鸡蛋汤的做法，甜口，和平时在外面吃的番茄鸡蛋汤不太一样，对比外面常见的咸口的番茄鸡蛋，我更钟爱于酸酸甜甜的口感。
-keywords: 潮汕美食,番茄鸡蛋汤
+keywords: 潮汕美食，番茄鸡蛋汤
 date: 2022-03-13 23:18:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220313232532.jpg?x-oss-process=image/interlace,1
 categories:

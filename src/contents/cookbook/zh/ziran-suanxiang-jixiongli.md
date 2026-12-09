@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：3块钱的孜然蒜香鸡胸粒（2min）
+title: 省钱菜谱：3 块钱的孜然蒜香鸡胸粒（2min）
 desc: 这周补多一天班搞得我总觉得今天是单休，然后终于才进入假期模式，本来前几天就想发这个菜谱的，结果一看电影一拖再拖哈哈哈哈哈…
-keywords: 孜然蒜香鸡胸粒,鸡胸肉
+keywords: 孜然蒜香鸡胸粒，鸡胸肉
 date: 2022-04-03 22:37:00
 cover: https://cdn.chengpeiquan.com/img/2022/04/20220404011855.jpg?x-oss-process=image/interlace,1
 categories:

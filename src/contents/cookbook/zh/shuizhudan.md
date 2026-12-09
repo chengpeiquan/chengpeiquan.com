@@ -1,7 +1,7 @@
 ---
 title: 卤蛋前置教程：剥一个光滑漂亮的水煮蛋
 desc: 上次发了个潮汕卤水的做法，里面有包含了卤蛋，然后就有小姐姐问我怎么煮蛋，说煮出来的蛋不好剥，坑坑洼洼的，没法跟我的蛋一样光滑，所以这个笔记来说一下我是怎么煮蛋的。
-keywords: 水煮蛋,鸡蛋,白煮蛋,卤蛋
+keywords: 水煮蛋，鸡蛋，白煮蛋，卤蛋
 date: 2021-12-12 17:32:00
 cover: https://cdn.chengpeiquan.com/img/2022/01/20220201002259.jpg?x-oss-process=image/interlace,1
 categories:

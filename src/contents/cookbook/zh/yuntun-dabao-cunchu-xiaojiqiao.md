@@ -1,7 +1,7 @@
 ---
 title: 包好近百个云吞后，打包存储的小技巧
 desc: 每次包云吞动不动就是六七十个，一个人肯定一顿吃不完，要放冰箱速冻起来。
-keywords: 生活小妙招,打包小技巧,打包存储云吞技巧
+keywords: 生活小妙招，打包小技巧，打包存储云吞技巧
 date: 2023-03-12 23:24:00
 cover: https://cdn.chengpeiquan.com/img/2023/03/20230312234446.jpg?x-oss-process=image/interlace,1
 categories:

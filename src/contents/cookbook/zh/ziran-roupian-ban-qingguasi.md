@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：3.8元的孜然肉片拌青瓜丝（3min）
+title: 省钱菜谱：3.8 元的孜然肉片拌青瓜丝（3min）
 desc: 买了根青瓜好几天没想好怎么吃（原本打算炒面的，但这几天回家都比较晚，不想动…），昨晚试了一下这个做法，还不错，算半个凉菜吧！
-keywords: 青瓜丝,孜然肉片,孜然肉片拌青瓜丝
+keywords: 青瓜丝，孜然肉片，孜然肉片拌青瓜丝
 date: 2021-11-26 12:40:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220202152015.jpg?x-oss-process=image/interlace,1
 categories:

@@ -1,7 +1,7 @@
 ---
 title: 天热消暑！煲个冬瓜排骨汤（1h）
 desc: -0- 今天感觉有点上火，可惜附近没有凉茶店（也不是完全没有，配送费 7 块钱实在太贵…），不然一瓶癍痧凉茶就很爽了！所以今晚煲个冬瓜汤来吃吃！
-keywords: 冬瓜排骨汤,冬瓜汤,排骨汤
+keywords: 冬瓜排骨汤，冬瓜汤，排骨汤
 date: 2022-08-07 20:47:00
 cover: https://cdn.chengpeiquan.com/img/2022/08/20220807205511.jpg?x-oss-process=image/interlace,1
 categories:

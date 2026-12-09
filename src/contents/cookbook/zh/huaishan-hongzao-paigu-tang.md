@@ -1,7 +1,7 @@
 ---
 title: 淮山红枣排骨汤（2h）
 desc: 五一因为打了疫苗，安慰自己要休息，然后就没有运动哈哈哈哈，所以今天才出去爬山，下山的时候还下雨了，累死！还好出门前先处理好了食材，定时煲汤，回到家洗个热水澡舒舒服服的喝汤，好爽啊！
-keywords: 淮山红枣排骨汤,排骨汤
+keywords: 淮山红枣排骨汤，排骨汤
 date: 2022-05-08 22:48:00
 cover: https://cdn.chengpeiquan.com/img/2022/05/20220514010919.jpg?x-oss-process=image/interlace,1
 categories:

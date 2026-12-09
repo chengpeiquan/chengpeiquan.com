@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：6.5元的沙茶酱煸鸡丁（6min）
+title: 省钱菜谱：6.5 元的沙茶酱煸鸡丁（6min）
 desc: 上周末买的鸡胸肉，今天才有时间做哈哈哈哈… 我现在工作日做不了饭了，虽然新公司还是一如既往的可以 6 点半下班，但从天河回到黄埔，怎么快也要差不多 8 点到家，加上最近赶 App 版本开发，每天也会再加加班，所以现在都是在公司先吃完饭再回来了。
-keywords: 潮州美食,沙茶酱煸鸡丁
+keywords: 潮州美食，沙茶酱煸鸡丁
 date: 2022-06-25 16:50:00
 cover: https://cdn.chengpeiquan.com/img/2022/06/20220625180935.jpg?x-oss-process=image/interlace,1
 categories:
@@ -71,7 +71,7 @@ xiaohongshuId: 62b6cc6b000000000102feda
 
 ![倒入沙茶酱](https://cdn.chengpeiquan.com/img/2022/06/20220625180958.jpg?x-oss-process=image/interlace,1)
 
-4、翻炒均匀后就可以开大火（我开到 1300W ），走一轮大火收汁
+4、翻炒均匀后就可以开大火（我开到 1300W），走一轮大火收汁
 
 ## 最终成品
 

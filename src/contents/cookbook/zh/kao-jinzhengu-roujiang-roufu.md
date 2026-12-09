@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：6.2元的烤金针菇肉酱豆腐（20min）
+title: 省钱菜谱：6.2 元的烤金针菇肉酱豆腐（20min）
 desc: 今晚吃个金针菇烤豆腐，加点肉末，解决晚餐，需要提前煮一电热壶的开水备用，还有锡纸和空气炸锅。
-keywords: 烤金针菇肉酱豆腐,烤金针菇,烤豆腐
+keywords: 烤金针菇肉酱豆腐，烤金针菇，烤豆腐
 date: 2022-02-25 22:56:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220226234158.jpg?x-oss-process=image/interlace,1
 categories:

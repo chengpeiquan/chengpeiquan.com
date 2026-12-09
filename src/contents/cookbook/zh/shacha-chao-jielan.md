@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：4块钱的沙茶炒芥兰（5min）
+title: 省钱菜谱：4 块钱的沙茶炒芥兰（5min）
 desc: 每次出去吃饭，点芥兰都是问蒜蓉炒还是清炒，其实我每次都很想说，沙茶炒，哈哈哈哈哈不过从来没开过口，因为出去吃饭的次数屈指可数，每次也就点个蒜蓉炒就算了。在家自己炒我更喜欢沙茶炒，就像上次的芥兰炒粿条那样，只不过没有搭配粿条，而是作为一道菜。
-keywords: 沙茶炒芥兰,芥兰怎么炒好吃
+keywords: 沙茶炒芥兰，芥兰怎么炒好吃
 date: 2021-10-10 22:39:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220204180252.jpg?x-oss-process=image/interlace,1
 categories:
@@ -36,7 +36,7 @@ xiaohongshuId: 6162fb3e000000000102980a
 
 3、一大勺沙茶酱（也可以说大概 1.5 勺），加 2 勺水兑成酱料，不用太稀，我图里这样就可以了
 
-![这个程度就OK](https://cdn.chengpeiquan.com/img/2022/02/20220204180304.jpg?x-oss-process=image/interlace,1)
+![这个程度就 OK](https://cdn.chengpeiquan.com/img/2022/02/20220204180304.jpg?x-oss-process=image/interlace,1)
 
 4、瘦肉切片，如果你做了不止一道菜，不加肉也可以哈哈哈，我一个人吃饭就一起炒了！
 

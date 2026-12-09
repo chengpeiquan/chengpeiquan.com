@@ -1,7 +1,7 @@
 ---
 title: 乌鸡汤面（1.5h）
 desc: 想着明天再出去爬山，今晚继续放纵一下哈哈哈哈，煲个乌鸡汤来吃吃！我记得过年的时候我朋友问我，为什么我的鸡汤那么清澈，当时也简单跟她分享过，今晚再煲汤我就在这里记录下过程。
-keywords: 红枣薏米乌鸡汤,鸡汤,乌鸡汤,薏米鸡汤,鸡汤面
+keywords: 红枣薏米乌鸡汤，鸡汤，乌鸡汤，薏米鸡汤，鸡汤面
 date: 2022-04-16 23:40:00
 cover: https://cdn.chengpeiquan.com/img/2022/04/20220416235525.jpg?x-oss-process=image/interlace,1
 categories:

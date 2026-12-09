@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：6.2元的甜椒丝沙茶肉片（5min）
+title: 省钱菜谱：6.2 元的甜椒丝沙茶肉片（5min）
 desc: 哈哈哈哈哈哈我昨晚买到了一个咆哮的甜椒，对半切的时候没想到收获了表情包笑死了！去的晚没什么菜买，不过甜椒也不错，刚好适合中午带饭！！！
-keywords: 甜椒丝沙茶肉片,甜椒炒肉,沙茶炒肉
+keywords: 甜椒丝沙茶肉片，甜椒炒肉，沙茶炒肉
 date: 2021-11-09 13:28:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220203171233.jpg?x-oss-process=image/interlace,1
 categories:

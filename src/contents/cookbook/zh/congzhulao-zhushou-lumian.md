@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：10元的潮汕葱珠朥猪手卤面（10min）
+title: 省钱菜谱：10 元的潮汕葱珠朥猪手卤面（10min）
 desc: 昨晚说今天中午要吃卤面，哈哈哈搭配我老家那边的另外一种特色调味品 —— 葱珠油，我们那也叫葱珠朥，可好吃了！
-keywords: 葱珠油,葱珠朥,猪手面,卤面
+keywords: 葱珠油，葱珠朥，猪手面，卤面
 date: 2021-10-04 14:28:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220225132323.jpg?x-oss-process=image/interlace,1
 categories:

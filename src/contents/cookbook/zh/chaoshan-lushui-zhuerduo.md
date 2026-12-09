@@ -1,7 +1,7 @@
 ---
 title: 潮汕卤水之卤猪耳朵
 desc: 是什么动力让我放假第一天早起？哈哈哈哈哈哈哈哈哈哈是为了跟大妈们抢猪耳朵，之前几个周末就想做卤猪耳了，结果每次去到都卖完了，一只猪就两只耳朵哈哈哈哈…
-keywords: 潮州,潮州卤水,潮汕卤水,卤猪耳朵,卤猪头肉
+keywords: 潮州，潮州卤水，潮汕卤水，卤猪耳朵，卤猪头肉
 date: 2022-01-30 21:56:00
 cover: https://cdn.chengpeiquan.com/img/2022/01/20220130233409.jpg?x-oss-process=image/interlace,1
 categories:

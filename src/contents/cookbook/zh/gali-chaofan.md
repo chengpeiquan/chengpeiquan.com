@@ -1,7 +1,7 @@
 ---
 title: 菜谱：超简单的咖喱炒饭（5min）
 desc: 咖喱炒饭也是我很喜欢吃的一个炒法，过程超简单！就是在普通蛋炒饭的基础上，上色步骤将生抽酱油换成咖喱粉就行！
-keywords: 潮汕美食,咖喱炒饭,炒饭
+keywords: 潮汕美食，咖喱炒饭，炒饭
 date: 2023-02-04 20:36:00
 cover: https://cdn.chengpeiquan.com/img/2023/02/20230204204833.jpg?x-oss-process=image/interlace,1
 categories:
@@ -46,7 +46,7 @@ xiaohongshuId: 63de514b000000001d012d21
 
 ![炒熟变成蛋碎](https://cdn.chengpeiquan.com/img/2023/02/20230204205010.jpg?x-oss-process=image/interlace,1)
 
-3、重新加一点油热锅，也是 800W ，温度上来后再下米饭，用锅铲切小块后，继续用锅铲压散，只要米饭煮的好，不会压成糊，依然颗粒分明，完全不带怕的
+3、重新加一点油热锅，也是 800W，温度上来后再下米饭，用锅铲切小块后，继续用锅铲压散，只要米饭煮的好，不会压成糊，依然颗粒分明，完全不带怕的
 
 ![用锅铲切小块后，继续用锅铲压散](https://cdn.chengpeiquan.com/img/2023/02/20230204205012.jpg?x-oss-process=image/interlace,1)
 

@@ -1,7 +1,7 @@
 ---
 title: 菜谱：简简单单的潮汕鱼丸面（10min）
 desc: 昨天打边炉还剩了一些丸子，今晚煮个鱼丸面，潮汕的鱼丸也很好吃！
-keywords: 潮汕美食,潮汕鱼丸面
+keywords: 潮汕美食，潮汕鱼丸面
 date: 2022-09-12 20:26:00
 cover: https://cdn.chengpeiquan.com/img/2022/09/20220912203715.jpg?x-oss-process=image/interlace,1
 categories:
@@ -58,4 +58,4 @@ xiaohongshuId: 631f2571000000000801cf84
 
 装碗后把面条和汤底拌匀，再淋上香油和蒜头朥，搞定！
 
-![Q弹的鱼丸好好吃](https://cdn.chengpeiquan.com/img/2022/09/20220912203734.jpg?x-oss-process=image/interlace,1)
+![Q 弹的鱼丸好好吃](https://cdn.chengpeiquan.com/img/2022/09/20220912203734.jpg?x-oss-process=image/interlace,1)

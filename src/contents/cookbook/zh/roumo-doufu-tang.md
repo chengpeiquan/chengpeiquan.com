@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：2元的肉末豆腐汤（10min）
+title: 省钱菜谱：2 元的肉末豆腐汤（10min）
 desc: 今晚临下班下起了雨，穿着背心裤衩还有点凉飕飕的，想想煮点汤好了，暖一暖~
-keywords: 潮汕美食,肉末豆腐汤
+keywords: 潮汕美食，肉末豆腐汤
 date: 2021-09-01 23:42:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220215010601.jpg?x-oss-process=image/interlace,1
 categories:
@@ -23,7 +23,7 @@ cite:
 
 ## 主要食材
 
-1、一块豆腐， 1 元，切小块，哈哈哈我切着玩，切了个九宫格。
+1、一块豆腐，1 元，切小块，哈哈哈我切着玩，切了个九宫格。
 
 2、切点瘦肉，大约 1 元，剁成肉末
 
@@ -63,6 +63,6 @@ cite:
 
 ![好暖和](https://cdn.chengpeiquan.com/img/2022/02/20220215010616.jpg?x-oss-process=image/interlace,1)
 
-哈哈哈哈当然只有一个豆腐汤还是不够吃的，所以我又煎了两个太阳蛋（ 1.2 元），淋上酱油真好吃！
+哈哈哈哈当然只有一个豆腐汤还是不够吃的，所以我又煎了两个太阳蛋（1.2 元），淋上酱油真好吃！
 
 ![搭配煎蛋，满足的一餐](https://cdn.chengpeiquan.com/img/2022/02/20220215010617.jpg?x-oss-process=image/interlace,1)

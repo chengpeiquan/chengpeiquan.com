@@ -1,7 +1,7 @@
 ---
-title: 省钱菜单：2.9元的肉皮炒芥兰（3min）
+title: 省钱菜单：2.9 元的肉皮炒芥兰（3min）
 desc: 明天的午餐带饭有昨晚留下的半截肉卷，今晚想着就不买肉了，冰箱里的小半把芥兰，搭配一下家里也有的肉皮一起炒个菜。
-keywords: 省钱菜谱,肉皮,芥兰,潮汕美食,潮汕菜,潮州,汕头,上班带饭
+keywords: 省钱菜谱，肉皮，芥兰，潮汕美食，潮汕菜，潮州，汕头，上班带饭
 date: 2021-12-23 21:48:00
 cover: https://cdn.chengpeiquan.com/img/2021/12/20211225001910.jpg?x-oss-process=image/interlace,1
 categories:

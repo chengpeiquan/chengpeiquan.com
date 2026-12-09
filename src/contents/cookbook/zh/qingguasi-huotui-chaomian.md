@@ -1,7 +1,7 @@
 ---
-title: 省钱菜单：4.7元的青瓜丝火腿炒面（10min）
+title: 省钱菜单：4.7 元的青瓜丝火腿炒面（10min）
 desc: 爽脆可口的青瓜丝，搭配煎过的火腿丝，真好吃！！！
-keywords: 青瓜丝火腿炒面,炒面,火腿炒面
+keywords: 青瓜丝火腿炒面，炒面，火腿炒面
 date: 2021-11-06 05:44:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220203174848.jpg?x-oss-process=image/interlace,1
 categories:
@@ -23,11 +23,11 @@ xiaohongshuId: 6185a5c2000000002103744b
 
 ![大火腿肠](https://cdn.chengpeiquan.com/img/2022/02/20220203174859.jpg?x-oss-process=image/interlace,1)
 
-2、青瓜半根， 1.2 元
+2、青瓜半根，1.2 元
 
 3、香菇约 0.5 元
 
-4、面饼还是之前那个面， 2 饼 2 块钱
+4、面饼还是之前那个面，2 饼 2 块钱
 
 5、生抽酱油 1 勺，加 2 勺热水兑匀
 

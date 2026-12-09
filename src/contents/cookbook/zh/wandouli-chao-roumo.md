@@ -1,7 +1,7 @@
 ---
 title: 超级下饭的豌豆粒炒肉末（10min）
 desc: 前两天不是做了酸菜炒牛肉用了指天椒嘛，一小份还有好几根，所以昨晚又炒了个可以消灭指天椒的菜，豌豆粒炒肉末，好好吃！
-keywords: 豌豆粒炒肉末,豌豆粒,豌豆炒肉
+keywords: 豌豆粒炒肉末，豌豆粒，豌豆炒肉
 date: 2022-02-24 13:29:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220224133710.jpg?x-oss-process=image/interlace,1
 categories:

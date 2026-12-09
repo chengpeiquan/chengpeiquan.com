@@ -1,7 +1,7 @@
 ---
 title: 超简单的潮汕蒜头朥做法（我菜谱里常出现的）
 desc: 前几天做菜的时候我就在想，会不会有人问我“蒜头油”是什么，然后昨晚评论区真的有人问了，刚好周五做灌面的时候把瓶底最后一点用完了，周末重新做一次，顺便分享一下。
-keywords: 潮汕美食,蒜头朥,蒜头油
+keywords: 潮汕美食，蒜头朥，蒜头油
 date: 2021-09-05 23:43:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220215232444.jpg?x-oss-process=image/interlace,1
 categories:
