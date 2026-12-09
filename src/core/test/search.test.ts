@@ -4,7 +4,7 @@ import { ContentFolder } from '@/config/content-config'
 import { searchContents } from '@/core/search'
 
 vi.mock('@/cache/meta-cache', () => ({
-  getMetaCache: vi.fn(),
+  getMetaCache: vi.fn<typeof getMetaCache>(),
 }))
 
 const mockedGetMetaCache = vi.mocked(getMetaCache)

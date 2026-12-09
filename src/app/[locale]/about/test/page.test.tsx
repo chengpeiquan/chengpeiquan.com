@@ -3,9 +3,8 @@ import { expect, test, vi } from 'vitest'
 import { ContentFolder } from '@/config/content-config'
 
 const mocks = vi.hoisted(() => ({
-  detailsMain: vi.fn(() => null),
-  getDetails: vi.fn(),
-  notFound: vi.fn(),
+  detailsMain: () => null,
+  getDetails: vi.fn<typeof import('@/core/dispatcher').getDetails>(),
 }))
 
 vi.mock('@/components/layouts/details-main', () => ({
@@ -13,20 +12,22 @@ vi.mock('@/components/layouts/details-main', () => ({
 }))
 
 vi.mock('@/components/markup/renderer', () => ({
-  MarkupRenderer: vi.fn(() => null),
+  MarkupRenderer: () => null,
 }))
 
 vi.mock('@/core/dispatcher', () => ({
   getDetails: mocks.getDetails,
-  getDetailsMetadata: vi.fn(),
+  getDetailsMetadata: async () => ({}),
 }))
 
 vi.mock('blackwork', () => ({
-  LayoutMain: vi.fn(() => null),
+  LayoutMain: () => null,
 }))
 
 vi.mock('next/navigation', () => ({
-  notFound: mocks.notFound,
+  notFound: () => {
+    throw new Error('Unexpected notFound')
+  },
 }))
 
 test('about page renders markdown through the details content layout', async () => {
@@ -39,8 +40,11 @@ test('about page renders markdown through the details content layout', async () 
       timestamp: 1777478400000,
       cover: 'https://example.com/cover.jpg',
     },
-    headings: [{ depth: 2, id: 'intro', value: 'Intro' }],
+    headings: [{ depth: 2 as const, id: 'intro', value: 'Intro' }],
     jsxElement: null,
+    html: '',
+    slug: 'about',
+    contentLocale: 'zh' as const,
   }
   mocks.getDetails.mockResolvedValue(content)
 

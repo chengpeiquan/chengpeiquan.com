@@ -63,12 +63,7 @@ test('runTasks waits for every task and preserves result order', async () => {
 test('runTasks rejects when any task fails', async () => {
   const error = new Error('task failed')
 
-  try {
-    await runTasks([async () => 'ok', async () => Promise.reject(error)])
-  } catch (caught) {
-    expect(caught).toBe(error)
-    return
-  }
-
-  throw new Error('Expected runTasks to reject')
+  await expect(
+    runTasks([async () => 'ok', async () => Promise.reject(error)]),
+  ).rejects.toBe(error)
 })

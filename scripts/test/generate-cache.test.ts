@@ -1,11 +1,12 @@
+import { basename, dirname } from 'node:path'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { run } from '../generate-cache'
 
 const mocks = vi.hoisted(() => ({
-  readDirectory: vi.fn(),
-  stat: vi.fn(),
-  parse: vi.fn(),
-  writeFile: vi.fn(),
+  readDirectory: vi.fn<(path: string) => string[]>(),
+  stat: vi.fn<() => { isDirectory: () => boolean }>(),
+  parse: vi.fn<typeof import('@/core/parser').parse>(),
+  writeFile: vi.fn<(path: string, data: string) => Promise<void>>(),
 }))
 vi.mock('node:fs', async (original) => ({
   ...(await original<typeof import('node:fs')>()),
@@ -17,7 +18,15 @@ vi.mock('node:fs/promises', async (original) => ({
   writeFile: mocks.writeFile,
 }))
 vi.mock('@/core/parser', () => ({ parse: mocks.parse }))
-vi.mock('../shared', () => ({ fse: { ensureDir: vi.fn() } }))
+vi.mock('../shared', () => ({ fse: { ensureDir: async () => {} } }))
+
+function mockDirectory(folder: string, entries: string[] | Error) {
+  mocks.readDirectory.mockImplementation((path) => {
+    if (`${basename(dirname(path))}/${basename(path)}` !== folder) return []
+    if (entries instanceof Error) throw entries
+    return entries
+  })
+}
 
 beforeEach(() => {
   vi.resetAllMocks()
@@ -34,30 +43,26 @@ test('writes empty indices when collections are actually empty', async () => {
 test.each(['EACCES', 'EIO', 'ENOENT'])(
   'does not overwrite any index on a source directory failure (%s)',
   async (code) => {
-    mocks.readDirectory.mockImplementation((path: string) => {
-      if (path.endsWith('/article/zh'))
-        throw Object.assign(new Error('source unavailable'), { code })
-      return []
-    })
+    mockDirectory(
+      'article/zh',
+      Object.assign(new Error('source unavailable'), { code }),
+    )
     await expect(run()).rejects.toThrow('source unavailable')
     expect(mocks.writeFile).not.toHaveBeenCalled()
   },
 )
 
 test('allows a missing translation directory when its collection exists', async () => {
-  mocks.readDirectory.mockImplementation((path: string) => {
-    if (path.endsWith('/cookbook/en'))
-      throw Object.assign(new Error('no translation'), { code: 'ENOENT' })
-    return []
-  })
+  mockDirectory(
+    'cookbook/en',
+    Object.assign(new Error('no translation'), { code: 'ENOENT' }),
+  )
   await run()
   expect(mocks.writeFile).toHaveBeenCalledTimes(4)
 })
 
 test('rejects unreadable or malformed content before writing', async () => {
-  mocks.readDirectory.mockImplementation((path: string) =>
-    path.endsWith('/article/zh') ? ['broken.md'] : [],
-  )
+  mockDirectory('article/zh', ['broken.md'])
   mocks.parse.mockResolvedValue(null)
   await expect(run()).rejects.toThrow('Failed to read content metadata')
   expect(mocks.writeFile).not.toHaveBeenCalled()
@@ -69,25 +74,38 @@ test('propagates write failures to the build entry point', async () => {
 })
 
 test('writes published metadata while excluding drafts', async () => {
-  mocks.readDirectory.mockImplementation((path: string) =>
-    path.endsWith('/article/zh') ? ['published.md', 'draft.md'] : [],
-  )
+  mockDirectory('article/zh', ['published.md', 'draft.md'])
   mocks.parse.mockImplementation(async (path: string) => ({
-    slug: path.endsWith('draft.md') ? 'draft' : 'published',
+    slug: basename(path, '.md'),
+    html: '',
+    headings: [],
+    jsxElement: null,
     metadata: {
       title: 'Example',
+      desc: '',
+      keywords: '',
+      date: '',
+      cover: '',
       timestamp: 1,
       isDraft: path.endsWith('draft.md'),
     },
   }))
   await run()
   const write = mocks.writeFile.mock.calls.find(([path]) =>
-    String(path).endsWith('article-zh.json'),
+    path.endsWith('article-zh.json'),
   )
   expect(JSON.parse(String(write?.[1]))).toEqual([
     {
       slug: 'published',
-      metadata: { title: 'Example', timestamp: 1, isDraft: false },
+      metadata: {
+        title: 'Example',
+        desc: '',
+        keywords: '',
+        date: '',
+        cover: '',
+        timestamp: 1,
+        isDraft: false,
+      },
     },
   ])
   expect(mocks.parse).toHaveBeenCalledWith(expect.any(String), {

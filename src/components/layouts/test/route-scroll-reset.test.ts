@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from 'vitest'
 
 vi.mock('@/navigation', () => ({
-  usePathname: vi.fn(),
+  usePathname: () => '/',
 }))
 
 import {
@@ -24,7 +24,7 @@ describe('shouldResetRouteScroll', () => {
 })
 
 test('resetRouteScroll scrolls to the top immediately', () => {
-  const scrollTo = vi.fn()
+  const scrollTo = vi.fn<() => void>()
 
   resetRouteScroll({ scrollTo })
 
