@@ -2,9 +2,11 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 import { ContentFolder } from '@/config/content-config'
 import { getList, getListMetadata } from '@/core/dispatcher'
 
-const mocks = vi.hoisted(() => ({ getMetaCache: vi.fn() }))
+const mocks = vi.hoisted(() => ({
+  getMetaCache: vi.fn<typeof import('@/cache/meta-cache').getMetaCache>(),
+}))
 vi.mock('@/cache/meta-cache', () => ({ getMetaCache: mocks.getMetaCache }))
-vi.mock('@/core/io', () => ({ getContent: vi.fn() }))
+vi.mock('@/core/io', () => ({ getContent: async () => null }))
 vi.mock('next/navigation', () => ({
   notFound: () => {
     throw new Error('NEXT_HTTP_ERROR_FALLBACK;404')
@@ -18,7 +20,15 @@ beforeEach(() => {
   mocks.getMetaCache.mockResolvedValue(
     Array.from({ length: 11 }, (_, index) => ({
       slug: `post-${index}`,
-      metadata: { categories: index === 0 ? ['design'] : ['tech'] },
+      metadata: {
+        title: `Post ${index}`,
+        date: '',
+        timestamp: index,
+        keywords: '',
+        desc: '',
+        cover: '',
+        categories: index === 0 ? ['design'] : ['tech'],
+      },
     })),
   )
 })

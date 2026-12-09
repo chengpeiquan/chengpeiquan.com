@@ -27,10 +27,12 @@ const collectParserFiles = async (dir: string): Promise<string[]> => {
 test('core parser does not depend on app component modules', async () => {
   const files = await collectParserFiles(join(process.cwd(), 'src/core/parser'))
 
-  for (const file of files) {
-    const source = await readFile(file, 'utf-8')
-    expect(source, file).not.toContain("from '@/components/")
-  }
+  const sources = await Promise.all(
+    files.map((file) => readFile(file, 'utf-8')),
+  )
+  expect(
+    files.filter((_, index) => sources[index].includes("from '@/components/")),
+  ).toEqual([])
 })
 
 test('core parser does not keep local plugin implementations', async () => {
