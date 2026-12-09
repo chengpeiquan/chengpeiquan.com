@@ -1,5 +1,5 @@
 ---
-title: 从前端开发者身份入门Flutter和Dart的学习笔记
+title: 从前端开发者身份入门 Flutter 和 Dart 的学习笔记
 desc: 最近有空，接触一下 Flutter 和 Dart 的开发，虽然说前端入门 Flutter 比较友好，但个人觉得最最最开始其实不怎么友好，当然写了几个小时 Dart 之后感觉确实都是熟悉的身影，但真的刚入门的那一两个小时真的特别困，所以还是要不定期记录一些遇到的问题。
 keywords: flutter,dart
 date: 2022-01-27 16:02:00
@@ -37,9 +37,9 @@ Dart 语言上手倒是没有太大的难度，主要了解一下语法结构就
 
 建议先阅读一遍 [万字长文轻松彻底入门 Flutter，秒变大前端](https://zhuanlan.zhihu.com/p/90836859)，有个大概的了解再自己折腾。
 
-看完了，就开始折腾了，作为一个前端，相对于 Android Studio ，当然是更愿意用 VSCode 啦！
+看完了，就开始折腾了，作为一个前端，相对于 Android Studio，当然是更愿意用 VSCode 啦！
 
-> 用 VSCode 的好处是自动热重载， 用 Terminal 需要自己手动在命令行敲 `r` 才能刷新，就很 emmm……
+> 用 VSCode 的好处是自动热重载，用 Terminal 需要自己手动在命令行敲 `r` 才能刷新，就很 emmm……
 
 ### VSCode 支持
 
@@ -78,7 +78,7 @@ VSCode 的 Flutter 和 Dart 支持特别友好，安装对应的插件就行。
 
 我按照这个教程配置了一波，运行成功了。
 
-[[Flutter] 调用 VS Code 模拟器(虚拟机), 不借助 Genymotion](https://blog.csdn.net/qq_40259641/article/details/90475896)
+[[Flutter] 调用 VS Code 模拟器 (虚拟机), 不借助 Genymotion](https://blog.csdn.net/qq_40259641/article/details/90475896)
 
 ### 项目入口
 
@@ -136,19 +136,19 @@ Navigator.pushNamed(context, 'list');
 
 ## 设计风格对比
 
-在 Flutter 有两类主流的设计风格： Material 和 Cupertino 。
+在 Flutter 有两类主流的设计风格：Material 和 Cupertino。
 
 [Material widgets](https://api.flutter.dev/flutter/material/material-library.html) 实现了 iOS，Android 和 web 三端的 Material 设计风格。
 
 [Cupertino widgets](https://api.flutter.dev/flutter/cupertino/cupertino-library.html) 基于 Apple Human Interface Guidelines 实现了当前的 iOS 设计风格。
 
-一般情况下都是默认采用 Android 的 Material 风格， DEMO 也是这样，不知道实际开发的时候会不会用 Cupertino 还是其他，有待实践。
+一般情况下都是默认采用 Android 的 Material 风格，DEMO 也是这样，不知道实际开发的时候会不会用 Cupertino 还是其他，有待实践。
 
 有一篇文章做了一些选择方面的介绍： [Material 還是 Cupertino？](https://kendevlog.wordpress.com/2020/11/04/flutter_mat_vs_cup/)
 
 ## 部件速记对比
 
-都说写前端的人比较容易上手 Dart 和 Flutter ，感觉虽然确实没有那么难入门，不过一开始也会觉得一头雾水，这里放一些标签对比，在实现功能的时候可以快速找到应该用什么部件：
+都说写前端的人比较容易上手 Dart 和 Flutter，感觉虽然确实没有那么难入门，不过一开始也会觉得一头雾水，这里放一些标签对比，在实现功能的时候可以快速找到应该用什么部件：
 
 | HTML Tag | Flutter Widget |
 | :------: | :------------: |
@@ -162,7 +162,7 @@ Navigator.pushNamed(context, 'list');
 
 |      类型       | 用途说明                                                                           |
 | :-------------: | :--------------------------------------------------------------------------------- |
-| StatelessWidget | 无状态变更，UI 静态固化的 Widget， 页面渲染性能更高。                              |
+| StatelessWidget | 无状态变更，UI 静态固化的 Widget，页面渲染性能更高。                              |
 | StatefulWidget  | 因状态变更可以导致 UI 变更的的 Widget，涉及到数据渲染场景，都使用 StatefulWidget。 |
 
 ## 运算符
@@ -231,7 +231,7 @@ MaterialApp(
 
 ### 打印 LOG
 
-类似于 `console.log` ， Dart 使用 `print` 来打印 LOG ，如果是在 Chrome 模拟器预览的话，按 F12 打开 Console 面板就可以看到 LOG 了。
+类似于 `console.log` ，Dart 使用 `print` 来打印 LOG，如果是在 Chrome 模拟器预览的话，按 F12 打开 Console 面板就可以看到 LOG 了。
 
 不过有个问题就是 VSCode 一直报一个很烦人的提示，查了一下原来是新版本的 Flutter 要求用 `debugPrint` 代替 `print` 了。
 
@@ -239,7 +239,7 @@ MaterialApp(
 
 ### 自定义 Widget
 
-在 Flutter ， `widget` 类似于前端项目的 `component` ，在实现的时候目前探索是有两种方式可以写出来：
+在 Flutter， `widget` 类似于前端项目的 `component` ，在实现的时候目前探索是有两种方式可以写出来：
 
 一种是前端常用的函数式编程，通过函数直接 `return` 一个 `widget` 。
 
@@ -280,14 +280,14 @@ class Avatar extends StatelessWidget {
 
 #### Classes 的优点
 
-> 允许性能优化（ const 构造函数，更细粒度的重建）<br>
+> 允许性能优化（const 构造函数，更细粒度的重建）<br>
 > 确保在两个不同布局之间切换正确处理资源（函数可能会重用某些先前的状态）<br>
 > 确保热重载正常工作（使用函数可能会破坏 showDialogs 之类的热重载）<br>
 > 已集成到小部件检查器中。<br>
 > 我们 ClassWidget 在 devtool 显示的小部件树中看到，这有助于理解屏幕上的内容<br>
 > 我们可以重写 debugFillProperties 以打印传递给小部件的参数是什么<br>
 > 更好的错误消息<br>
-> 如果发生异常（如 ProviderNotFound ），框架将为您提供当前构建的小部件的名称。如果您仅在函数 + 中拆分小部件树 Builder ，则您的错误将没有有用的名称<br>
+> 如果发生异常（如 ProviderNotFound），框架将为您提供当前构建的小部件的名称。如果您仅在函数 + 中拆分小部件树 Builder，则您的错误将没有有用的名称<br>
 > 可以定义 Keys<br>
 > 可以使用上下文 API
 
@@ -295,11 +295,11 @@ class Avatar extends StatelessWidget {
 
 > 代码更少（可以使用代码生成功能小部件来解决）
 
-所以记住最好是通过类去定义一个 widget ，而不是函数。
+所以记住最好是通过类去定义一个 widget，而不是函数。
 
 ### 无效的 Material Color
 
-这个情况是出现在准备给 darkTheme 设置黑色的 AppBar ，选择了 `Colors.black` 结果报了这个错误。
+这个情况是出现在准备给 darkTheme 设置黑色的 AppBar，选择了 `Colors.black` 结果报了这个错误。
 
 ```bash
 The argument type 'Color' can't be assigned to the parameter type 'MaterialColor?'.dartargument_type_not_assignable
@@ -325,7 +325,7 @@ const MaterialColor black = MaterialColor(
 );
 ```
 
-点击查看：[Flutter 更改主题颜色报错:type ‘Color‘ is not a subtype of type ‘MaterialColor‘](https://blog.csdn.net/adojayfan/article/details/113728375)
+点击查看：[Flutter 更改主题颜色报错:type‘Color‘is not a subtype of type‘MaterialColor‘](https://blog.csdn.net/adojayfan/article/details/113728375)
 
 ### 缺少参数传入
 
@@ -346,7 +346,7 @@ class Foo extends StatelessWidget {
 
 > 我明明不需要传 key 啊！！！为什么？？？
 
-Dart 和 TypeScript 不一样的地方在于， TS 通过 `?` 直接可以定义参数可选，但是 Dart 的可选参数需要用花括号 `{}` 括起来，在类型后面加上问号 `?` 仅仅只是用来声明为可空，所以这样定义实际上还是表示必须传 `key` 。
+Dart 和 TypeScript 不一样的地方在于，TS 通过 `?` 直接可以定义参数可选，但是 Dart 的可选参数需要用花括号 `{}` 括起来，在类型后面加上问号 `?` 仅仅只是用来声明为可空，所以这样定义实际上还是表示必须传 `key` 。
 
 所以要改成这样（注意 Foo 后面的 `()` 变成了 `({})` ）：
 
@@ -370,7 +370,7 @@ Flutter 的图片部件效果和 HTML 的 `img` 整体还是比较相似，不�
 
 #### 适应效果
 
-和 CSS 的 `object-fit` 一样， Flutter 的图片也支持配置 fit 效果，支持的样式效果和 CSS 大同小异。
+和 CSS 的 `object-fit` 一样，Flutter 的图片也支持配置 fit 效果，支持的样式效果和 CSS 大同小异。
 
 ```dart
 Image.network(
@@ -391,7 +391,7 @@ Image.network(
 
 ### 静态资源
 
-Flutter 也有类似于 Vue 的 public 文件夹，存放一些静态资源，但是这里的路径有个坑，反复查了很多遍 [Adding assets and images](https://docs.flutter.dev/development/ui/assets-and-images) 文档都没有说引入的时候文件是要放在哪里，从哪里引入（ Vue 就有明确的说明 public 下的资源是从根目录读取），所以花了很多时间在调试路径的问题。
+Flutter 也有类似于 Vue 的 public 文件夹，存放一些静态资源，但是这里的路径有个坑，反复查了很多遍 [Adding assets and images](https://docs.flutter.dev/development/ui/assets-and-images) 文档都没有说引入的时候文件是要放在哪里，从哪里引入（Vue 就有明确的说明 public 下的资源是从根目录读取），所以花了很多时间在调试路径的问题。
 
 不过还好机智的打印了一波路径和看请求，最终还是跑通了。
 

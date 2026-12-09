@@ -1,6 +1,6 @@
 ---
-title: Vue 3.0图片裁切插件：vue-picture-cropper
-desc: 开始玩Vue 3.0之后发现生态上要啥没啥，所以自己弄了一个，基于cropper.js，支持Vue 3.0的图片裁切工具组件，支持在Vue组件里按需引入，模板和实例也仅限在组件内使用，根据Vue 3.x的设计思想，官方也不推荐全局导入各类插件。
+title: Vue 3.0 图片裁切插件：vue-picture-cropper
+desc: 开始玩 Vue 3.0 之后发现生态上要啥没啥，所以自己弄了一个，基于 cropper.js，支持 Vue 3.0 的图片裁切工具组件，支持在 Vue 组件里按需引入，模板和实例也仅限在组件内使用，根据 Vue 3.x 的设计思想，官方也不推荐全局导入各类插件。
 keywords: vue picture cropper,vue 3.0 cropper,vue 3.0 图片裁切
 date: 2020-11-16 00:12:00
 cover: https://cdn.chengpeiquan.com/img/2020/12/1.jpg?x-oss-process=image/interlace,1
@@ -10,7 +10,7 @@ repo: https://github.com/chengpeiquan/vue-picture-cropper
 maybeLegacy: true
 ---
 
-一个基于 cropper.js ，支持 Vue 3.0 的图片裁切工具组件（目前仅支持 Vue 3.x ）。
+一个基于 cropper.js，支持 Vue 3.0 的图片裁切工具组件（目前仅支持 Vue 3.x）。
 
 对 Vue 3.0 还不熟悉的同学，可以查阅我之前总结的文档 [《Vue3.0 学习教程与实战案例》](https://vue3.chengpeiquan.com/)
 
@@ -20,7 +20,7 @@ NPM： [https://www.npmjs.com/package/vue-picture-cropper](https://www.npmjs.com
 
 ## demo
 
-根据平时常见的使用习惯，弄了一个简单的在线 DEMO ，点击按钮选择图片后，弹出裁切框，裁切后生成裁切结果。
+根据平时常见的使用习惯，弄了一个简单的在线 DEMO，点击按钮选择图片后，弹出裁切框，裁切后生成裁切结果。
 
 点击查看：[vue-picture-cropper-demo](https://chengpeiquan.github.io/vue-picture-cropper-demo/)
 
@@ -120,13 +120,13 @@ btw: 远程图片会涉及到跨域问题，要服务端进行配合调整，请
 
 | 属性        | 类型           | 说明                                                                               |
 | :---------- | :------------- | :--------------------------------------------------------------------------------- |
-| viewMode    | number         | 可以决定裁切框的活动范围，可选 0、1、2、3，建议选 1 （裁切框只能在图片区域内活动） |
+| viewMode    | number         | 可以决定裁切框的活动范围，可选 0、1、2、3，建议选 1（裁切框只能在图片区域内活动） |
 | aspectRatio | number         | 可以指定裁剪框的宽高比，不设置则为自由变化（建议按照裁切结果的尺寸设置对应的比例） |
 | preview     | element/string | 图片预览的容器，一个 DOM 元素。必须可以被 document.querySelectorAll 获取到         |
 
 ## 常用方法
 
-可通过 `cropper` 实例来调取插件的各种 API （也就是在 import 的时候花括号里的那个实例）。
+可通过 `cropper` 实例来调取插件的各种 API（也就是在 import 的时候花括号里的那个实例）。
 
 | 方法名     | 功能说明                                     | 用法示范                             | 备注                         |
 | :--------- | :------------------------------------------- | :----------------------------------- | :--------------------------- |
@@ -157,12 +157,12 @@ btw: 远程图片会涉及到跨域问题，要服务端进行配合调整，请
 | fillColor             | string  | 设置裁剪结果的背景色，比如你想改变 png 透明区域的颜色 | transparent                   |
 | imageSmoothingEnabled | boolean | 是否让裁剪后的图片显得平滑                            | true                          |
 | imageSmoothingQuality | string  | 图片平滑质量，可选 low、medium、high                  | low                           |
-| fileName              | string  | 文件名，目前只有 `getFile` 会用到该参数，可不传       | cropped-当前时间戳.原文件后缀 |
+| fileName              | string  | 文件名，目前只有 `getFile` 会用到该参数，可不传       | cropped-当前时间戳。原文件后缀 |
 
 用法示范：
 
 ```js
-// 设定裁切后指定尺寸为 400x250 ，通常可以为 banner 图裁切指定尺寸
+// 设定裁切后指定尺寸为 400x250，通常可以为 banner 图裁切指定尺寸
 const opt = {
   width: 400,
   height: 250,
@@ -172,7 +172,7 @@ const opt = {
 const dataURL = cropper.getDataURL(opt)
 ```
 
-如果是要获取 blob 和 file ，请记得用异步方法：
+如果是要获取 blob 和 file，请记得用异步方法：
 
 ```js
 cropper.getBlob().then((blob) => {
@@ -206,7 +206,7 @@ cropper.getFile().then((file) => {
 
 - `presetMode` 只提供了一些简化的配置，比如你要获取圆形头像，就无需自己去处理很多额外的东西，但是一些该传入的 `options` ，还是需要在 `options` 指定，请留意对应的示范代码
 
-- 目前使用 `presetMode` 的情况下， “裁切区域” 和 “裁切结果” 都是一样大的，也就是说，这里指定的 `width` 和 `height`，会覆盖 `getDataURL` 等获取结果 API 传入的 `width` 和 `height` 。
+- 目前使用 `presetMode` 的情况下， “裁切区域”和“裁切结果”都是一样大的，也就是说，这里指定的 `width` 和 `height`，会覆盖 `getDataURL` 等获取结果 API 传入的 `width` 和 `height` 。
 
 - 在指定 `presetMode.width` 和 `presetMode.height` 的时候，请留意宽高比例是否与 `aspectRatio` 一致，如果不一致可能得不到你想要的结果
 
@@ -216,7 +216,7 @@ cropper.getFile().then((file) => {
 
 可用固定裁切区域的大小，并且获得和裁切区域一样大的裁切结果（这种情况下你可以禁止用户修改裁切区域大小）。
 
-在线 DEMO ：[fixedSize - vue-picture-cropper-demo](https://chengpeiquan.github.io/vue-picture-cropper-demo/#/fixedSize)
+在线 DEMO：[fixedSize - vue-picture-cropper-demo](https://chengpeiquan.github.io/vue-picture-cropper-demo/#/fixedSize)
 
 DEMO 源码：[fixedSize.vue - vue-picture-cropper-demo](https://github.com/chengpeiquan/vue-picture-cropper-demo/blob/main/src/views/fixedSize.vue)
 
@@ -261,7 +261,7 @@ DEMO 源码：[fixedSize.vue - vue-picture-cropper-demo](https://github.com/chen
 
 这个情况下，裁切结果固定是 `png` 图片（否则似乎没有什么裁圆形的意义……）。
 
-在线 DEMO ：[round - vue-picture-cropper-demo](https://chengpeiquan.github.io/vue-picture-cropper-demo/#/round)
+在线 DEMO：[round - vue-picture-cropper-demo](https://chengpeiquan.github.io/vue-picture-cropper-demo/#/round)
 
 DEMO 源码：[round.vue - vue-picture-cropper-demo](https://github.com/chengpeiquan/vue-picture-cropper-demo/blob/main/src/views/round.vue)
 
@@ -300,6 +300,6 @@ DEMO 源码：[round.vue - vue-picture-cropper-demo](https://github.com/chengpei
 
 ## 其他说明
 
-因为本插件是对做了一层组件化的实现，所以本组件也同步了 cropperjs 的所有 API ，均可通过 `cropper.xxxx` 来使用原来的 API 。
+因为本插件是对做了一层组件化的实现，所以本组件也同步了 cropperjs 的所有 API，均可通过 `cropper.xxxx` 来使用原来的 API。
 
 如果你需要更多高级功能，可以戳原文档参考使用 [events - cropperjs](https://github.com/fengyuanchen/cropperjs#events)

@@ -1,6 +1,6 @@
 ---
 title: macOS 基于 Android Studio 修改模拟器 Hosts
-desc: 用回 macOS 一段时间了，各种软件对 M 系列芯片基本上也都有支持的版本，除了安卓模拟器 - - 。之前在 Windows 上面常用的 MuMu 、雷电、夜神等模拟器，不是没有 Mac 版，就是虽然有 Mac 版，但不支持 M 系列芯片（ ARM 架构），所以抛弃一系列国产模拟器，回归 Android Studio 。
+desc: 用回 macOS 一段时间了，各种软件对 M 系列芯片基本上也都有支持的版本，除了安卓模拟器 - - 。之前在 Windows 上面常用的 MuMu、雷电、夜神等模拟器，不是没有 Mac 版，就是虽然有 Mac 版，但不支持 M 系列芯片（ARM 架构），所以抛弃一系列国产模拟器，回归 Android Studio。
 keywords: mac, macOS, mac emulator, android emulator, android emulator hosts
 date: 2024-02-10 21:03:00
 cover: https://cdn.chengpeiquan.com/img/2024/02/202402102106942.jpg?x-oss-process=image/interlace,1
@@ -9,11 +9,11 @@ categories:
 maybeLegacy: true
 ---
 
-用回 macOS 一段时间了，各种软件对 M 系列芯片基本上也都有支持的版本，除了安卓模拟器 - - 。之前在 Windows 上面常用的 MuMu 、雷电、夜神等模拟器，不是没有 Mac 版，就是虽然有 Mac 版，但不支持 M 系列芯片（ ARM 架构），所以抛弃一系列国产模拟器，回归 Android Studio 。
+用回 macOS 一段时间了，各种软件对 M 系列芯片基本上也都有支持的版本，除了安卓模拟器 - - 。之前在 Windows 上面常用的 MuMu、雷电、夜神等模拟器，不是没有 Mac 版，就是虽然有 Mac 版，但不支持 M 系列芯片（ARM 架构），所以抛弃一系列国产模拟器，回归 Android Studio。
 
 ## 创建模拟器
 
-安装和创建模拟器的过程不赘述了，切记要修改 Hosts 的话，需要模拟器支持 Root ，因此不能选择 Google Play 的 System Image ，否则只能以 Readonly 模式启动模拟器，无法 Root 。
+安装和创建模拟器的过程不赘述了，切记要修改 Hosts 的话，需要模拟器支持 Root，因此不能选择 Google Play 的 System Image，否则只能以 Readonly 模式启动模拟器，无法 Root。
 
 ![不要选择 Google Play](https://cdn.chengpeiquan.com/img/2024/02/202402102127890.jpg?x-oss-process=image/interlace,1)
 
@@ -40,9 +40,9 @@ cd ~/Library/Android/sdk/emulator/
 
 下一步操作需要通过 `adb` 命令来执行（关于 ADB 是什么，详细可以见 Android 的官方文档：[Android 调试桥 (adb)](https://developer.android.com/tools/adb?hl=zh-cn) ），但这里只是想确认它是否存在。
 
-所以直接看 StackOverflow 的操作即可：[Set up adb on Mac OS X](https://stackoverflow.com/questions/17901692/set-up-adb-on-mac-os-x) 。 因为安装 Android Studio 的时候就默认一起装了，所以直接看里面的 “Option 3 - If you already have Android Studio installed” 部分。
+所以直接看 StackOverflow 的操作即可：[Set up adb on Mac OS X](https://stackoverflow.com/questions/17901692/set-up-adb-on-mac-os-x) 。因为安装 Android Studio 的时候就默认一起装了，所以直接看里面的“Option 3 - If you already have Android Studio installed”部分。
 
-注意：我是使用 [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) 的 ZSH Shell ，所以配置文件和 StackOverflow 答案里不一样，记得留意自己用的是哪个 Shell 。
+注意：我是使用 [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) 的 ZSH Shell，所以配置文件和 StackOverflow 答案里不一样，记得留意自己用的是哪个 Shell。
 
 ```bash
 echo 'export ANDROID_HOME=/Users/$USER/Library/Android/sdk' >> ~/.zshrc
@@ -52,7 +52,7 @@ source ~/.zshrc
 
 ![我的 .zshrc 配置](https://cdn.chengpeiquan.com/img/2024/02/202402102146502.png?x-oss-process=image/interlace,1)
 
-设置后重启 Terminal ，通过 `adb version` 命令查看是否启用成功。
+设置后重启 Terminal，通过 `adb version` 命令查看是否启用成功。
 
 ```bash
 adb version

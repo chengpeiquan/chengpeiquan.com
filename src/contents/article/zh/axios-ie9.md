@@ -1,6 +1,6 @@
 ---
-title: 解决axios的responseType为"json"时IE9报undefined的兼容办法
-desc: 虽然axios说可以兼容IE9，但实际上在项目开发过程中，IE9报错，而且目前的情况是responseType为"json"时才会报这个异常，相关请求代码大致如下
+title: 解决 axios 的 responseType 为"json"时 IE9 报 undefined 的兼容办法
+desc: 虽然 axios 说可以兼容 IE9，但实际上在项目开发过程中，IE9 报错，而且目前的情况是 responseType 为"json"时才会报这个异常，相关请求代码大致如下
 keywords: axios undefined,axios ie9,axios response undefined
 date: 2018-10-20 23:16:00
 cover: https://cdn.chengpeiquan.com/img/2018/10/1-8.jpg?x-oss-process=image/interlace,1
@@ -24,7 +24,7 @@ maybeLegacy: true
 import axios from 'axios'
 Vue.prototype.$ajax = axios
 
-// xxx.vue组件内请求接口
+// xxx.vue 组件内请求接口
 this.$ajax({
   // …
   responseType: 'json',
@@ -46,7 +46,7 @@ this.$ajax({
 > https://github.com/axios/axios/issues/265#issuecomment-333014355
 
 ```javascript
-// 处理axios在IE下的坑爹问题
+// 处理 axios 在 IE 下的坑爹问题
 axios.interceptors.response.use((response) => {
   // IE 8-9
   if (

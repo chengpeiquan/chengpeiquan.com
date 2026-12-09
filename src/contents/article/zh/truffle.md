@@ -1,7 +1,7 @@
 ---
-title: Truffle初探和踩坑笔记
+title: Truffle 初探和踩坑笔记
 desc: 能找到的教程都好老，记录一版踩坑笔记，后面遇到类似的问题可以快速处理。
-keywords: truffle,trufflesuite,智能合约,DAPP
+keywords: truffle,trufflesuite，智能合约，DAPP
 date: 2021-10-11 22:32:20
 cover: https://cdn.chengpeiquan.com/img/2021/10/20211012094643.jpg?x-oss-process=image/interlace,1
 categories:
@@ -21,11 +21,11 @@ Truffle 的模板库有点类似于 GitHub 仓库的 template 功能，你可以
 
 开始搞事情之前，先了解几个新概念，我估计大部分人应该还是跟我一样，刚接触的时候都是一脸懵逼。
 
-Truffle 是一个开发智能合约的工具，也可以用来做 DAPP ，这两个概念，引用别的地方的说明大概了解一下：
+Truffle 是一个开发智能合约的工具，也可以用来做 DAPP，这两个概念，引用别的地方的说明大概了解一下：
 
 > 智能合约 —— 可以简单理解为脚本，用来处理各种业务逻辑
 
-> DAPP —— 包含完整的智能合约 + 用户 UI 交互界面，载体可以是 Android APP/ iOS APP/ WEB APP ，只要主要逻辑和数据在区块链上就可以
+> DAPP —— 包含完整的智能合约 + 用户 UI 交互界面，载体可以是 Android APP/ iOS APP/ WEB APP，只要主要逻辑和数据在区块链上就可以
 
 至于怎么把数据和界面连接起来，后面了解了再补充，先记录一下前期的一些学习体验问题。
 
@@ -128,7 +128,7 @@ module.exports = {
 }
 ```
 
-然后启动 Ganache ，点击 "Quick Start" ，就可以运行个人区块链了。
+然后启动 Ganache，点击 "Quick Start" ，就可以运行个人区块链了。
 
 ![Ganache UI](https://cdn.chengpeiquan.com/img/2021/10/20211012095732.jpg?x-oss-process=image/interlace,1)
 
@@ -164,11 +164,11 @@ Node v16.1.0
 
 在 GitHub 的 Issue 区查了也有人遇到一样的情况，所以很快有了这个解决方法：
 
-1. 重新启动 Ganache ，点击 "New Workspace" ，进入配置：
+1. 重新启动 Ganache，点击 "New Workspace" ，进入配置：
 
 ![配置 Ganache 的工作区](https://cdn.chengpeiquan.com/img/2021/11/20211108105128.jpg?x-oss-process=image/interlace,1)
 
-2. 点击 “Add Project” ，进入到你的 truffle 项目文件夹，把项目的 `truffle-config.js` 添加到工作区，然后点击右上角的 “Start” 或者 “Restart” 启动运行。
+2. 点击“Add Project” ，进入到你的 truffle 项目文件夹，把项目的 `truffle-config.js` 添加到工作区，然后点击右上角的“Start”或者“Restart”启动运行。
 
 在启动 Ganache 的时候，运行 `truffle test` 就不会出现网络问题了（下次启动 GUI 的时候，选择工作区的配置启动连接，就可以对应的给你的项目开启测试支持了）。
 
@@ -231,7 +231,7 @@ Compiling your contracts...
 
 ### 版本号报错
 
-初始化后，打开 `.sol` 文件时， VS Code 会报下面这样的问题：
+初始化后，打开 `.sol` 文件时，VS Code 会报下面这样的问题：
 
 ```bash
 Source file requires different compiler version (current compiler is 0.8.6+commit.11564f7e.Emscripten.clang) - note that nightly builds are considered to be strictly less than the released version
@@ -319,7 +319,7 @@ import "truffle/DeployedAddresses.sol";
 Source "truffle/Assert.sol" not found: File import callback not supported
 ```
 
-因为出现的问题只存在于 VS Code ，所以可以确认是语法插件的问题，后面在插件仓库的 Issue [#193](https://github.com/juanfranblanco/vscode-solidity/issues/193) 找到了原因。
+因为出现的问题只存在于 VS Code，所以可以确认是语法插件的问题，后面在插件仓库的 Issue [#193](https://github.com/juanfranblanco/vscode-solidity/issues/193) 找到了原因。
 
 不过好像当前无法解决，所以目前只能是人肉忽视，强迫症也没办法……
 

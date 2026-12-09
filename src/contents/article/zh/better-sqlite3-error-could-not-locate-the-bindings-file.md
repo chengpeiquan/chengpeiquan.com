@@ -1,6 +1,6 @@
 ---
 title: 解决 better-sqlite3 连接 SQLite 时报错 Could not locate the bindings file
-desc: 有一个 Nest 服务是用 Docker 部署的，因为连了 SQLite ，迁移服务器后出现了一点问题，问题倒不是出在 SQLite 上，而是 TypeORM 基于 better-sqlite3 操作 SQLite ，这个库少了一个编译好的 Node.js 模块，导致在 Docker 里运行的时候，会报错。
+desc: 有一个 Nest 服务是用 Docker 部署的，因为连了 SQLite，迁移服务器后出现了一点问题，问题倒不是出在 SQLite 上，而是 TypeORM 基于 better-sqlite3 操作 SQLite，这个库少了一个编译好的 Node.js 模块，导致在 Docker 里运行的时候，会报错。
 keywords: Docker SQLite,Docker better-sqlite3,SQLite Could not locate the bindings file
 date: 2025-02-16 00:42:33
 cover: https://cdn.chengpeiquan.com/img/2025/02/202502160042456.jpg?x-oss-process=image/interlace,1
@@ -12,11 +12,11 @@ categories:
 
 ## 简单的迁移工作
 
-由于老的服务器上部署的大多是前端项目（数据是连 Serverless 的 API 操作的，不在这台机器上），并且基本都是用 Docker 部署的，所以迁移工作都比较简单，在源码仓库上修改 Workflow 的目标机器 IP 和 SSH Key ，重新运行一次 CI 打包，就可以把新的镜像推送到新的服务器上了。
+由于老的服务器上部署的大多是前端项目（数据是连 Serverless 的 API 操作的，不在这台机器上），并且基本都是用 Docker 部署的，所以迁移工作都比较简单，在源码仓库上修改 Workflow 的目标机器 IP 和 SSH Key，重新运行一次 CI 打包，就可以把新的镜像推送到新的服务器上了。
 
-其他的像 SSL 证书， Nginx 配置，都是拷贝过去后重启一下 Nginx 就搞定，等服务都起来了，去 DNS 解析那里把域名指向新机器的 IP 就迁移完了，都问题不大。
+其他的像 SSL 证书，Nginx 配置，都是拷贝过去后重启一下 Nginx 就搞定，等服务都起来了，去 DNS 解析那里把域名指向新机器的 IP 就迁移完了，都问题不大。
 
-除了有一个 Nest 服务，因为连了 SQLite ，迁移后出现了一点问题。
+除了有一个 Nest 服务，因为连了 SQLite，迁移后出现了一点问题。
 
 ## 部署后运行报错
 
@@ -72,7 +72,7 @@ Error: Could not locate the bindings file. Tried:
 
 ## 错误日志分析
 
-在 Node 服务端程序连接 SQLite 是用了 [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) 这个库，它是 Node.js 中速度最快、最简单的 SQLite 库，在 Nestjs 里也是支持用 TypeORM 来基于这个库操作 SQLite 。
+在 Node 服务端程序连接 SQLite 是用了 [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) 这个库，它是 Node.js 中速度最快、最简单的 SQLite 库，在 Nestjs 里也是支持用 TypeORM 来基于这个库操作 SQLite。
 
 ### better-sqlite3 的产物
 
@@ -102,7 +102,7 @@ Error: Could not locate the bindings file. Tried:
 }
 ```
 
-这个 npm `install` 脚本，是 npm 的 [生命周期](https://docs.npmjs.com/cli/v8/using-npm/scripts#npm-install) 之一，当执行 npm install 时触发（其它包管理器如 pnpm install 也会触发）。如果 npm 包的根目录下有一个名为 binding.gyp 的文件，当没有自定义 install 或 preinstall 脚本时， npm 将默认使用 [node-gyp](https://github.com/nodejs/node-gyp) rebuild 命令对 binding.gyp 进行编译。
+这个 npm `install` 脚本，是 npm 的 [生命周期](https://docs.npmjs.com/cli/v8/using-npm/scripts#npm-install) 之一，当执行 npm install 时触发（其它包管理器如 pnpm install 也会触发）。如果 npm 包的根目录下有一个名为 binding.gyp 的文件，当没有自定义 install 或 preinstall 脚本时，npm 将默认使用 [node-gyp](https://github.com/nodejs/node-gyp) rebuild 命令对 binding.gyp 进行编译。
 
 > node-gyp 是 Node.js 官方提供的跨平台命令行工具，用于编译 Node.js 的原生插件模块。
 
@@ -111,7 +111,7 @@ Error: Could not locate the bindings file. Tried:
 better-sqlite3 这行 install 命令的意思是：
 
 1. prebuild-install：
-   - 这个命令会首先检查是否有已经构建好的二进制文件（预编译的二进制文件）。 它是由 [prebuild-install](https://github.com/prebuild/prebuild-install) 这个工具提供的，用来自动下载已编译好的二进制文件，避免在安装时重新编译原生模块，这个步骤是为了加速安装过程，并且能够在大多数情况下避免编译原生代码，尤其是针对不同平台的预编译文件。
+   - 这个命令会首先检查是否有已经构建好的二进制文件（预编译的二进制文件）。它是由 [prebuild-install](https://github.com/prebuild/prebuild-install) 这个工具提供的，用来自动下载已编译好的二进制文件，避免在安装时重新编译原生模块，这个步骤是为了加速安装过程，并且能够在大多数情况下避免编译原生代码，尤其是针对不同平台的预编译文件。
    - prebuild-install 会检查与当前 Node.js 版本和操作系统匹配的预编译包，如果找到了，则直接使用。
 
 2. node-gyp rebuild --release：
@@ -142,9 +142,9 @@ RUN cd node_modules/better-sqlite3 && pnpm build-release
 
 ## 感慨一下
 
-之前 CI 构建没问题的时候是基于 Ubuntu 22.04.5 ，现在构建失败的时候是基于 Ubuntu 24.04.1 ，只能说 CI 机器的新系统环境少了一些预装的依赖，导致 node-gyp build 没有执行成功。
+之前 CI 构建没问题的时候是基于 Ubuntu 22.04.5，现在构建失败的时候是基于 Ubuntu 24.04.1，只能说 CI 机器的新系统环境少了一些预装的依赖，导致 node-gyp build 没有执行成功。
 
-这次自己的主服务器迁移是从旧机器的 CentOS 7 迁移到新机器的 Debian 12 ，在选择 Debian 之前，还一度先装了 Ubuntu 24 ，然后看到一些建议说作为主服务器还是稳定优先，建议用 Debian ，所以就重新装了系统。
+这次自己的主服务器迁移是从旧机器的 CentOS 7 迁移到新机器的 Debian 12，在选择 Debian 之前，还一度先装了 Ubuntu 24，然后看到一些建议说作为主服务器还是稳定优先，建议用 Debian，所以就重新装了系统。
 
 ![来自大佬的踩坑经验建议](https://cdn.chengpeiquan.com/img/2025/02/202502161727289.jpg?x-oss-process=image/interlace,1)
 

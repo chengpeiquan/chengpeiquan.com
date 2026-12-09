@@ -1,7 +1,7 @@
 ---
-title: Vue使用ajax 关于axios遇到乱码等问题的那些坑
-desc: 这个情况当时是很懵逼的，因为在PC端，以及使用Chrome的移动端模拟器测试都一切正常，但到了真机上提交数据时，只要包含了中文，post到服务端的结果永远是【銆愭姤鍚嶇粍鍒】，这个至今还是不知道到底是什么鬼。
-keywords: vue ajax,vue axios,axios乱码,axios get,axios post,axios,qs,axios qs
+title: Vue 使用 ajax 关于 axios 遇到乱码等问题的那些坑
+desc: 这个情况当时是很懵逼的，因为在 PC 端，以及使用 Chrome 的移动端模拟器测试都一切正常，但到了真机上提交数据时，只要包含了中文，post 到服务端的结果永远是【銆愭姤鍚嶇粍鍒】，这个至今还是不知道到底是什么鬼。
+keywords: vue ajax,vue axios,axios 乱码，axios get,axios post,axios,qs,axios qs
 date: 2018-09-06 01:46:00
 cover: https://cdn.chengpeiquan.com/img/2018/09/1-1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -37,18 +37,18 @@ npm i qs
 ```
 
 ```js
-//打开main.js，在全局引入
-//注意这里axios和qs都不能用use，因为不属于Vue的插件，不带安装接口，得用prototype原型引入
-//引入后，就可以在任意组件里使用this.$ajax去调用axios了，qs也是this.$qs
+//打开 main.js，在全局引入
+//注意这里 axios 和 qs 都不能用 use，因为不属于 Vue 的插件，不带安装接口，得用 prototype 原型引入
+//引入后，就可以在任意组件里使用 this.$ajax 去调用 axios 了，qs 也是 this.$qs
 import axios from 'axios'
 import qs from 'qs'
 
 Vue.prototype.$ajax = axios
 Vue.prototype.$qs = qs
 
-//注意回调那里我是用了箭头函数提升了this，否则需要提前先设定一个变量把this存储起来
+//注意回调那里我是用了箭头函数提升了 this，否则需要提前先设定一个变量把 this 存储起来
 
-//get请求，注意是使用params
+//get 请求，注意是使用 params
 this.$ajax({
   method: 'get',
   url: '接口的地址',
@@ -57,7 +57,7 @@ this.$ajax({
     param2: '接口参数…',
     param3: '接口参数…',
     // ……
-    // 更多的参数，一般都是page页码，tpp每页数量等
+    // 更多的参数，一般都是 page 页码，tpp 每页数量等
   },
   responseType: 'json',
 })
@@ -70,7 +70,7 @@ this.$ajax({
     // ...
   })
 
-//post请求，注意是使用data和qs
+//post 请求，注意是使用 data 和 qs
 this.$ajax({
   method: 'post',
   url: '接口的地址',

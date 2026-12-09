@@ -1,7 +1,7 @@
 ---
-title: Github发布项目与删除文件夹操作指令
-desc: Git的指令还是记不太住，发篇文帮助记忆，记录起来方便查阅。
-keywords: github,github上传,github删除文件夹
+title: Github 发布项目与删除文件夹操作指令
+desc: Git 的指令还是记不太住，发篇文帮助记忆，记录起来方便查阅。
+keywords: github,github 上传，github 删除文件夹
 date: 2019-02-05 14:56:00
 cover: https://cdn.chengpeiquan.com/img/2019/02/1-2.jpg?x-oss-process=image/interlace,1
 categories:
@@ -27,7 +27,7 @@ git clone https://github.com/xxx/xxxx.git
 cd myGit
 ```
 
-添加要发布的文件，一般新项目都是全选即可（注：全选是在 add 后面用一个空格和点，此操作是把 myGit 文件夹下面的文件都添加进来，如果想指定单个文件夹，则 add 后面空格+文件夹名称，文件也同理）
+添加要发布的文件，一般新项目都是全选即可（注：全选是在 add 后面用一个空格和点，此操作是把 myGit 文件夹下面的文件都添加进来，如果想指定单个文件夹，则 add 后面空格 + 文件夹名称，文件也同理）
 
 ```javascript
 git add .
@@ -71,7 +71,7 @@ git rm -r --cached oldGit
 和提交一样，填写操作记录说明
 
 ```javascript
-git commit -m "删除了oldGit"
+git commit -m "删除了 oldGit"
 ```
 
 发布本次的更新操作

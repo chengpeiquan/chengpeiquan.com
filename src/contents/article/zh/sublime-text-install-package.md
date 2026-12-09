@@ -1,6 +1,6 @@
 ---
-title: 解决Sublime Text 3无法安装package的问题
-desc: 今天无聊更新了一下Sublime Text 3的最新版，结果坑爹了，无法使用Ctrl+Shift+P选择install安装各种插件，会报错 Package Control There are no packages available for installation Please see https://packagecontrol.io/docs/troubleshooting for help
+title: 解决 Sublime Text 3 无法安装 package 的问题
+desc: 今天无聊更新了一下 Sublime Text 3 的最新版，结果坑爹了，无法使用 Ctrl+Shift+P 选择 install 安装各种插件，会报错 Package Control There are no packages available for installation Please see https://packagecontrol.io/docs/troubleshooting for help
 keywords: sublime text 3 packages
 date: 2019-07-24 23:39:00
 cover: https://cdn.chengpeiquan.com/img/2019/07/1-3.jpg?x-oss-process=image/interlace,1

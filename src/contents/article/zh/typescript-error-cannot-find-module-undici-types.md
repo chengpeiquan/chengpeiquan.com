@@ -1,6 +1,6 @@
 ---
 title: 干净的 TypeScript 项目在编译时报错 Cannot find module 'undici-types' 的原因和解决
-desc: 很久前配合 《前端工程化：基于 Vue.js 3.0 的设计与实践》 一书在 TypeScript 章节里讲解的内容，提供了一个很干净的 demo （见 hello-node ），除了必要的基础技术栈外，没有过多的第三方依赖，一直运行良好，直到这个假期收到了读者反馈，和我说在运行 npm run build 时出现类似下方的报错，无法正确编译。
+desc: 很久前配合《前端工程化：基于 Vue.js 3.0 的设计与实践》一书在 TypeScript 章节里讲解的内容，提供了一个很干净的 demo（见 hello-node），除了必要的基础技术栈外，没有过多的第三方依赖，一直运行良好，直到这个假期收到了读者反馈，和我说在运行 npm run build 时出现类似下方的报错，无法正确编译。
 keywords: typescript error undici-types,cannot find module undici-types
 date: 2024-04-06 21:55:00
 cover: https://cdn.chengpeiquan.com/img/2024/04/202404062211878.jpg?x-oss-process=image/interlace,1
@@ -9,7 +9,7 @@ categories:
 maybeLegacy: true
 ---
 
-很久前配合 [《前端工程化：基于 Vue.js 3.0 的设计与实践》](https://vue3.chengpeiquan.com/) 一书在 TypeScript 章节里讲解的内容，提供了一个很干净的 demo （见 [hello-node](https://github.com/learning-vue3/hello-node) ），这里的 “干净” 是指除了必要的基础技术栈外，没有过多的第三方依赖，一直运行良好。
+很久前配合 [《前端工程化：基于 Vue.js 3.0 的设计与实践》](https://vue3.chengpeiquan.com/) 一书在 TypeScript 章节里讲解的内容，提供了一个很干净的 demo（见 [hello-node](https://github.com/learning-vue3/hello-node) ），这里的“干净”是指除了必要的基础技术栈外，没有过多的第三方依赖，一直运行良好。
 
 当然在教程里还是主动引导读者自己从零开始创建这个 Hello 项目，这也带来了这个假期遇到的一个读者反馈的问题。
 
@@ -21,7 +21,7 @@ maybeLegacy: true
 
 ## 触发错误日志
 
-遇到反馈的问题，首先是要先复现问题，于是先把仓库里的演示项目拉下来跑了一下，依然可以正常运行，但因为 “自己的代码自己清楚” ，马上联想到一个区别，就是读者自己创建的项目，依赖可能都是最新版，而我的演示项目由于 package.json 和 package-lock.json 里的版本号已有指定，因此 node_modules 下安装好的依赖可能并不完全一样，所以在演示仓库的项目里，这个错误没有被触发。
+遇到反馈的问题，首先是要先复现问题，于是先把仓库里的演示项目拉下来跑了一下，依然可以正常运行，但因为“自己的代码自己清楚” ，马上联想到一个区别，就是读者自己创建的项目，依赖可能都是最新版，而我的演示项目由于 package.json 和 package-lock.json 里的版本号已有指定，因此 node_modules 下安装好的依赖可能并不完全一样，所以在演示仓库的项目里，这个错误没有被触发。
 
 因此我把 node_modules 和 package-lock.json 文件删除，再重新安装依赖，确实，现在演示项目也无法通过编译了，还好日志很清晰，报错是来自 `node_modules/@types/node/globals.d.ts` 这个文件：
 
@@ -47,7 +47,7 @@ node_modules/@types/node/globals.d.ts:7:77 - error TS2792: Cannot find module 'u
 
 由于这个项目是很入门的演示项目，主要为了演示 Common JS 模块和 ES Module 模块的开发，以及一些 TypeScript 语法的入门，并没有涉及到 Node.js API 的操作，因此也没有主动去安装 `@types/node` 这个包。
 
-> 这里顺便补充个说明： `@types/node` 包主要是为 TypeScript 提供 Node.js API 的类型定义，如果在项目里调用了 Node.js 的 API ，则需要显式安装它，使 TypeScript 可以识别到这些 API 。
+> 这里顺便补充个说明： `@types/node` 包主要是为 TypeScript 提供 Node.js API 的类型定义，如果在项目里调用了 Node.js 的 API，则需要显式安装它，使 TypeScript 可以识别到这些 API。
 
 所以 `@types/node` 这个包只能是第三方依赖带进来一并被安装的，为了方便排查，重新克隆了一个演示项目的原版，并通过 `npm list @types/node` 查看可以正常 `build` 时的依赖版本号，以及是哪个包引入的这个依赖。
 
@@ -93,7 +93,7 @@ node_modules/@types/node/globals.d.ts:7:77 - error TS2792: Cannot find module 'u
 
 ### 使用 skipLibCheck 选项
 
-由于 demo 的报错主要来自第三方库的代码检查（ TypeScript 默认会检查所有代码），在实际的项目开发中为了节省编译时间和跳过源码之外的问题报错，通常会启用 `skipLibCheck` 选项通知 TypeScript 跳过这些依赖库的类型检查（扩展名为 `.d.ts` 的文件），从而只检查开发者编写的源代码。
+由于 demo 的报错主要来自第三方库的代码检查（TypeScript 默认会检查所有代码），在实际的项目开发中为了节省编译时间和跳过源码之外的问题报错，通常会启用 `skipLibCheck` 选项通知 TypeScript 跳过这些依赖库的类型检查（扩展名为 `.d.ts` 的文件），从而只检查开发者编写的源代码。
 
 这也是为什么写了那么久的 TypeScript 从来没有遇到这种问题的原因，因为在实际项目里一直都是跳过对第三方库的检查啊哈哈哈。
 

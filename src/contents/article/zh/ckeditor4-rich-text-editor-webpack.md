@@ -1,7 +1,7 @@
 ---
-title: 基于CKEditor4的富文本编辑器 WebPack引入说明与配置注意事项
-desc: 前几天对接了个需求，说因为传统的CMS太笨重，并且一些业务结合点想落地的话改造太麻烦，想让我这边帮他做一个发布后台，前后端分离，他只负责数据和接口，其他的由我自己把控。我当时没立即答应，因为我不会啊 - - 哈哈哈没玩过这东西，之前做发布都是直接走CMS或者WordPress这种直接现成的发布系统，偶尔自己做一些活动用的传图发布页面也是简单的一个textarea就完事。不过好奇心又很强，也想学多点东西，还是接了过来，然后让他给我点时间我得尝试一下。
-keywords: ckeditor,ckeditor4,ckeditor传图,ckeditor编辑,ckeditor赋值,ckeditor路径
+title: 基于 CKEditor4 的富文本编辑器 WebPack 引入说明与配置注意事项
+desc: 前几天对接了个需求，说因为传统的 CMS 太笨重，并且一些业务结合点想落地的话改造太麻烦，想让我这边帮他做一个发布后台，前后端分离，他只负责数据和接口，其他的由我自己把控。我当时没立即答应，因为我不会啊 - - 哈哈哈没玩过这东西，之前做发布都是直接走 CMS 或者 WordPress 这种直接现成的发布系统，偶尔自己做一些活动用的传图发布页面也是简单的一个 textarea 就完事。不过好奇心又很强，也想学多点东西，还是接了过来，然后让他给我点时间我得尝试一下。
+keywords: ckeditor,ckeditor4,ckeditor 传图，ckeditor 编辑，ckeditor 赋值，ckeditor 路径
 date: 2018-10-22 00:48:00
 cover: https://cdn.chengpeiquan.com/img/2018/10/1-3.jpg?x-oss-process=image/interlace,1
 categories:
@@ -28,10 +28,10 @@ html 部分，写一个 textarea
 引入插件后
 
 ```javascript
-//js里通过CKEditor的api去替换那个textarea生成富文本编辑器
+//js 里通过 CKEditor 的 api 去替换那个 textarea 生成富文本编辑器
 CKEDITOR.replace('editor')
 
-//最后可以通过ck的api获取编辑器内容提交
+//最后可以通过 ck 的 api 获取编辑器内容提交
 CKEDITOR.instances.editor.getData()
 ```
 
@@ -98,7 +98,7 @@ $.getScript('./plugins/ckeditor/ckeditor.js').done(function () {
 > 官网 api 文档 https://ckeditor.com/docs/ckeditor4/latest/api/CKEDITOR_config.html
 
 ```javascript
-//api.image是我配置好的传图接口变量，实际是一个接口的url
+//api.image 是我配置好的传图接口变量，实际是一个接口的 url
 filebrowserImageUploadUrl: api.image
 ```
 
@@ -137,17 +137,17 @@ filebrowserImageUploadUrl: api.image
 虽然可以也可以通过操作 iframe 来实现，但觉得别扭，后来翻阅文档找到一个功能就是 setData，CKEditor 自己有 api 可以直接向编辑器添加数据。
 
 ```javascript
-// instanceReady是监听编辑器载入成功并渲染完毕，必须放到这里才能给编辑器赋值
+// instanceReady 是监听编辑器载入成功并渲染完毕，必须放到这里才能给编辑器赋值
 CKEDITOR.on('instanceReady', function (e) {
   //一系列操作，比如请求接口等...
 
   //这个是从接口拿下来的数据
   const content = article_data[0].content
 
-  //这个是利用jQuery直接操作iframe的语句，不需要，但是备注一下免得以后用到
+  //这个是利用 jQuery 直接操作 iframe 的语句，不需要，但是备注一下免得以后用到
   // $(".cke_wysiwyg_frame").contents().find(".cke_editable").html(content);
 
-  //这个是通过ck的api实现填充数据
+  //这个是通过 ck 的 api 实现填充数据
   CKEDITOR.instances.editor.setData(content)
 })
 ```
@@ -165,7 +165,7 @@ $.getScript('./plugins/ckeditor/ckeditor.js').done(function () {
   CKEDITOR.replace('editor', {
     // 修改传图预览的默认文案
     image_previewText: CKEDITOR.tools.repeat(' ', 100),
-    // 修改传图接口（api.image是我提前定义好的配置，否则就直接写接口的url）
+    // 修改传图接口（api.image 是我提前定义好的配置，否则就直接写接口的 url）
     filebrowserImageUploadUrl: api.image,
     // 修改编辑器的默认高度
     height: 400,
@@ -183,13 +183,13 @@ $.getScript('./plugins/ckeditor/ckeditor.js').done(function () {
   // 提交按钮的操作
   $('#submit').click(function () {
     //获取各种输入的值
-    //一些input、select之类的val
+    //一些 input、select 之类的 val
 
-    //这一句是通过ck的api获取编辑器的内容，富文本是包含了各种p标签、img标签的混杂的html
+    //这一句是通过 ck 的 api 获取编辑器的内容，富文本是包含了各种 p 标签、img 标签的混杂的 html
     const editor_content = CKEDITOR.instances.editor.getData()
 
     //一些判断，看该填的是否有填…
-    //然后就是post到接口提交了
+    //然后就是 post 到接口提交了
   })
 })
 ```

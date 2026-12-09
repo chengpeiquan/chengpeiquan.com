@@ -4,4 +4,4 @@ Herbal tea is a daily ritual in Guangzhou, and saying "grab a bottle of 癍痧" 
 
 The name "Sanyang Kaitai" (三阳开泰) is drawn from a traditional Chinese blessing that marks the arrival of good fortune and harmony.
 
-> Note on 癍痧: It’s a type of bottled herbal tea popular in southern China, often believed to help with heat and minor ailments. There’s no perfect English translation, but it’s a cultural staple in places like Guangzhou.
+> Note on 癍痧：It’s a type of bottled herbal tea popular in southern China, often believed to help with heat and minor ailments. There’s no perfect English translation, but it’s a cultural staple in places like Guangzhou.

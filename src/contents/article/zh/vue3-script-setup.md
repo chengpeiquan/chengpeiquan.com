@@ -1,6 +1,6 @@
 ---
-title: 聊一聊Vue3.0的script-setup 以及全新的props/emits专属API
-desc: 今天想聊一聊 Vue 3.0 的 script-setup，以及目前三个很少被提及到的 API —— defineProps 、 defineEmit 和 useContext。截止到我撰写本文，它们在 Vue 3.0 的官网都还没有相关的用法说明，因为目前还属于实验性的新特性，什么时候会并入正式轨道，时间上还不清楚，但事实上在项目里已经可以使用起来了，自己体验了一段时间，真的爽！！！
+title: 聊一聊 Vue3.0 的 script-setup 以及全新的 props/emits 专属 API
+desc: 今天想聊一聊 Vue 3.0 的 script-setup，以及目前三个很少被提及到的 API —— defineProps、defineEmit 和 useContext。截止到我撰写本文，它们在 Vue 3.0 的官网都还没有相关的用法说明，因为目前还属于实验性的新特性，什么时候会并入正式轨道，时间上还不清楚，但事实上在项目里已经可以使用起来了，自己体验了一段时间，真的爽！！！
 keywords: script setup,vue 3.0 script setup,vue3 script setup,script setup prop,script setup emit,defineProps,vue 3.0 defineProps,vue defineProps,vue3 defineProps,prop defineProps,setup defineProps,defineEmit,vue 3.0 defineEmit,vue defineEmit,vue3 defineEmit,emit defineEmit,setup defineEmit,useContext,vue 3.0 useContext,vue useContext,vue3 useContext,setup useContext
 date: 2021-03-05 00:48:13
 cover: https://cdn.chengpeiquan.com/img/2021/02/20210305211036.jpg?x-oss-process=image/interlace,1
@@ -16,7 +16,7 @@ maybeLegacy: true
 
 > 2021-03-21：本文已同步到 [高效开发 - Vue3.0 学习教程与实战案例](https://vue3.chengpeiquan.com/efficient.html) 一章，可直接看专题文档了解更多。
 
-今天想聊一聊 Vue 3.0 的 script-setup，以及目前三个很少被提及到的 API —— defineProps 、 defineEmit 和 useContext。
+今天想聊一聊 Vue 3.0 的 script-setup，以及目前三个很少被提及到的 API —— defineProps、defineEmit 和 useContext。
 
 截止到我撰写本文，它们在 Vue 3.0 的官网都还没有相关的用法说明，**因为目前还属于实验性的新特性**，什么时候会并入正式轨道，时间上还不清楚，但事实上在项目里已经可以使用起来了，自己体验了一段时间，真的爽！！！
 
@@ -40,7 +40,7 @@ maybeLegacy: true
 
 ## 什么是 script-setup
 
-在 Vue 3.0 的 .vue 组件里，标准的 setup 用法，默认的 SFC 规范里（注：SFC，即 Single-File Component，`.vue` 单组件）要求，在 setup 里面定义的数据如果需要在 template 使用，都需要 return 出来，如果你使用的是 TypeScript ，还需要借助 defineComponent 来帮助你对类型的自动推导。
+在 Vue 3.0 的 .vue 组件里，标准的 setup 用法，默认的 SFC 规范里（注：SFC，即 Single-File Component，`.vue` 单组件）要求，在 setup 里面定义的数据如果需要在 template 使用，都需要 return 出来，如果你使用的是 TypeScript，还需要借助 defineComponent 来帮助你对类型的自动推导。
 
 ```html
 <!-- 标准组件格式 -->
@@ -102,11 +102,11 @@ Vue 会通过单组件编译器，在编译的时候将其处理回标准组件�
 </script>
 ```
 
-其他的变量、函数，以及 onMounted 等生命周期，还有像 watch 、 computed 等监听/计算功能，都跟原来一样定义就可以了，没有太大的区别。
+其他的变量、函数，以及 onMounted 等生命周期，还有像 watch、computed 等监听/计算功能，都跟原来一样定义就可以了，没有太大的区别。
 
-区别比较大的还是 props / emits 的定义和调用，由于在 export 组件的时候没有了对象式选项，setup 也没有了函数入参，标准组件的用法无法直接迁移到 script-setup ，因此针对该模式， Vue 3.0 单独推出了三个专属的 API：defineProps 、 defineEmit 和 useContext 。
+区别比较大的还是 props / emits 的定义和调用，由于在 export 组件的时候没有了对象式选项，setup 也没有了函数入参，标准组件的用法无法直接迁移到 script-setup，因此针对该模式，Vue 3.0 单独推出了三个专属的 API：defineProps、defineEmit 和 useContext。
 
-在了解它俩之前，想先给大家回顾下什么是 props 和 emits ，已经了解熟悉它们的同学可以直接跳去本文 [什么是 defineProps 和 defineEmit](#什么是-defineprops-和-defineemit) 部分。
+在了解它俩之前，想先给大家回顾下什么是 props 和 emits，已经了解熟悉它们的同学可以直接跳去本文 [什么是 defineProps 和 defineEmit](#什么是-defineprops-和-defineemit) 部分。
 
 ## 什么是 props 和 emits
 
@@ -118,7 +118,7 @@ Vue 会通过单组件编译器，在编译的时候将其处理回标准组件�
 
 props 就是在这种情况下用于父组件向子组件传递数据，而 emits 则是让子组件可以向父组件发起通信。
 
-在 home.vue 定义了一个数据和方法之后，传递给子组件 Content.vue ：
+在 home.vue 定义了一个数据和方法之后，传递给子组件 Content.vue：
 
 ```html
 <template>
@@ -149,7 +149,7 @@ props 就是在这种情况下用于父组件向子组件传递数据，而 emit
 </script>
 ```
 
-子组件通过 prop 来接收 name 数据，通过 emit 来接收和提交名字的变更方法 changeName ：
+子组件通过 prop 来接收 name 数据，通过 emit 来接收和提交名字的变更方法 changeName：
 
 ```html
 <script lang="ts">
@@ -171,7 +171,7 @@ props 就是在这种情况下用于父组件向子组件传递数据，而 emit
 
 ## 什么是 defineProps 和 defineEmit
 
-回来说这两个 API ，顾名思义， defineProps 一看就知道是用来定义 props 的，而 defineEmit 则是用来定义 emits 的，那么它俩跟上面提到的 props / emits 有什么区别？
+回来说这两个 API，顾名思义，defineProps 一看就知道是用来定义 props 的，而 defineEmit 则是用来定义 emits 的，那么它俩跟上面提到的 props / emits 有什么区别？
 
 在你的项目 `node_modules\@vue\runtime-core\dist\runtime-core.d.ts` 里，有一段针对该 API 的注释（不要问我怎么找到这里的，我只能跟你说我用的 VSCode ……）：
 
@@ -183,7 +183,7 @@ props 就是在这种情况下用于父组件向子组件传递数据，而 emit
  */
 ```
 
-很清晰的解释了它们的使用限制，只能用于 script-setup 。
+很清晰的解释了它们的使用限制，只能用于 script-setup。
 
 那么我们来看下用便捷版 setup 写法之后，父组件长什么样：
 
@@ -209,15 +209,15 @@ props 就是在这种情况下用于父组件向子组件传递数据，而 emit
 
 在 script-setup 的写法里，所有数据都是默认 `return` 的，子组件也无需通过 `components` 选项进行挂载了，默认导入即生效，在编码过程中，可以大大的提高开发效率。
 
-> 所以疑问就来了，父组件是爽了，那么子组件呢？整个 script 都变成了一个大的 setup function ，没有了组件选项，也没有了 setup 入参，如何获取父组件传下来的 props 和 emits 呢？
+> 所以疑问就来了，父组件是爽了，那么子组件呢？整个 script 都变成了一个大的 setup function，没有了组件选项，也没有了 setup 入参，如何获取父组件传下来的 props 和 emits 呢？
 
-所以，这两个新的 API ，就是在 script-setup 里帮助子组件拿到父级传过来的 props 和 emits 。
+所以，这两个新的 API，就是在 script-setup 里帮助子组件拿到父级传过来的 props 和 emits。
 
 > 注：以下所有的 JS / TS 部分，如果没有特别说明，都是指写在 `<script setup>` 里
 
 ## defineProps
 
-defineProps 是一个方法，内部返回一个对象，也就是挂载到这个组件上的所有 props ，它和普通的 props 用法一样，如果不指定为 prop， 则传下来的属性会被放到 attrs 那边去。
+defineProps 是一个方法，内部返回一个对象，也就是挂载到这个组件上的所有 props，它和普通的 props 用法一样，如果不指定为 prop，则传下来的属性会被放到 attrs 那边去。
 
 ### 基础用法
 
@@ -249,9 +249,9 @@ console.log(props.name)
 
 这是第一种方式：使用 JavaScript 原生构造函数进行类型规定。
 
-也就是跟我们平时定义 prop 类型时一样， Vue 会通过 instanceof 来进行 [类型检查](https://v3.cn.vuejs.org/guide/component-props.html#%E7%B1%BB%E5%9E%8B%E6%A3%80%E6%9F%A5) 。
+也就是跟我们平时定义 prop 类型时一样，Vue 会通过 instanceof 来进行 [类型检查](https://v3.cn.vuejs.org/guide/component-props.html#%E7%B1%BB%E5%9E%8B%E6%A3%80%E6%9F%A5) 。
 
-使用这种方法，需要通过一个 “对象” 入参来传递给 defineProps，比如：
+使用这种方法，需要通过一个“对象”入参来传递给 defineProps，比如：
 
 ```ts
 defineProps({
@@ -289,7 +289,7 @@ defineProps<{ name: string }>()
 
 注意到了吗？这里使用的类型，和第一种方法提到的指定类型时是不一样的，在这里，不再使用构造函数校验，而是需要遵循使用 TypeScript 的类型，比如字符串是 string，而不是 String。
 
-如果有多个 prop ，就跟写 interface 一样：
+如果有多个 prop，就跟写 interface 一样：
 
 ```ts
 defineProps<{
@@ -347,7 +347,7 @@ defineEmit 也是一个方法，它接受的入参格式和标准组件的要求
 
 > 注意：defineProps 是复数结尾，带有 s，defineEmit 没有！
 
-由于 emit 并非提供给模板直接读取，所以需要通过字面量来定义 emits，最基础的用法也是传递一个 string[] 数组进来，把每个 emit 的名称作为数组的 item 。
+由于 emit 并非提供给模板直接读取，所以需要通过字面量来定义 emits，最基础的用法也是传递一个 string[] 数组进来，把每个 emit 的名称作为数组的 item。
 
 ```ts
 // 获取 emit

@@ -1,7 +1,7 @@
 ---
-title: 基于OAuth2.0的refreshToken前端刷新方案与演示demo
-desc: 如今在涉及到用户登录的系统设计里面，基本上都是通过 OAuth 2.0 来设计授权，当你在调用登录接口的时候，可以看到在返回来的数据里面会有 2 个 Token：一个 accessToken 和一个 refreshToken 。为什么会有两个 Token，之间有什么区别？这其实是 OAuth 2.0 的四种方式 之一的 “凭证式”，一个是平时请求接口时的用户凭证，一个是用来刷新用户凭证的刷新凭证。
-keywords: refresh token,refreshtoken,oauth 2.0 refreshtoken,前端刷新token,oauth 刷新token
+title: 基于 OAuth2.0 的 refreshToken 前端刷新方案与演示 demo
+desc: 如今在涉及到用户登录的系统设计里面，基本上都是通过 OAuth 2.0 来设计授权，当你在调用登录接口的时候，可以看到在返回来的数据里面会有 2 个 Token：一个 accessToken 和一个 refreshToken。为什么会有两个 Token，之间有什么区别？这其实是 OAuth 2.0 的四种方式 之一的“凭证式”，一个是平时请求接口时的用户凭证，一个是用来刷新用户凭证的刷新凭证。
+keywords: refresh token,refreshtoken,oauth 2.0 refreshtoken，前端刷新 token,oauth 刷新 token
 date: 2021-01-30 14:56:00
 cover: https://cdn.chengpeiquan.com/img/2021/01/1.jpg?x-oss-process=image/interlace,1
 categories:
@@ -12,7 +12,7 @@ repo: https://github.com/chengpeiquan/refresh-token
 
 如今在涉及到用户登录的系统设计里面，基本上都是通过 OAuth 2.0 来设计授权，当你在调用登录接口的时候，可以看到在返回来的数据里面会有 2 个 Token：一个 `accessToken` 和一个 `refreshToken` 。
 
-为什么会有两个 Token，之间有什么区别？这其实是 [OAuth 2.0 的四种方式](http://www.ruanyifeng.com/blog/2019/04/oauth-grant-types.html) 之一的 “凭证式”，一个是平时请求接口时的用户凭证，一个是用来刷新用户凭证的刷新凭证。
+为什么会有两个 Token，之间有什么区别？这其实是 [OAuth 2.0 的四种方式](http://www.ruanyifeng.com/blog/2019/04/oauth-grant-types.html) 之一的“凭证式”，一个是平时请求接口时的用户凭证，一个是用来刷新用户凭证的刷新凭证。
 
 这也是我最近在业务上涉及到的一处开发需求点，之前的老业务，服务端都没有按照这样的模式去做，单纯的过期就让用户重新登录，所以自己也没有实际去处理过 Token 续期的场景。
 
@@ -81,9 +81,9 @@ src └─libs ├─axios │ ├─config.ts │ ├─index.ts │ └─inst
 
 ### config.ts
 
-之所以要抽离出 config ，是因为之前遇到一个坑，axios 如果先 create 再 export，那么用到的地方其实都是同一个实例，不同的模块里引用了同一个实例然后还要再做一些拦截，会相互覆盖。
+之所以要抽离出 config，是因为之前遇到一个坑，axios 如果先 create 再 export，那么用到的地方其实都是同一个实例，不同的模块里引用了同一个实例然后还要再做一些拦截，会相互覆盖。
 
-所以如果你在其他地方，可能要用到一个干净的新实例的时候，抽离出 config 可以单独 create ，可以减少你重复编写代码的情况。
+所以如果你在其他地方，可能要用到一个干净的新实例的时候，抽离出 config 可以单独 create，可以减少你重复编写代码的情况。
 
 你在这里可以动态指定接口路径、默认的请求头、超时时间等等。
 
@@ -106,10 +106,10 @@ const config: any = {
   // 超时时间
   timeout: 30000,
 
-  // 跨域的情况下不需要带上cookie
+  // 跨域的情况下不需要带上 cookie
   withCredentials: false,
 
-  // 调整响应范围，范围内的可以进入then流程，否则会走catch
+  // 调整响应范围，范围内的可以进入 then 流程，否则会走 catch
   validateStatus: (status: number) => {
     return status >= 200 && status < 500
   },
@@ -122,7 +122,7 @@ const config: any = {
 
 ### instance.ts
 
-单独封装的 `instance`，是一个 “干净” 的实例，它里面包含的只是全局都会用到的一些请求拦截和返回拦截。
+单独封装的 `instance`，是一个“干净”的实例，它里面包含的只是全局都会用到的一些请求拦截和返回拦截。
 
 请求拦截可以在开始请求之前，添加上一些特殊数据，比如给每个请求头都带上 Token 等等。
 
@@ -130,7 +130,7 @@ const config: any = {
 instance.interceptors.request.use(
   // 正常拦截
   (config) => {
-    // 添加token
+    // 添加 token
     const LOCAL_TOKEN: string = ls.get('token') || ''
     if (LOCAL_TOKEN) {
       config.headers['Authorization'] = LOCAL_TOKEN
@@ -151,7 +151,7 @@ instance.interceptors.request.use(
 instance.interceptors.response.use(
   // 正常响应
   (res) => {
-    // 处理axios在IE 8-9下的坑爹问题
+    // 处理 axios 在 IE 8-9 下的坑爹问题
     if (
       res.data === null &&
       res.config.responseType === 'json' &&
@@ -164,7 +164,7 @@ instance.interceptors.response.use(
       }
     }
 
-    // 登录失效拦截（主要针对refreshToken也失效的情况）
+    // 登录失效拦截（主要针对 refreshToken 也失效的情况）
     if (res.data.code === 1 && res.data.msg === '用户凭证已过期') {
       // 告知用户
       message.error(res.data.msg)
@@ -183,7 +183,7 @@ instance.interceptors.response.use(
     return Promise.resolve(res.data)
   },
 
-  // 异常响应（统一返回一个msg提示即可）
+  // 异常响应（统一返回一个 msg 提示即可）
   (err) => Promise.reject('网络异常'),
 )
 
@@ -213,7 +213,7 @@ let requests: any[] = []
 前端主动发起刷新的判断标准，就是看本地记录的时间是否到期，所以要先检测本地是否存在时间记录，计算时间差：
 
 ```ts
-// 读取Token的过期时间戳
+// 读取 Token 的过期时间戳
 const OLD_TOKEN_EXP: number = ls.get('token_expired_timestamp') || 0
 
 // 获取当前的时间戳
@@ -226,17 +226,17 @@ const TIME_DIFF: number = OLD_TOKEN_EXP - NOW_TIMESTAMP
 同时还要检查是否具备主动发起刷新的条件，必须本地存在旧的记录，才会去帮用户刷新。
 
 ```ts
-// 是否有Token存储记录
+// 是否有 Token 存储记录
 const HAS_LOCAL_TOKEN: boolean = ls.get('token') ? true : false
 
-// 是否有Token过期时间记录
+// 是否有 Token 过期时间记录
 const HAS_LOCAL_TOKEN_EXP: boolean = OLD_TOKEN_EXP ? true : false
 ```
 
 然后因为像刷新请求这个请求不应该触发刷新，所以再获取一下接口的 URL：
 
 ```ts
-// 获取接口url
+// 获取接口 url
 const API_URL: string = config.url || ''
 ```
 
@@ -263,10 +263,10 @@ if (!isRefreshing) {
   // 打开状态
   isRefreshing = true
 
-  // 获取新的token
+  // 获取新的 token
   const NEW_TOKEN: string = await refreshToken()
 
-  // 如果新的token存在，用新token继续之前的请求，然后重置队列
+  // 如果新的 token 存在，用新 token 继续之前的请求，然后重置队列
   if (NEW_TOKEN) {
     config.headers['Authorization'] = NEW_TOKEN
     requests.forEach((callback: any) => callback(config))
@@ -300,7 +300,7 @@ return new Promise((resolve: any) => {
 在 `index` 里有一个操作是拿到刷新后的 Token：
 
 ```ts
-// 获取新的token
+// 获取新的 token
 const NEW_TOKEN: string = await refreshToken()
 ```
 
@@ -323,11 +323,11 @@ const refreshToken = (): Promise<any> => {
       },
     })
       .then((data: any) => {
-        // 存储token信息
+        // 存储 token 信息
         const DATA: any = data.data
         setLoginInfoToLocal(DATA)
 
-        // 返回新的token，通知那边搞定了
+        // 返回新的 token，通知那边搞定了
         const NEW_TOKEN: string = `${DATA.tokenType} ${DATA.accessToken}`
         resolve(NEW_TOKEN)
       })
@@ -375,7 +375,7 @@ service ├─api │ ├─login.js │ ├─refreshToken.js │ └─test.js
 
 ### 远程 FastMock API
 
-原本是采用这个方式的，但是可能受自己网络或者对方服务器影响，有时候响应很慢，试过 30s 超时了还没响应回来，花费过多时间在等待上了，所以才换成了本地 Server 。
+原本是采用这个方式的，但是可能受自己网络或者对方服务器影响，有时候响应很慢，试过 30s 超时了还没响应回来，花费过多时间在等待上了，所以才换成了本地 Server。
 
 线上访问：[Refresh Token Demo](https://chengpeiquan.github.io/refresh-token/)
 
