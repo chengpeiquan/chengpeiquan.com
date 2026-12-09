@@ -1,0 +1,5 @@
+public/**/*.json
+public/pagefind/
+src/cache/**/*.json
+docs/plans/
+**/CHANGELOG.md

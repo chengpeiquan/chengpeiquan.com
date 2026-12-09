@@ -50,22 +50,10 @@
     "zhong"
   ],
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "always",
-    "source.fixAll.oxc": "always",
-    "source.fixAll.prettier": "always"
+    "source.fixAll.oxc": "always"
   },
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
-  "eslint.format.enable": true,
-  "eslint.useFlatConfig": true,
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact",
-    "json",
-    "jsonc"
-  ],
   "explorer.fileNesting.enabled": true,
   "explorer.fileNesting.patterns": {
     ".env": ".env.*",
@@ -75,6 +63,5 @@
     "vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*"
   },
   "i18n-ally.localesPaths": ["src/i18n", "src/i18n/messages"],
-  "oxc.typeAware": true,
-  "prettier.configPath": "./.prettierrc.js"
+  "oxc.typeAware": true
 }

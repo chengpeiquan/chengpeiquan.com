@@ -10,12 +10,7 @@ allowBuilds:
   sharp: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@oxlint-tsgolint/darwin-arm64@0.23.0'
-  - '@oxlint-tsgolint/darwin-x64@0.23.0'
-  - '@oxlint-tsgolint/linux-arm64@0.23.0'
-  - '@oxlint-tsgolint/linux-x64@0.23.0'
-  - '@oxlint-tsgolint/win32-arm64@0.23.0'
-  - '@oxlint-tsgolint/win32-x64@0.23.0'
+  - '@oxlint-tsgolint/*'
   - '@types/node@25.9.0'
   - framer-motion@12.39.0
   - motion-dom@12.39.0
@@ -27,3 +22,8 @@ minimumReleaseAgeExclude:
   - '@blackwork/machine@0.2.1 || 0.2.2'
   - '@blackwork/search@0.1.1'
   - blackwork@0.12.0 || 0.12.1 || 0.12.2 || 0.13.0 || 0.13.1 || 0.14.0 || 0.15.0 || 0.15.1 || 0.16.0
+  - '@oxfmt/binding-*'
+  - '@oxlint/binding-*'
+  - oxfmt@0.82.0
+  - oxlint@1.97.0
+  - '@bassist/lint@0.1.0'

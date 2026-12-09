@@ -19,12 +19,11 @@
     "start": "next start",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "run-s lint:*",
-    "lint:oxlint": "oxlint .",
-    "lint:eslint": "pnpm exec eslint .",
+    "lint": "basslint",
+    "lint:fix": "basslint --fix",
+    "typecheck": "tsc --noEmit",
     "format": "oxfmt .",
     "format:check": "oxfmt . --check",
-    "format:prettier": "prettier --write .",
     "backup": "git add . && git commit -m \"chore: backup\" && git push",
     "deps:check": "pnpm exec taze major",
     "deps:up": "pnpm exec taze -w -i",
@@ -50,9 +49,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@bassist/eslint-config": "^0.5.0",
+    "@bassist/lint": "0.1.0",
     "@bassist/node-utils": "^0.5.0",
-    "@bassist/oxc-integration": "^0.2.0",
     "@bassist/tsconfig": "^0.1.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
@@ -67,17 +65,16 @@
     "@types/react-dom": "^19.3.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "eslint": "^10.16.0",
+    "eslint-plugin-better-tailwindcss": "4.10.0",
     "feed": "^6.0.0",
     "gray-matter": "^4.0.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
     "npm-run-all2": "^9.1.0",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.95.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "^7.0.2009",
     "postcss": "^8.5.31",
-    "prettier": "^3.10.1",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-external-links": "^3.0.0",
     "rehype-react": "^8.0.0",
@@ -96,17 +93,13 @@
     "tailwindcss-animate": "^1.0.7",
     "taze": "^21.3.0",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
+    "typescript": "7.0.2",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "oxfmt --write",
-      "oxlint --fix",
-      "pnpm exec eslint --fix"
-    ]
+    "*.{js,cjs,mjs,jsx,ts,cts,mts,tsx,json,jsonc,md,markdown}": "basslint --fix"
   },
   "engines": {
     "node": "^24.22.1"
