@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：5块钱的炸腐竹炒肉片（5min）
+title: 省钱菜谱：5 块钱的炸腐竹炒肉片（5min）
 desc: 今晚回来在超市的豆制品档口看到摆着几盘炸腐竹，嗯哼，也是我的最爱啊！偶尔外出要在外面吃快餐的时候，选择困难症的我经常会点腐竹牛腩或者腐竹炒肉，好久没吃了呢！今晚自己做！
-keywords: 炸腐竹,腐竹炒肉
+keywords: 炸腐竹，腐竹炒肉
 date: 2021-11-17 00:58:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220202181323.jpg?x-oss-process=image/interlace,1
 categories:
@@ -82,7 +82,7 @@ xiaohongshuId: 619a0aa50000000001028c11
 
 加了胡椒粉之后，软软的炸腐竹真的是太好吃了！！！！！
 
-![5块钱还是分量很足的](https://cdn.chengpeiquan.com/img/2022/02/20220202181527.jpg?x-oss-process=image/interlace,1)
+![5 块钱还是分量很足的](https://cdn.chengpeiquan.com/img/2022/02/20220202181527.jpg?x-oss-process=image/interlace,1)
 
 ![软软的炸腐竹好好吃](https://cdn.chengpeiquan.com/img/2022/02/20220202181526.jpg?x-oss-process=image/interlace,1)
 

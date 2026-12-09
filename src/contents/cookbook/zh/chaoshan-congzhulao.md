@@ -1,7 +1,7 @@
 ---
 title: 潮汕特色调味品 葱珠朥做法
 desc: 今天又煮了粿汁，刚好葱珠朥要做新的了，单独记录一篇菜谱哈哈哈。
-keywords: 葱珠油,葱珠朥,潮汕调味品
+keywords: 葱珠油，葱珠朥，潮汕调味品
 date: 2022-02-02 00:17:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220201234256.jpg?x-oss-process=image/interlace,1
 categories:

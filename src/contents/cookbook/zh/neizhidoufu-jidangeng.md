@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：0.66元的内酯豆腐鸡蛋羹（15min）
+title: 省钱菜谱：0.66 元的内酯豆腐鸡蛋羹（15min）
 desc: 哈哈哈哈今天这一餐纯属白嫖，是拿的美团买菜的免费菜里面的内酯豆腐，最近几次买东西都选了它，配合鸡蛋羹一起，口感真的很不错，好像豆腐花，超级嫩！
-keywords: 内酯豆腐鸡蛋羹,鸡蛋羹,内酯豆腐,省钱菜谱
+keywords: 内酯豆腐鸡蛋羹，鸡蛋羹，内酯豆腐，省钱菜谱
 date: 2022-04-22 23:19:00
 cover: https://cdn.chengpeiquan.com/img/2022/04/20220422233257.jpg?x-oss-process=image/interlace,1
 categories:
@@ -25,7 +25,7 @@ xiaohongshuId: 6262c770000000002103f4ed
 
 ![白嫖的快乐](https://cdn.chengpeiquan.com/img/2022/04/20220422234911.jpg?x-oss-process=image/interlace,1)
 
-2、鸡蛋一个，一段时间前买的一盘， 19.9 元 30 个，所以一个 6 毛 6
+2、鸡蛋一个，一段时间前买的一盘，19.9 元 30 个，所以一个 6 毛 6
 
 3、鱼露一点点，大约图片里勺子的半勺，用来提鲜
 
@@ -43,7 +43,7 @@ xiaohongshuId: 6262c770000000002103f4ed
 
 ![摆盘](https://cdn.chengpeiquan.com/img/2022/04/20220422234913.jpg?x-oss-process=image/interlace,1)
 
-2、鸡蛋用筷子打散，然后按照 蛋液：水 大约 1：0.8 的比例加水，加入鱼露，再次打匀
+2、鸡蛋用筷子打散，然后按照 蛋液：水 大约 1:0.8 的比例加水，加入鱼露，再次打匀
 
 ![鸡蛋打散](https://cdn.chengpeiquan.com/img/2022/04/20220422234914.jpg?x-oss-process=image/interlace,1)
 

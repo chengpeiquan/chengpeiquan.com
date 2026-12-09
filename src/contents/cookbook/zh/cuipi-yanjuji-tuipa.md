@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：3.78元的脆皮盐焗鸡腿扒（20min）
+title: 省钱菜谱：3.78 元的脆皮盐焗鸡腿扒（20min）
 desc: 之前发过一次土豆脆皮烤鸡的做法，今晚用类似的方式搞了个脆皮盐焗鸡腿扒，也很好吃！！！
-keywords: 鸡腿扒,盐焗鸡,烤鸡,脆皮鸡,空气炸锅
+keywords: 鸡腿扒，盐焗鸡，烤鸡，脆皮鸡，空气炸锅
 date: 2022-01-19 23:07:00
 cover: https://cdn.chengpeiquan.com/img/2022/01/20220119232320.jpg?x-oss-process=image/interlace,1
 categories:

@@ -1,7 +1,7 @@
 ---
 title: 黑椒蚝油洋葱丝炒肥牛（15min）
 desc: 话说我现在住的这层楼和楼上楼下的邻居，我感觉素质都是相当的好，回广州这一个多月非常非常非常的安静，住的非常的清心！虽然我知道有好几个家庭还有小孩子（有一天上班在电梯里还被邻居小妹妹碰了碰我的文身然后问我，叔叔你手上是一只猫猫吗，我说是，我养了三只大猫猫），但真的很安静。
-keywords: 洋葱丝,肥牛
+keywords: 洋葱丝，肥牛
 date: 2022-07-17 15:17:00
 cover: https://cdn.chengpeiquan.com/img/2022/07/20220717214257.jpg?x-oss-process=image/interlace,1
 categories:
@@ -71,7 +71,7 @@ xiaohongshuId: 62d3b788000000000e032516
 
 ![倒入肥牛和调料汁](https://cdn.chengpeiquan.com/img/2022/07/20220717214316.jpg?x-oss-process=image/interlace,1)
 
-3、等食材和调料汁都上色均匀之后，倒入水淀粉，开大火快速翻炒（我开到 1300W ）做一个大火收汁
+3、等食材和调料汁都上色均匀之后，倒入水淀粉，开大火快速翻炒（我开到 1300W）做一个大火收汁
 
 ![大火收汁](https://cdn.chengpeiquan.com/img/2022/07/20220717214317.jpg?x-oss-process=image/interlace,1)
 

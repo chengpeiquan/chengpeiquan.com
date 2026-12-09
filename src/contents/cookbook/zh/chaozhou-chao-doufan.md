@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：3.4元的潮州炒豆饭（10min）
+title: 省钱菜谱：3.4 元的潮州炒豆饭（10min）
 desc: 炒豆饭，也是我家比较常做的炒饭之一，也是以前还在潮州家里的时候我妈经常做给我吃的炒饭品类的其中一种。
-keywords: 潮州炒饭,豆角炒饭,潮州炒豆饭
+keywords: 潮州炒饭，豆角炒饭，潮州炒豆饭
 date: 2021-11-01 21:40:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220203180355.jpg?x-oss-process=image/interlace,1
 categories:
@@ -24,7 +24,7 @@ xiaohongshuId: 617fee5b0000000021038882
 
 ## 主要食材
 
-1、长豆角一小把， 2.1 元
+1、长豆角一小把，2.1 元
 
 2、干香菇几朵，约 0.3 元
 

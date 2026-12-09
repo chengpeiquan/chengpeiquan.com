@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：11.5元的沙姜手撕鸡腿（35min）
+title: 省钱菜谱：11.5 元的沙姜手撕鸡腿（35min）
 desc: 今晚做个沙姜鸡腿，沙姜的味道和普通的生姜是不一样的，粤菜挺常用的，沙姜鸡、沙姜猪手啥的，因为冰箱里有上周买的冷冻琵琶腿，所以先搞个鸡来吃吃~
-keywords: 沙姜手撕鸡腿,沙姜鸡腿,沙姜鸡
+keywords: 沙姜手撕鸡腿，沙姜鸡腿，沙姜鸡
 date: 2022-07-23 21:25:00
 cover: https://cdn.chengpeiquan.com/img/2022/07/20220723213517.jpg?x-oss-process=image/interlace,1
 categories:
@@ -64,9 +64,9 @@ xiaohongshuId: 62dbf6ce000000001b03cbbf
 
 1、鸡腿快蒸好了的时候就可以弄弄蘸料，把沙姜、指天椒、葱都洗净，切小块之后处理成末状
 
-2、把姜末、葱末 、椒末放碗里，撒上上面提到的调味料备用
+2、把姜末、葱末、椒末放碗里，撒上上面提到的调味料备用
 
-![姜末、葱末 、椒末](https://cdn.chengpeiquan.com/img/2022/07/20220723213535.jpg?x-oss-process=image/interlace,1)
+![姜末、葱末、椒末](https://cdn.chengpeiquan.com/img/2022/07/20220723213535.jpg?x-oss-process=image/interlace,1)
 
 3、这个时候鸡腿也蒸好了，换上炒锅，起锅热油（油量不用多，大概能 Hold 住你的姜末葱末分量就可以）
 

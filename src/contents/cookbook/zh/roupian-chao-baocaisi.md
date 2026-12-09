@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：2.2元的肉片炒包菜丝（5min）
-desc: 买的下午3点多的高铁，回到深圳住的地方还不到6点，来回还是蛮方便的，还赶得上做个晚餐，今晚简单一点，炒了个包菜丝。
-keywords: 肉片炒包菜丝,包菜炒肉
+title: 省钱菜谱：2.2 元的肉片炒包菜丝（5min）
+desc: 买的下午 3 点多的高铁，回到深圳住的地方还不到 6 点，来回还是蛮方便的，还赶得上做个晚餐，今晚简单一点，炒了个包菜丝。
+keywords: 肉片炒包菜丝，包菜炒肉
 date: 2021-10-31 22:02:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220203181229.jpg?x-oss-process=image/interlace,1
 categories:

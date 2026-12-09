@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：4块钱的沙茶炒肉（3min）
+title: 省钱菜谱：4 块钱的沙茶炒肉（3min）
 desc: 这几天深圳又出了几例，还好南山这边还是很稳，不过也是测了好几轮核酸，希望疫情快点过去！！！今晚还是做个潮汕风味的快手菜，沙茶酱是主角哈哈哈！
-keywords: 潮汕美食,沙茶炒肉,沙茶酱
+keywords: 潮汕美食，沙茶炒肉，沙茶酱
 date: 2022-01-13 23:07:00
 cover: https://cdn.chengpeiquan.com/img/2022/01/20220113225102.jpg?x-oss-process=image/interlace,1
 categories:

@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：4块钱的秋瓜炒肉末（3min）
+title: 省钱菜谱：4 块钱的秋瓜炒肉末（3min）
 desc: 我潮州家里是在顶楼，所以楼顶天台也是自家的一部分，我爸妈在楼顶除了种花，还砌了几个瓜斗搭了瓜棚，每年都会种秋瓜，虽然最开始是想着有个瓜棚可以避暑，后面种出来的秋瓜好甜真是意外收获哈哈哈，是我从小吃到大的一种瓜了！
-keywords: 秋瓜炒肉末,水瓜炒肉末,丝瓜炒肉末
+keywords: 秋瓜炒肉末，水瓜炒肉末，丝瓜炒肉末
 date: 2022-05-18 23:44:00
 cover: https://cdn.chengpeiquan.com/img/2022/05/20220520232541.jpg?x-oss-process=image/interlace,1
 categories:
@@ -44,7 +44,7 @@ cite:
 
 ## 烹饪过程
 
-1、倒点油热锅（电磁炉我开 800W ），油温上来了就下秋瓜
+1、倒点油热锅（电磁炉我开 800W），油温上来了就下秋瓜
 
 ![秋瓜下锅](https://cdn.chengpeiquan.com/img/2022/05/20220520232555.jpg?x-oss-process=image/interlace,1)
 

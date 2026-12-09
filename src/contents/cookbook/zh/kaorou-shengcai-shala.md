@@ -1,7 +1,7 @@
 ---
-title: 省钱菜谱：6块钱的烤肉生菜沙拉（25min）
+title: 省钱菜谱：6 块钱的烤肉生菜沙拉（25min）
 desc: 写下标题的时候，我点开了温拿乐队的《Sha La La La》哈哈哈哈…今晚吃个沙拉，自己做也不贵，大概 6 块钱…
-keywords: 烤肉生菜沙拉,沙拉,生菜沙拉
+keywords: 烤肉生菜沙拉，沙拉，生菜沙拉
 date: 2022-04-27 22:13:00
 cover: https://cdn.chengpeiquan.com/img/2022/04/20220502151910.jpg?x-oss-process=image/interlace,1
 categories:

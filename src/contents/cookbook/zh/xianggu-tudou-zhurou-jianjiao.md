@@ -1,7 +1,7 @@
 ---
-title: 省钱菜单：6块钱一大碗的香菇土豆猪肉煎饺（10min）
-desc: 哈哈哈哈昨晚的饺子，留了一份21个，中午拿出来煎！好香好吃！
-keywords: 潮州小吃,潮汕小吃,潮州饺子,香菇土豆猪肉饺子,香菇土豆猪肉煎饺
+title: 省钱菜单：6 块钱一大碗的香菇土豆猪肉煎饺（10min）
+desc: 哈哈哈哈昨晚的饺子，留了一份 21 个，中午拿出来煎！好香好吃！
+keywords: 潮州小吃，潮汕小吃，潮州饺子，香菇土豆猪肉饺子，香菇土豆猪肉煎饺
 date: 2022-03-17 13:30:00
 cover: https://cdn.chengpeiquan.com/img/2022/02/20220317140121.jpg?x-oss-process=image/interlace,1
 categories:
