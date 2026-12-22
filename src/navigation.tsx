@@ -27,29 +27,13 @@ const linkVariants = cva('transition-colors', {
     variant: {
       inherit: '',
       default: cn(
-        `
-          text-neutral-700
-          hover:text-neutral-950
-          dark:text-neutral-200
-          dark:hover:text-foreground
-        `,
+        `text-neutral-700 hover:text-neutral-950 dark:text-neutral-200 dark:hover:text-foreground`,
       ),
       primary: cn(
-        `
-          text-pink-500
-          hover:text-pink-600
-          dark:text-pink-300
-          dark:hover:text-pink-200
-        `,
+        `text-pink-500 hover:text-pink-600 dark:text-pink-300 dark:hover:text-pink-200`,
       ),
-      secondary: cn(`
-        text-muted-foreground
-        hover:text-foreground
-      `),
-      image: cn(`
-        hover:opacity-90
-        dark:hover:opacity-85
-      `),
+      secondary: cn(`text-muted-foreground hover:text-foreground`),
+      image: cn(`hover:opacity-90 dark:hover:opacity-85`),
     },
     strong: {
       true: 'font-medium',

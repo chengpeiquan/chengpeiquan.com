@@ -177,10 +177,7 @@ export const MarkupRenderer = async ({
       <header>
         <Heading
           level={1}
-          className={cn(`
-            mb-0 text-2xl break-all
-            sm:text-3xl
-          `)}
+          className={cn(`mb-0 text-2xl break-all sm:text-3xl`)}
         >
           {metadata.title}
         </Heading>

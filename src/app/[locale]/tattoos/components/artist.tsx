@@ -14,27 +14,11 @@ export const Artist = async () => {
         {tattooArtist.introduction}
       </p>
 
-      <Card
-        className="
-          relative mx-auto max-w-xs overflow-hidden rounded-2xl bg-linear-to-b
-          from-background/80 to-background p-12
-          sm:max-w-sm
-        "
-      >
-        <div
-          className="
-            absolute top-0 left-0 h-40 w-full bg-linear-to-b from-zinc-800/50
-            to-background/20
-          "
-        ></div>
+      <Card className="relative mx-auto max-w-xs overflow-hidden rounded-2xl bg-linear-to-b from-background/80 to-background p-12 sm:max-w-sm">
+        <div className="absolute top-0 left-0 h-40 w-full bg-linear-to-b from-zinc-800/50 to-background/20"></div>
 
         <div className="flex flex-col items-center justify-center gap-6">
-          <div
-            className="
-              relative size-36 overflow-hidden rounded-full ring-4
-              ring-background ring-offset-2
-            "
-          >
+          <div className="relative size-36 overflow-hidden rounded-full ring-4 ring-background ring-offset-2">
             <Image
               src={tattooArtist.avatar}
               alt={tattooArtist.name}

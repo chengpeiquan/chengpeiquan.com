@@ -62,11 +62,7 @@ export const CopyLinkButton: React.FC = () => {
         className={
           status === 'idle'
             ? 'sr-only'
-            : `
-              pointer-events-none absolute top-1/2 right-full mr-3 w-max
-              max-w-56 -translate-y-1/2 rounded-md border bg-popover px-3 py-2
-              text-sm text-popover-foreground shadow-md
-            `
+            : `pointer-events-none absolute top-1/2 right-full mr-3 w-max max-w-56 -translate-y-1/2 rounded-md border bg-popover px-3 py-2 text-sm text-popover-foreground shadow-md`
         }
       >
         {status === 'idle' ? '' : t(status)}

@@ -40,10 +40,7 @@ export const MobileToc: React.FC<TableOfContentsProps> = ({
   return (
     <FloatingAction id="toc">
       <MobileDocsToc
-        className="
-          contents
-          **:data-docs-toc-mobile-trigger:static!
-        "
+        className="contents **:data-docs-toc-mobile-trigger:static!"
         triggerVariant="glass"
         appearance="glass"
         headings={tocHeadings}

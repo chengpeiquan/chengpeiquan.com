@@ -25,20 +25,9 @@ import { PurchaseLinks } from './purchase-links'
 
 const ExpandButton: React.FC<{ label: string }> = ({ label }) => {
   return (
-    <DialogTrigger
-      className="
-        inline-flex h-auto items-center gap-6 bg-transparent p-0 text-base
-        font-normal text-inherit
-        hover:bg-transparent
-      "
-    >
+    <DialogTrigger className="inline-flex h-auto items-center gap-6 bg-transparent p-0 text-base font-normal text-inherit hover:bg-transparent">
       <span>…</span>
-      <span
-        className="
-          inline-flex cursor-pointer items-center
-          hover:text-foreground
-        "
-      >
+      <span className="inline-flex cursor-pointer items-center hover:text-foreground">
         <span>{label}</span>
         <ChevronsDown className="size-4" />
       </span>
@@ -95,12 +84,7 @@ export const BookIntroduction = async ({
             <DialogTitle>{t('title')}</DialogTitle>
             <DialogDescription className="mt-6!">
               <ScrollArea className="-mr-4 h-[450px] pr-4">
-                <div
-                  className="
-                    prose text-sm text-foreground prose-neutral
-                    dark:text-foreground dark:prose-invert
-                  "
-                >
+                <div className="prose text-sm text-foreground prose-neutral dark:text-foreground dark:prose-invert">
                   {content}
                 </div>
 
