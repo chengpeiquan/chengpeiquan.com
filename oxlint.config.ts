@@ -1,20 +1,12 @@
 import preset from '@bassist/lint/oxlint' with { type: 'json' }
-import tailwind from 'eslint-plugin-better-tailwindcss'
+import structure from '@bassist/lint/structure' with { type: 'json' }
 import { defineConfig, type OxlintConfig } from 'oxlint'
-import tailwindWhitelist from './tailwind.whitelist.ts'
-
-const escapeRegExp = (value: string) =>
-  value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
+import tailwind from './tailwind.lint.ts'
 
 export default defineConfig({
   extends: [preset as OxlintConfig],
-  jsPlugins: ['eslint-plugin-better-tailwindcss'],
-  settings: {
-    'better-tailwindcss': {
-      entryPoint: 'src/styles/globals.css',
-      whitelist: tailwindWhitelist,
-    },
-  },
+  ...tailwind.oxlint,
+  jsPlugins: [...structure.jsPlugins, ...tailwind.oxlint.jsPlugins],
   env: {
     browser: true,
     node: true,
@@ -42,10 +34,10 @@ export default defineConfig({
     '**/types/**/*.d.ts',
   ],
   rules: {
-    ...tailwind.configs.recommended.rules,
+    ...structure.rules,
+    ...tailwind.oxlint.rules,
     'import/max-dependencies': ['warn', { max: 10, ignoreTypeImports: true }],
     'import/no-unassigned-import': ['error', { allow: ['**/*.css'] }],
-    'better-tailwindcss/enforce-consistent-line-wrapping': 'off',
     'no-restricted-imports': [
       'error',
       {
@@ -78,14 +70,6 @@ export default defineConfig({
     'react/exhaustive-effect-dependencies': 'warn',
     'react/purity': 'warn',
     'react/set-state-in-effect': 'warn',
-    'better-tailwindcss/no-unknown-classes': [
-      'error',
-      {
-        ignore: tailwindWhitelist.map(
-          (className) => `^${escapeRegExp(className)}$`,
-        ),
-      },
-    ],
     'jsx-a11y/click-events-have-key-events': 'off',
     'jsx-a11y/media-has-caption': 'off',
     'jsx-a11y/no-static-element-interactions': 'off',
@@ -104,6 +88,7 @@ export default defineConfig({
     'typescript/prefer-nullish-coalescing': 'off',
   },
   overrides: [
+    ...structure.overrides,
     {
       files: ['src/app/**/*.tsx', 'src/components/**/*.tsx'],
       rules: {
