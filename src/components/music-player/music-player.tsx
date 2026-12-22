@@ -1,173 +1,20 @@
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-  Button,
-  Progress,
-  GlassMaterial,
-} from 'blackwork'
-import { Disc3, Pause, Play } from 'lucide-react'
+import { Button, GlassMaterial } from 'blackwork'
+import { Disc3 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import React, { memo, useEffect, useMemo, useState } from 'react'
 import { FloatingAction } from '@/components/layouts/floating-actions'
 import { type BgmConfig } from '@/config/content-config'
 import { floatingActionButtonStyle } from '@/config/style-config'
 import { cn } from '@/utils'
-import { timeDisplay, useMusicPlayer } from './use-music-player'
+import { MusicDisc } from './components/music-disc'
+import { PlayerLayout } from './components/player-layout'
+import { useMusicPlayer } from './use-music-player'
 
 interface MusicPlayerProps
   extends
     Omit<React.AudioHTMLAttributes<HTMLAudioElement>, 'src' | 'title'>,
     BgmConfig {
   isMobile: boolean
-}
-
-interface MusicDiscProps extends Required<
-  Pick<
-    MusicPlayerProps,
-    'title' | 'musician' | 'albumCover' | 'style' | 'isMobile'
-  >
-> {
-  playing: boolean
-  togglePlay: () => void
-}
-
-const MusicDisc: React.FC<MusicDiscProps> = ({
-  isMobile,
-  musician,
-  title,
-  albumCover,
-  style,
-  playing,
-  togglePlay,
-}) => {
-  const t = useTranslations('basicConfig.musicPlayer')
-  const ButtonIcon = playing ? Pause : Play
-  const fullName = `${title}-${musician}`
-
-  return (
-    <div
-      className={cn(
-        'relative flex shrink-0 overflow-hidden rounded-full',
-        isMobile ? 'size-[90px]' : 'size-[66px]',
-      )}
-    >
-      <Avatar
-        className={cn(
-          'size-full',
-          'box-border border border-solid border-input p-3',
-          { 'animate-spin': playing },
-        )}
-        style={{
-          ...style,
-          backgroundImage: `url('https://cdn.chengpeiquan.com/img/2024/11/202412212136847.png?x-oss-process=image/interlace,1')`,
-          backgroundSize: '100% 100%',
-          backgroundRepeat: 'no-repeat',
-          backgroundPosition: 'center',
-        }}
-      >
-        <AvatarImage
-          className="
-            box-border overflow-hidden rounded-full border border-solid
-            border-input
-          "
-          src={albumCover}
-          alt={fullName}
-        />
-        <AvatarFallback>{fullName}</AvatarFallback>
-      </Avatar>
-
-      <div
-        className="
-          absolute top-0 left-0 z-10 flex size-full items-center justify-center
-        "
-      >
-        <Button
-          variant="ghost"
-          size="icon"
-          className="size-full bg-transparent!"
-          aria-label={t(playing ? 'pause' : 'play')}
-          title={t(playing ? 'pause' : 'play')}
-          onClick={togglePlay}
-        >
-          <ButtonIcon className={cn(isMobile ? 'size-10' : 'size-6')} />
-        </Button>
-      </div>
-    </div>
-  )
-}
-
-const Musician: React.FC<
-  Pick<MusicPlayerProps, 'title' | 'musician' | 'isMobile'>
-> = ({ isMobile, title, musician }) => {
-  return (
-    <div
-      className={cn('flex gap-2 overflow-hidden', {
-        'flex-1 flex-col justify-center': isMobile,
-        'items-center': !isMobile,
-      })}
-    >
-      <span className="line-clamp-2 text-base font-medium text-foreground">
-        {title}
-      </span>
-
-      {Boolean(musician) && (
-        <span className="truncate text-xs text-muted-foreground">
-          {musician}
-        </span>
-      )}
-    </div>
-  )
-}
-
-interface PlayerLayoutProps {
-  discRender: React.ReactNode
-  musicianRender: React.ReactNode
-  progressRender: React.ReactNode
-  timeRender: React.ReactNode
-}
-
-const DesktopPlayerLayout: React.FC<PlayerLayoutProps> = ({
-  discRender,
-  musicianRender,
-  progressRender,
-  timeRender,
-}) => {
-  return (
-    <div className="flex size-full gap-3">
-      {discRender}
-
-      <div className="flex flex-1 flex-col justify-center gap-2 overflow-hidden">
-        {musicianRender}
-
-        <div className="flex w-full shrink-0 items-center gap-3">
-          {progressRender}
-          {timeRender}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-const MobilePlayerLayout: React.FC<PlayerLayoutProps> = ({
-  discRender,
-  musicianRender,
-  progressRender,
-  timeRender,
-}) => {
-  return (
-    <div className="flex size-full flex-col gap-3">
-      <div className="flex flex-1 gap-3 overflow-hidden">
-        {discRender}
-        {musicianRender}
-      </div>
-
-      <div className="flex w-full shrink-0 items-center gap-3">
-        {progressRender}
-        {timeRender}
-      </div>
-    </div>
-  )
 }
 
 const MusicPlayer: React.FC<MusicPlayerProps> = ({
@@ -242,41 +89,6 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
     ],
   )
 
-  const musicianRender = useMemo(
-    () => <Musician isMobile={isMobile} title={title} musician={musician} />,
-    [isMobile, musician, title],
-  )
-
-  const progressRender = useMemo(
-    () => (
-      <Progress
-        value={progress}
-        max={100}
-        className="flex h-1 flex-1 overflow-hidden"
-      />
-    ),
-    [progress],
-  )
-
-  const timeRender = useMemo(
-    () => (
-      <span
-        className={cn('flex shrink-0 text-xs text-muted-foreground', {
-          invisible: loading,
-          'w-[80px] justify-end': !isMobile,
-        })}
-      >
-        {timeDisplay(currentTime)} / {timeDisplay(duration)}
-      </span>
-    ),
-    [currentTime, duration, isMobile, loading],
-  )
-
-  const PlayerLayout = useMemo(
-    () => (isMobile ? MobilePlayerLayout : DesktopPlayerLayout),
-    [isMobile],
-  )
-
   return (
     <>
       <FloatingAction id="musicPlayer">
@@ -342,19 +154,21 @@ const MusicPlayer: React.FC<MusicPlayerProps> = ({
         <GlassMaterial material="panel" refraction={28} blur={5} />
 
         <PlayerLayout
-          discRender={discRender}
-          musicianRender={musicianRender}
-          progressRender={progressRender}
-          timeRender={timeRender}
+          isMobile={isMobile}
+          disc={discRender}
+          title={title}
+          musician={musician}
+          progress={progress}
+          currentTime={currentTime}
+          duration={duration}
+          loading={loading}
         />
       </div>
     </>
   )
 }
 
-const MemoizedMusicPlayer = memo((props: MusicPlayerProps) => (
-  <MusicPlayer {...props} />
-))
+const MemoizedMusicPlayer = memo(MusicPlayer)
 
 MemoizedMusicPlayer.displayName = 'MusicPlayer'
 
