@@ -20,7 +20,7 @@ vi.mock('node:fs/promises', async (original) => ({
 vi.mock('@/core/parser', () => ({ parse: mocks.parse }))
 vi.mock('../shared', () => ({ fse: { ensureDir: async () => {} } }))
 
-function mockDirectory(folder: string, entries: string[] | Error) {
+const mockDirectory = (folder: string, entries: string[] | Error) => {
   mocks.readDirectory.mockImplementation((path) => {
     if (`${basename(dirname(path))}/${basename(path)}` !== folder) return []
     if (entries instanceof Error) throw entries
