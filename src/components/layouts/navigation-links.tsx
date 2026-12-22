@@ -121,24 +121,12 @@ export const NavigationLinks: React.FC<NavigationLinksProps> = ({
   const t = useTranslations('basicConfig.navigation')
 
   // CSS owns responsive visibility so server and client render the same tree.
-  const cls = cn(
-    `
-      flex flex-row text-lg
-      md:items-center md:text-sm
-    `,
-    className,
-  )
+  const cls = cn(`flex flex-row text-lg md:items-center md:text-sm`, className)
 
   return (
     <nav
       aria-label={t('title')}
-      className={cn(
-        !forceVisible &&
-          `
-            hidden
-            lg:block
-          `,
-      )}
+      className={cn(!forceVisible && `hidden lg:block`)}
     >
       <FluidGlass className={cls} surface={false} variant="subtle">
         {siteConfig.navSlugs.map((i) => (

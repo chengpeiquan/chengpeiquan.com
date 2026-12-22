@@ -40,10 +40,7 @@ export const DataDescription = async ({ locale }: PropsWithLocale) => {
       <DialogContent
         appearance="glass"
         closeButtonVisible={false}
-        className="
-          w-[calc(100%-2rem)] grid-rows-[minmax(0,1fr)]
-          [&>.bw-glass-dialog-body]:grid-rows-[auto_minmax(0,1fr)_auto]
-        "
+        className="w-[calc(100%-2rem)] grid-rows-[minmax(0,1fr)] [&>.bw-glass-dialog-body]:grid-rows-[auto_minmax(0,1fr)_auto]"
       >
         <DialogHeader className="gap-3 space-y-0 text-left">
           <DialogTitle>{t('title')}</DialogTitle>

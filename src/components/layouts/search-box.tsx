@@ -62,10 +62,7 @@ const SearchResultCard: React.FC<SearchResultCardProps> = ({
           {!isMobile && cover && (
             <div
               className={cn(
-                `
-                  relative flex aspect-500/400 w-[88px] shrink-0 overflow-hidden
-                  rounded-lg
-                `,
+                `relative flex aspect-500/400 w-[88px] shrink-0 overflow-hidden rounded-lg`,
               )}
             >
               <Image
@@ -146,10 +143,7 @@ const SearchResult: React.FC<
         <div className="flex items-center justify-between">
           <span>{t('recent')}</span>
           <span
-            className={cn(`
-              cursor-pointer
-              hover:text-foreground
-            `)}
+            className={cn(`cursor-pointer hover:text-foreground`)}
             onClick={clearRecent}
           >
             {t('cleanup')}

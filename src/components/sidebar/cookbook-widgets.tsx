@@ -38,9 +38,9 @@ export const CookbookOnline: React.FC<PropsWithControllable> = (props) => {
         href="https://www.xiaohongshu.com/user/profile/5c6cf700000000001003f7f6"
       >
         <div
-          className={cn(`
-            relative aspect-500/797 w-full overflow-hidden rounded-lg
-          `)}
+          className={cn(
+            `relative aspect-500/797 w-full overflow-hidden rounded-lg`,
+          )}
         >
           <Image
             src="https://cdn.chengpeiquan.com/img/2021/12/20211227005610.jpg?x-oss-process=image/interlace,1"

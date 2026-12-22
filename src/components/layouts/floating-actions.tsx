@@ -30,10 +30,7 @@ export const FloatingActionsProvider: React.FC<
             key={id}
             data-floating-action={id}
             className={cn(
-              `
-                pointer-events-auto relative size-10 shrink-0
-                empty:hidden
-              `,
+              `pointer-events-auto relative size-10 shrink-0 empty:hidden`,
               mobileOnly && 'xl:hidden',
             )}
           />
