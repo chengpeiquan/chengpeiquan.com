@@ -13,7 +13,7 @@ const author: Author = {
   link: siteConfig.author.url as string,
 }
 
-export async function GET() {
+export const GET = async () => {
   const feed = new Feed({
     title: message.siteConfig.title,
     description: message.siteConfig.description,
