@@ -1,5 +1,21 @@
 [
   {
+    "slug": "frontend-engineering-governance-with-ai",
+    "metadata": {
+      "title": "解决 AI 协作下的前端工程治理：代码结构、中文排版以及多语言 JSON 检查",
+      "desc": "记录 AI 协作普及并切到 Oxc 之后在团队里遇到的工程治理问题，试过几轮现成方案都搞不定，最后结合目录分层、中文排版与多语言 JSON 规范做了 @bassist/lint 来解决。",
+      "keywords": "AI 编程,AI 协作,Vibe Coding,前端工程治理,前端工程化,basslint,oxc,oxlint,oxfmt,autocorrect,rust,tailwindcss,中文排版,盘古之白,Markdown 排版,JSON 排序,工程结构,biome,eslint,lint,bassist",
+      "cover": "https://cdn.chengpeiquan.com/img/2026/12/20261228022923111.jpg?x-oss-process=image/interlace,1",
+      "categories": [
+        "tech",
+        "open-source"
+      ],
+      "repo": "https://github.com/chengpeiquan/basslint",
+      "date": "2026/12/27 18:10:00",
+      "timestamp": 1798366200000
+    }
+  },
+  {
     "slug": "house-hunting-with-ai",
     "metadata": {
       "title": "已住三个月挺满意：分享如何用 AI 找房并高效实地看房",
@@ -64,7 +80,8 @@
       "keywords": "vue-picture-cropper,Vue Picture Cropper,cropperjs",
       "cover": "https://cdn.chengpeiquan.com/img/2026/02/202602241657195.jpg?x-oss-process=image/interlace,1",
       "categories": [
-        "tech"
+        "tech",
+        "open-source"
       ],
       "repo": "https://github.com/chengpeiquan/vue-picture-cropper",
       "date": "2026/2/24 17:05:02",

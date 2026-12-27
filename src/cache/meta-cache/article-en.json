@@ -1,5 +1,21 @@
 [
   {
+    "slug": "frontend-engineering-governance-with-ai",
+    "metadata": {
+      "title": "Frontend Engineering Governance with AI: Code Structure, CJK Typography, and i18n JSON",
+      "desc": "How we tackled frontend governance after moving to Oxc in an AI-assisted workflow, covering directory layering, CJK typography, and i18n JSON checks with @bassist/lint.",
+      "keywords": "ai coding,vibe coding,frontend engineering,engineering governance,basslint,oxc,oxlint,oxfmt,autocorrect,rust,tailwindcss,cjk typography,chinese typography,pangu spacing,markdown lint,json sort,project structure,biome,eslint,lint,bassist",
+      "cover": "https://cdn.chengpeiquan.com/img/2026/12/20261228022923111.jpg?x-oss-process=image/interlace,1",
+      "categories": [
+        "tech",
+        "open-source"
+      ],
+      "repo": "https://github.com/chengpeiquan/basslint",
+      "date": "2026/12/27 18:10:00",
+      "timestamp": 1798366200000
+    }
+  },
+  {
     "slug": "an-oxc-first-workflow-package-for-oxlint-and-oxfmt",
     "metadata": {
       "title": "An Oxc-first workflow package for Oxlint and Oxfmt",
@@ -22,7 +38,8 @@
       "keywords": "vue-picture-cropper,Vue Picture Cropper,cropperjs",
       "cover": "https://cdn.chengpeiquan.com/img/2026/02/202602241657195.jpg?x-oss-process=image/interlace,1",
       "categories": [
-        "tech"
+        "tech",
+        "open-source"
       ],
       "repo": "https://github.com/chengpeiquan/vue-picture-cropper",
       "date": "2026/2/24 17:05:02",
