@@ -75,8 +75,55 @@ html body[data-scroll-locked] {
   scroll-margin-top: 76px;
 }
 
+/*
+ * Heading hierarchy for prose content (16px body):
+ * - h2 (24px) and h3 (20px) keep @tailwindcss/typography defaults
+ * - h4 (18px), h5 (17px), and h6 (16px) form a clear step down above body text
+ * - Bottom margins are slightly roomier because article `.prose` uses
+ *   `flex-col` (no margin collapse between paragraphs), so 0.5em looked cramped.
+ */
+.prose :where(h4):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-size: 1.125em;
+  line-height: 1.45;
+  margin-top: 1.5em;
+  margin-bottom: 0.85em;
+}
+
+.prose :where(h5):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--tw-prose-headings);
+  font-size: 1.0625em;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1.4em;
+  margin-bottom: 0.85em;
+}
+
+.prose :where(h6):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  color: var(--tw-prose-headings);
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-top: 1.25em;
+  margin-bottom: 0.75em;
+}
+
+.prose
+  :where(h5 + *, h6 + *):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
+  margin-top: 0;
+}
+
+.prose
+  :where(h5 strong, h6 strong):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
+  font-weight: 700;
+  color: inherit;
+}
+
 .prose blockquote {
-  @apply text-muted-foreground px-8;
+  @apply px-8 text-muted-foreground;
   position: relative;
   padding-left: 2.5em;
   padding-right: 2.5em;
@@ -101,9 +148,36 @@ html body[data-scroll-locked] {
   line-height: 1;
 }
 
+/*
+ * Inline links in CJK body text: keep the regular weight so long titles do
+ * not turn into a heavy block, and use a 2px, offset, low-contrast underline
+ * that stays clear of CJK strokes. Hover restores the full underline color.
+ */
 .prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   overflow-wrap: anywhere;
   word-break: break-word;
+  color: hsl(var(--foreground));
+  font-weight: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.4em;
+  text-decoration-color: hsl(var(--foreground) / 0.45);
+  text-decoration-skip-ink: auto;
+  transition: text-decoration-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .prose
+    :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
+    text-decoration-color: hsl(var(--foreground));
+  }
+}
+
+.prose
+  :where(a):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ):focus-visible {
+  text-decoration-color: hsl(var(--foreground));
 }
 
 .prose
@@ -117,6 +191,37 @@ html body[data-scroll-locked] {
   display: none;
 }
 
+/*
+ * Inline code: drop the backticks added by the typography plugin and use a
+ * soft chip instead, so code reads as a token rather than bold markdown.
+ */
+.prose
+  :where(:not(pre) > code):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  ) {
+  padding: 0.15em 0.4em;
+  margin-inline: 0.1em;
+  border-radius: 0.375rem;
+  background-color: hsl(var(--foreground) / 0.08);
+  color: hsl(var(--foreground));
+  font-size: 0.875em;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.prose
+  :where(:not(pre) > code):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  )::before,
+.prose
+  :where(:not(pre) > code):not(
+    :where([class~='not-prose'], [class~='not-prose'] *)
+  )::after {
+  content: none;
+}
+
 .prose :where(pre):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
   overflow-x: auto;
 }
@@ -126,17 +231,24 @@ html body[data-scroll-locked] {
   white-space: pre;
 }
 
+/*
+ * Tables: the docs table wrapper forces `whitespace-nowrap`, which makes even
+ * short tables scroll horizontally. Let body cells wrap again, but give every
+ * column a readable minimum width so short columns are not squeezed into
+ * one or two characters per line. Headers and the first (label) column stay
+ * on one line. The wrapper still scrolls when the minimum widths cannot fit,
+ * e.g. on narrow screens.
+ */
 .prose
-  :where(tbody td, tfoot td):not(
+  :where(th, td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  white-space: normal;
+  min-width: 5em;
+  vertical-align: top;
+}
+
+.prose
+  :where(thead th, tbody td:first-child, tfoot td:first-child):not(
     :where([class~='not-prose'], [class~='not-prose'] *)
   ) {
-  min-width: 60px;
-}
-@media (min-width: 768px) {
-  .prose
-    :where(tbody td, tfoot td):not(
-      :where([class~='not-prose'], [class~='not-prose'] *)
-    ) {
-    min-width: 100px;
-  }
+  white-space: nowrap;
 }
