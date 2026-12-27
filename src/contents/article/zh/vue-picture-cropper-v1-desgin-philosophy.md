@@ -6,6 +6,7 @@ date: 2026-02-24 17:05:02
 cover: https://cdn.chengpeiquan.com/img/2026/02/202602241657195.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+  - open-source
 repo: https://github.com/chengpeiquan/vue-picture-cropper
 remote:
   type: github
