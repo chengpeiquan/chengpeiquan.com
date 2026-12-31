@@ -38,6 +38,8 @@
       "title": "文章目录"
     },
     "pagination": {
+      "archive": "归档",
+      "archiveTitle": "旧文归档",
       "pageNumber": "第 {page} 页",
       "prefix": {
         "article": "文章列表",

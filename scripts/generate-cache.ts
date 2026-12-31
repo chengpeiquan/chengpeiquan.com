@@ -7,6 +7,7 @@ import {
   cacheRootFolder,
 } from '@/config/cache-config'
 import {
+  ContentFolder,
   type ContentItem,
   type ListFolder,
   listFolders,
@@ -36,15 +37,28 @@ class CacheTask {
       ({ slug, metadata }) => ({ slug, metadata }),
     )
 
-    const data = JSON.stringify(metaItems, null, 2)
-    await this.writeCache(metaCacheRootPath, data)
+    const { folder } = this.opts
+    if (folder === ContentFolder.Article) {
+      await this.writeCache(
+        'archive',
+        metaItems.filter((item) => item.metadata.archived),
+      )
+      await this.writeCache(
+        folder,
+        metaItems.filter((item) => !item.metadata.archived),
+      )
+    } else {
+      await this.writeCache(folder, metaItems)
+    }
   }
 
-  private async writeCache(rootPath: string, data: string) {
-    const fileName = `${this.opts.folder}-${this.opts.locale}.json`
-    const filePath = join(rootPath, fileName)
-    await fse.ensureDir(rootPath)
-    await writeFile(filePath, data)
+  private async writeCache(
+    name: ListFolder | 'archive',
+    items: MetaCacheItem[],
+  ) {
+    const filePath = join(metaCacheRootPath, `${name}-${this.opts.locale}.json`)
+    await fse.ensureDir(metaCacheRootPath)
+    await writeFile(filePath, JSON.stringify(items, null, 2))
   }
 }
 
@@ -54,6 +68,7 @@ const prepareCache = async (opts: GenerateOptions) => {
     page: 1,
     pageSize: Number.MAX_SAFE_INTEGER,
     ignoreDetails: true,
+    includeArchived: true,
     strict: true,
   })
   // Validate every collection before overwriting any existing index.

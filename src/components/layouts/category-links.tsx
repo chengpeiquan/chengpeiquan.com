@@ -47,6 +47,8 @@ const Links: React.FC<{
 )
 
 interface CategoryLinksProps {
+  action?: React.ReactNode
+  title?: string
   className?: string
   locale: Locale
   group: CategoryGroup
@@ -97,10 +99,23 @@ const LinksContent = async ({
 export const CategoryLinks: React.FC<CategoryLinksProps> = (props) => {
   const cls = cn('mb-4 flex w-full flex-col gap-4', props.className)
 
-  if (!props.categories.length) return null
+  if (!props.categories.length && !props.title) return null
   return (
     <div className={cls}>
-      <LinksContent {...props} />
+      {props.action || props.title ? (
+        <div className="flex min-h-[50px] items-center justify-between gap-2 sm:gap-4">
+          <div className="min-w-0 **:data-fluid-glass-item:max-sm:px-2!">
+            {props.title ? (
+              <h1 className="text-sm font-medium">{props.title}</h1>
+            ) : (
+              <LinksContent {...props} />
+            )}
+          </div>
+          {props.action}
+        </div>
+      ) : (
+        <LinksContent {...props} />
+      )}
       <Separator />
     </div>
   )

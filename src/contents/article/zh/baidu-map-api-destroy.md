@@ -6,6 +6,7 @@ date: 2020-12-24 16:00:00
 cover: https://cdn.chengpeiquan.com/img/2020/12/baidu-map.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+archived: true
 maybeLegacy: true
 ---
 

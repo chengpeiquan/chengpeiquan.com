@@ -17,6 +17,7 @@ vi.mock('next-intl/server', () => ({
 }))
 
 beforeEach(() => {
+  vi.clearAllMocks()
   mocks.getMetaCache.mockResolvedValue(
     Array.from({ length: 11 }, (_, index) => ({
       slug: `post-${index}`,
@@ -34,6 +35,35 @@ beforeEach(() => {
 })
 
 describe('list indexing boundaries', () => {
+  test('reads only the archive cache and keeps archive pagination URLs', async () => {
+    const params = { locale: 'zh' as const, args: ['archive', '2'] }
+    const result = await getList(ContentFolder.Article, params)
+    expect(result).toMatchObject({ archived: true, page: 2, lastPage: 2 })
+    expect(result.items).toHaveLength(1)
+    expect(mocks.getMetaCache).toHaveBeenCalledWith('archive', 'zh')
+    expect(mocks.getMetaCache).not.toHaveBeenCalledWith('article', 'zh')
+    const metadata = await getListMetadata(ContentFolder.Article, params)
+    expect(metadata.title).toBe('archiveTitle - pageNumber')
+    expect(metadata.alternates?.canonical).toBe(
+      'https://chengpeiquan.com/articles/archive/2',
+    )
+    await expect(
+      getList(ContentFolder.Article, { locale: 'zh', args: ['archive', '3'] }),
+    ).rejects.toThrow('404')
+    await expect(
+      getList(ContentFolder.Cookbook, { locale: 'zh', args: ['archive', '1'] }),
+    ).rejects.toThrow('404')
+  })
+
+  test('allows an empty translated archive on page one', async () => {
+    mocks.getMetaCache.mockResolvedValue([])
+    await expect(
+      getList(ContentFolder.Article, { locale: 'en', args: ['archive', '1'] }),
+    ).resolves.toMatchObject({ archived: true, isEmpty: true })
+    await expect(
+      getList(ContentFolder.Article, { locale: 'en', args: ['archive', '2'] }),
+    ).rejects.toThrow('404')
+  })
   test.each([
     [],
     ['0'],

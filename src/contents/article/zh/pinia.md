@@ -1,4 +1,5 @@
 ---
+archived: true
 title: Pinia 怎么用？Vue3 全局状态的管理工具 Pinia 教程
 desc: Vue 官方推出的全局状态管理工具目前有 Vuex 和 Pinia，两者的作用和用法都比较相似，但 Pinia 的设计更贴近 Vue 3 组合式 API 的用法。Pinia 目前还没有被广泛的默认集成在各种脚手架里，官网也只有英文版，整理了教程便于提前学习。
 keywords: vue 3.0,vue 3.x,vue 3.0 教程，学习 vue 3.0,vue 3.0 案例，vue 3.0 教学，vue 3.0 好用吗，pinia 怎么用，pinia 教程

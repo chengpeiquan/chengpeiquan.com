@@ -7,6 +7,7 @@ cover: https://cdn.chengpeiquan.com/img/2019/03/1.jpg?x-oss-process=image/interl
 categories:
   - tech
 repo: https://github.com/chengpeiquan/vue-skeleton
+archived: true
 maybeLegacy: true
 ---
 

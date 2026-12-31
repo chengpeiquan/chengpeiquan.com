@@ -1,4 +1,5 @@
 ---
+archived: true
 title: macOS 基于 Android Studio 修改模拟器 Hosts
 desc: 用回 macOS 一段时间了，各种软件对 M 系列芯片基本上也都有支持的版本，除了安卓模拟器 - - 。之前在 Windows 上面常用的 MuMu、雷电、夜神等模拟器，不是没有 Mac 版，就是虽然有 Mac 版，但不支持 M 系列芯片（ARM 架构），所以抛弃一系列国产模拟器，回归 Android Studio。
 keywords: mac, macOS, mac emulator, android emulator, android emulator hosts

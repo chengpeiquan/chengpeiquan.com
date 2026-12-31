@@ -1,4 +1,5 @@
 ---
+archived: true
 title: Vue 3.0 图片裁切插件：vue-picture-cropper
 desc: 开始玩 Vue 3.0 之后发现生态上要啥没啥，所以自己弄了一个，基于 cropper.js，支持 Vue 3.0 的图片裁切工具组件，支持在 Vue 组件里按需引入，模板和实例也仅限在组件内使用，根据 Vue 3.x 的设计思想，官方也不推荐全局导入各类插件。
 keywords: vue picture cropper,vue 3.0 cropper,vue 3.0 图片裁切

@@ -1,6 +1,7 @@
 import { type MetadataRoute } from 'next'
 import { getMetaCache } from '@/cache/meta-cache'
 import {
+  ContentFolder,
   categoryMapping,
   listFolderMapping,
   listFolders,
@@ -20,13 +21,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const folder of listFolders) {
       // The cache contains only content available in this language.
       // Do not advertise translated URLs backed by fallback content.
-      const items = (await getMetaCache(folder, locale)).filter(
-        (item) => !item.metadata.isDraft,
-      )
+      const items = await getMetaCache(folder, locale)
+      const archived =
+        folder === ContentFolder.Article
+          ? await getMetaCache('archive', locale)
+          : []
       pages.push(
-        ...items.map((item) => ({
-          url: getPageUrl(`/${folder}/${item.slug}`, locale),
-        })),
+        ...[...items, ...archived]
+          .filter((item) => !item.metadata.isDraft)
+          .map((item) => ({
+            url: getPageUrl(`/${folder}/${item.slug}`, locale),
+          })),
       )
 
       const group = listFolderMapping[folder]
@@ -34,8 +39,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         (category) => category.group === group,
       )
       for (const category of ['', ...categories.map((item) => item.slug)]) {
-        const total = items.filter((item) =>
-          category ? item.metadata.categories?.includes(category) : true,
+        const total = items.filter(
+          (item) =>
+            !item.metadata.isDraft &&
+            (!category || item.metadata.categories?.includes(category)),
         ).length
         const lastPage = Math.ceil(total / pageSizeConfig[folder])
         for (let page = 1; page <= lastPage; page++) {

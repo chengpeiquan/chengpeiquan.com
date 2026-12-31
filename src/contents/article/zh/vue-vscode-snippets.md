@@ -6,6 +6,7 @@ date: 2020-09-20 17:02:00
 cover: https://cdn.chengpeiquan.com/img/2020/09/vue-vscode-snippets.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+archived: true
 maybeLegacy: true
 ---
 

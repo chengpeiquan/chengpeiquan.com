@@ -4,7 +4,16 @@ import { ContentFolder } from '@/config/content-config'
 import { type Locale } from '@/config/locale-config'
 
 vi.mock('@/cache/meta-cache', () => ({
-  getMetaCache: async (folder: ContentFolder, locale: Locale) => {
+  getMetaCache: async (folder: ContentFolder | 'archive', locale: Locale) => {
+    if (folder === 'archive')
+      return locale === 'zh'
+        ? [
+            {
+              slug: 'archived',
+              metadata: { archived: true, categories: ['design'] },
+            },
+          ]
+        : []
     if (folder === ContentFolder.Cookbook) return []
     if (locale === 'en')
       return [{ slug: 'translated', metadata: { categories: ['tech'] } }]
@@ -22,6 +31,8 @@ test('includes only published content in its actual language', async () => {
   const entries = await sitemap()
   const urls = entries.map((entry) => entry.url)
   expect(urls).toContain('https://chengpeiquan.com/article/post-0')
+  expect(urls).toContain('https://chengpeiquan.com/article/archived')
+  expect(urls).not.toContain('https://chengpeiquan.com/en/article/archived')
   expect(urls).toContain('https://chengpeiquan.com/en/article/translated')
   expect(urls).not.toContain('https://chengpeiquan.com/en/article/post-0')
   expect(urls.some((url) => url.includes('draft'))).toBe(false)

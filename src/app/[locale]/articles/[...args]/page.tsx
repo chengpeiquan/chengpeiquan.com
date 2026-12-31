@@ -1,6 +1,7 @@
 import { Heading, HolyGrailContent, LayoutMain } from 'blackwork'
+import { Archive, List } from 'lucide-react'
 import Image from 'next/image'
-import { notFound } from 'next/navigation'
+import { getTranslations } from 'next-intl/server'
 import React from 'react'
 import { CategoryLinks } from '@/components/layouts/category-links'
 import { Empty } from '@/components/layouts/empty'
@@ -85,18 +86,20 @@ export default async function ArticlesPage({
   params: promiseParams,
 }: ListPageProps) {
   const params = await promiseParams
-  const { locale, args } = params
-
-  if (args.length > 2) {
-    notFound()
-  }
+  const { locale } = params
 
   const isMobile = await isMobileDevice()
 
-  const { items, page, lastPage, category, isEmpty } = await getList(
+  const t = await getTranslations({
+    locale,
+    namespace: 'basicConfig.pagination',
+  })
+  const { items, page, lastPage, category, isEmpty, archived } = await getList(
     folder,
     params,
   )
+  const actionLabel = archived ? t('prefix.article') : t('archive')
+  const ActionIcon = archived ? List : Archive
 
   return (
     <LayoutMain className="justify-between gap-16 sm:flex-row">
@@ -106,6 +109,19 @@ export default async function ArticlesPage({
           group="articles"
           category={category}
           categories={articleCategories}
+          title={archived ? t('archiveTitle') : undefined}
+          action={
+            <Link
+              href={archived ? '/articles/1' : '/articles/archive/1'}
+              variant="secondary"
+              className="flex shrink-0 items-center gap-1.5 py-2 text-sm"
+              title={actionLabel}
+              aria-label={actionLabel}
+            >
+              <ActionIcon className="size-4" aria-hidden="true" />
+              <span className="hidden sm:inline">{actionLabel}</span>
+            </Link>
+          }
         />
 
         {isEmpty ? (

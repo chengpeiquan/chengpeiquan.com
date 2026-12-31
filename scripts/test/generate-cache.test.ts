@@ -1,5 +1,7 @@
 import { basename, dirname } from 'node:path'
 import { beforeEach, expect, test, vi } from 'vitest'
+import { ContentFolder } from '@/config/content-config'
+import { getContents } from '@/core/io'
 import { run } from '../generate-cache'
 
 const mocks = vi.hoisted(() => ({
@@ -36,7 +38,7 @@ beforeEach(() => {
 
 test('writes empty indices when collections are actually empty', async () => {
   await run()
-  expect(mocks.writeFile).toHaveBeenCalledTimes(4)
+  expect(mocks.writeFile).toHaveBeenCalledTimes(6)
   for (const [, data] of mocks.writeFile.mock.calls) expect(data).toBe('[]')
 })
 
@@ -58,7 +60,7 @@ test('allows a missing translation directory when its collection exists', async 
     Object.assign(new Error('no translation'), { code: 'ENOENT' }),
   )
   await run()
-  expect(mocks.writeFile).toHaveBeenCalledTimes(4)
+  expect(mocks.writeFile).toHaveBeenCalledTimes(6)
 })
 
 test('rejects unreadable or malformed content before writing', async () => {
@@ -111,4 +113,50 @@ test('writes published metadata while excluding drafts', async () => {
   expect(mocks.parse).toHaveBeenCalledWith(expect.any(String), {
     ignoreDetails: true,
   })
+})
+
+test('splits archives while retaining legacy articles and excluding drafts', async () => {
+  mockDirectory('article/zh', ['legacy.md', 'archived.md', 'draft.md'])
+  mocks.parse.mockImplementation(async (path: string) => ({
+    slug: basename(path, '.md'),
+    html: '',
+    headings: [],
+    jsxElement: null,
+    metadata: {
+      title: 'Example',
+      desc: '',
+      keywords: '',
+      date: '',
+      cover: '',
+      timestamp: 1,
+      maybeLegacy: true,
+      archived: !path.endsWith('legacy.md'),
+      isDraft: path.endsWith('draft.md'),
+    },
+  }))
+  await run()
+  const readSlugs = (name: string) => {
+    const write = mocks.writeFile.mock.calls.find(([path]) =>
+      path.endsWith(name),
+    )
+    return (JSON.parse(String(write?.[1])) as { slug: string }[]).map(
+      (item) => item.slug,
+    )
+  }
+  expect(readSlugs('article-zh.json')).toEqual(['legacy'])
+  expect(readSlugs('archive-zh.json')).toEqual(['archived'])
+  const options = {
+    locale: 'zh' as const,
+    page: 1,
+    pageSize: 10,
+    ignoreDetails: true,
+  }
+  const articles = await getContents(ContentFolder.Article, options)
+  expect(articles.items.map((item) => item.slug)).toEqual(['legacy'])
+  mockDirectory('cookbook/zh', ['legacy.md', 'archived.md', 'draft.md'])
+  const cookbooks = await getContents(ContentFolder.Cookbook, options)
+  expect(cookbooks.items.map((item) => item.slug)).toEqual([
+    'legacy',
+    'archived',
+  ])
 })

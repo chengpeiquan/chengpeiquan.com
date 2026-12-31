@@ -7,6 +7,7 @@ cover: https://cdn.chengpeiquan.com/img/2022/10/20221021235753.jpg?x-oss-process
 categories:
   - tech
 repo: https://github.com/chengpeiquan/zhihu-collection-helper
+archived: true
 maybeLegacy: true
 ---
 

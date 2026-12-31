@@ -1,4 +1,5 @@
 ---
+archived: true
 title: 用 Vite 更简单的解决 Vue3 项目的预渲染问题
 desc: 之前 Webpack 项目经常会用到预渲染，现在团队都开始用 Vite 了，所以弄一个基于 Vite 的 Vue 3 预渲染 demo 可以参考。
 keywords: Vite，预渲染，Vite 预渲染，Vue3 预渲染

@@ -1,4 +1,5 @@
 ---
+archived: true
 title: 从前端开发者身份入门 Flutter 和 Dart 的学习笔记
 desc: 最近有空，接触一下 Flutter 和 Dart 的开发，虽然说前端入门 Flutter 比较友好，但个人觉得最最最开始其实不怎么友好，当然写了几个小时 Dart 之后感觉确实都是熟悉的身影，但真的刚入门的那一两个小时真的特别困，所以还是要不定期记录一些遇到的问题。
 keywords: flutter,dart

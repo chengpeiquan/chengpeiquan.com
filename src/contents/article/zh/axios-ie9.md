@@ -6,6 +6,7 @@ date: 2018-10-20 23:16:00
 cover: https://cdn.chengpeiquan.com/img/2018/10/1-8.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+archived: true
 maybeLegacy: true
 ---
 

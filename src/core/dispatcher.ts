@@ -42,8 +42,10 @@ const analyzeListParams = cache((params: ListPageParams) => {
 export const getList = cache(
   async (folder: ListFolder, params: ListPageParams) => {
     const { category, page } = analyzeListParams(params)
+    const archived = folder === ContentFolder.Article && category === 'archive'
 
     if (
+      !archived &&
       category !== undefined &&
       (!Object.hasOwn(categoryMapping, category) ||
         categoryMapping[category].group !== listFolderMapping[folder])
@@ -51,11 +53,14 @@ export const getList = cache(
       notFound()
     }
 
-    const allCache = await getMetaCache(folder, params.locale)
+    const allCache = await getMetaCache(
+      archived ? 'archive' : folder,
+      params.locale,
+    )
     const pageSize = pageSizeConfig[folder]
 
     const cache = allCache.filter((i) =>
-      category ? i.metadata.categories?.includes(category) : true,
+      category && !archived ? i.metadata.categories?.includes(category) : true,
     )
 
     const pagination = getPagination(cache, page, pageSize)
@@ -68,6 +73,7 @@ export const getList = cache(
       page,
       pageSize,
       category,
+      archived,
     } satisfies GetListResponse<MetaCacheItem>
   },
 )
@@ -79,13 +85,15 @@ export const getListMetadata = cache(
       namespace: 'basicConfig.pagination',
     })
 
-    const { category, page } = await getList(folder, params)
+    const { category, page, archived } = await getList(folder, params)
     const cateItem = category ? categoryMapping[category] : undefined
 
     const prefix = t(`prefix.${folder}`)
     const cateName = cateItem ? cateItem.label[params.locale] : ''
     const pageNumber = page > 1 ? ` - ${t('pageNumber', { page })}` : ''
-    const title = `${cateName}${prefix}${pageNumber}`
+    const title = archived
+      ? `${t('archiveTitle')}${pageNumber}`
+      : `${cateName}${prefix}${pageNumber}`
 
     return {
       ...sharedMetadata,

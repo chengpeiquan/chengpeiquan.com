@@ -104,6 +104,7 @@ const contentMetadataSchema = z.object({
   bgm: bgmSchema.optional(),
 
   // For article
+  archived: z.boolean().optional(),
   maybeLegacy: z.boolean().optional(), // Content may be outdated
   repo: z.string().optional(),
   remote: remoteContentSchema.optional(),
@@ -163,6 +164,7 @@ export type ContentItem = z.infer<typeof contentItemSchema>
 export const isValidContentItem = (v: unknown): v is ContentItem => !!v
 
 export interface GetListResponse<T> {
+  archived?: boolean
   items: T[]
   page: number
   pageSize: number

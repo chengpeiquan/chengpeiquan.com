@@ -7,6 +7,7 @@ cover: https://cdn.chengpeiquan.com/img/2021/02/20210305211036.jpg?x-oss-process
 categories:
   - tech
 repo: https://github.com/chengpeiquan/learning-vue3
+archived: true
 maybeLegacy: true
 ---
 

@@ -7,6 +7,7 @@ cover: https://cdn.chengpeiquan.com/img/2018/10/1-9.jpg?x-oss-process=image/inte
 categories:
   - tech
 repo: https://github.com/chengpeiquan/vue-toast
+archived: true
 maybeLegacy: true
 ---
 

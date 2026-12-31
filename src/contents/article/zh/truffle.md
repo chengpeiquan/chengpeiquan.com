@@ -6,6 +6,7 @@ date: 2021-10-11 22:32:20
 cover: https://cdn.chengpeiquan.com/img/2021/10/20211012094643.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+archived: true
 maybeLegacy: true
 ---
 

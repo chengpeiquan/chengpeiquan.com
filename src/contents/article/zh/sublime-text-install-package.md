@@ -6,6 +6,7 @@ date: 2019-07-24 23:39:00
 cover: https://cdn.chengpeiquan.com/img/2019/07/1-3.jpg?x-oss-process=image/interlace,1
 categories:
   - tech
+archived: true
 maybeLegacy: true
 ---
 

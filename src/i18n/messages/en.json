@@ -38,6 +38,8 @@
       "title": "On this page"
     },
     "pagination": {
+      "archive": "Archive",
+      "archiveTitle": "Archived articles",
       "pageNumber": "Page {page}",
       "prefix": {
         "article": "Article list",

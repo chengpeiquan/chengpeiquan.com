@@ -5,7 +5,7 @@ import { extname, join } from 'node:path'
 import process from 'node:process'
 import { z } from 'zod'
 import {
-  type ContentFolder,
+  ContentFolder,
   type ContentItem,
   type GetListResponse,
   contentFolders,
@@ -77,6 +77,7 @@ export const getContent = async ({
 }
 
 interface GetContentsOptions extends ParseOptions {
+  includeArchived?: boolean
   strict?: boolean
   locale: Locale
   category?: string
@@ -91,6 +92,7 @@ export const getContents = async (
     category,
     page,
     pageSize,
+    includeArchived = false,
     strict = false,
     ...parseOptions
   }: GetContentsOptions,
@@ -122,6 +124,12 @@ export const getContents = async (
     const contents = allContents
       .filter(isValidContentItem)
       .filter((i) => !i.metadata.isDraft)
+      .filter(
+        (item) =>
+          folder !== ContentFolder.Article ||
+          includeArchived ||
+          !item.metadata.archived,
+      )
       .filter((i) =>
         category ? i.metadata.categories?.includes(category) : true,
       )

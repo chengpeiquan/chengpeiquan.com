@@ -1,4 +1,5 @@
 ---
+archived: true
 title: 项目代码风格统一神器 editorconfig 的作用与配置说明
 desc: 团队协作，或者有时候你从 GitHub 或者其他地方拷贝人家的组件插件下来，想修改，发现代码风格不一致，比如自己习惯 2 个空格的缩进，但别人是 4 个空格，或者直接用 tab，这就 emmm 了不是…
 keywords: editorconfig，统一编辑器格式
